@@ -33,7 +33,7 @@
   },
   {
     "id": "es-l005",
-    "text": "Juventud, divino tesoro, ya te vas para no volver.",
+    "text": "Juventud, divino tesoro, ¡ya te vas para no volver!",
     "author": "Rubén Darío",
     "source": "Canción de otoño en primavera",
     "category": "literature",
@@ -76,14 +76,6 @@
     "text": "Cultivo una rosa blanca en julio como en enero.",
     "author": "José Martí",
     "source": "Versos sencillos",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
-    "id": "es-l012",
-    "text": "En cuestiones de cultura y de saber, solo se pierde lo que se guarda.",
-    "author": "Antonio Machado",
-    "source": "Juan de Mairena",
     "category": "literature",
     "locale": "es"
   },

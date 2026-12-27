@@ -1,13 +1,5 @@
 [
   {
-    "id": "tr-l207",
-    "text": "İçimde damla damla bir korku birikiyor; sanki her yerde benden başka bir ben var.",
-    "author": "Orhan Veli Kanık",
-    "source": "Bütün Şiirleri",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
     "id": "tr-l208",
     "text": "Hiçbir şeyden çekmedi dünyada, nasırdan çektiği kadar.",
     "author": "Orhan Veli Kanık",
@@ -34,41 +26,8 @@
     "locale": "tr"
   },
   {
-    "id": "tr-l211",
-    "text": "Anladım işi, sanat sermayesi ortada yok; satıp savıp geçinmek lazım.",
-    "author": "Orhan Veli Kanık",
-    "source": "Bütün Şiirleri",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-l220",
-    "text": "Şu karşıki dağda bir top gül olsam, benim yarim gülmeyince ne yapayım.",
-    "author": "Karacaoğlan",
-    "source": "Şiirler",
-    "category": "literature",
-    "locale": "tr",
-    "note": "17. yüzyılın büyük halk ozanı Karacaoğlan'dan: saz eşliğinde sevgiyi ve doğayı anlatan Anadolu âşık geleneğinin lirik bir örneği."
-  },
-  {
-    "id": "tr-l221",
-    "text": "Karac'oğlan der ki konup göçmeli, ulu sular gibi çağlayıp taşmalı.",
-    "author": "Karacaoğlan",
-    "source": "Şiirler",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-l222",
-    "text": "Telli turnam selam götür sevdiğime, yarim gelsin diye yanıp duruyorum.",
-    "author": "Karacaoğlan",
-    "source": "Şiirler",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
     "id": "tr-l223",
-    "text": "Elif kaşlarını çatar, gül yüzünü ela gözünden saçar; bir selam ver ki yüreğim açar.",
+    "text": "Elif kaşlarını çatar, gamzesi bağrıma batar.",
     "author": "Karacaoğlan",
     "source": "Şiirler",
     "category": "literature",
@@ -92,7 +51,7 @@
   },
   {
     "id": "tr-l226",
-    "text": "Benim bir karıncaya ulu nazarım vardır, acep şu yüce dağlar ona ne kadar görünür.",
+    "text": "Benim bir karıncaya ulu nazarım vardır.",
     "author": "Yunus Emre",
     "source": "Divan",
     "category": "literature",
@@ -115,18 +74,74 @@
     "locale": "tr"
   },
   {
-    "id": "tr-l229",
-    "text": "Daha deniz olmadan, balığı görmüştüm; daha mahşer kurulmadan, kıyameti görmüştüm.",
+    "id": "tr-l230",
+    "text": "Zannetme ki güldür, ne de lale, ateş doludur, tutma yanarsın; karşında şu gülgun piyale.",
     "author": "Ahmet Haşim",
     "source": "Piyale",
     "category": "literature",
     "locale": "tr"
   },
   {
-    "id": "tr-l230",
-    "text": "Zannetme ki güldür, ne de lale, ateş doludur, tutma yanarsın; karşında şu gülgun piyale.",
-    "author": "Ahmet Haşim",
-    "source": "Piyale",
+    "id": "tr-n002",
+    "text": "Ete kemiğe büründüm, Yunus diye göründüm.",
+    "author": "Yunus Emre",
+    "source": "Atfedilen",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n003",
+    "text": "Taştın yine deli gönül, sular gibi çağlar mısın?",
+    "author": "Yunus Emre",
+    "source": "Divan",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n004",
+    "text": "Üryan geldim gene üryan giderim, ölmemeye elde fermanım mı var?",
+    "author": "Karacaoğlan",
+    "source": "Koşma",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n005",
+    "text": "Şu ellerin taşı hiç bana değmez, ille dostun gülü yaralar beni.",
+    "author": "Pir Sultan Abdal",
+    "source": "Nefesler",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n017",
+    "text": "Ağlasam sesimi duyar mısınız mısralarımda; dokunabilir misiniz gözyaşlarıma ellerinizle?",
+    "author": "Orhan Veli Kanık",
+    "source": "Anlatamıyorum",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n018",
+    "text": "Gemliğe doğru denizi göreceksin; sakın şaşırma.",
+    "author": "Orhan Veli Kanık",
+    "source": "Gemliğe Doğru",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n019",
+    "text": "Bir insanı sevmekle başlar her şey.",
+    "author": "Sait Faik Abasıyanık",
+    "source": "Alemdağ'da Var Bir Yılan",
+    "category": "literature",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n021",
+    "text": "Başın öne eğilmesin, aldırma gönül aldırma.",
+    "author": "Sabahattin Ali",
+    "source": "Hapishane Şarkısı",
     "category": "literature",
     "locale": "tr"
   }

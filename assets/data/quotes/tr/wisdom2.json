@@ -9,7 +9,7 @@
   },
   {
     "id": "tr-w202",
-    "text": "Türk milletinin istidadı ve kati kararı, medeniyet yolunda durmadan yürümektir.",
+    "text": "Türk milletinin istidadı ve kati kararı, medeniyet yolunda durmadan, yılmadan ilerlemektir.",
     "author": "Mustafa Kemal Atatürk",
     "source": "Söylev ve Demeçler",
     "category": "wisdom",
@@ -25,15 +25,7 @@
   },
   {
     "id": "tr-w204",
-    "text": "Fikri hür, vicdanı hür, irfanı hür nesiller isterim.",
-    "author": "Mustafa Kemal Atatürk",
-    "source": "Söylev ve Demeçler",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w205",
-    "text": "Ümitsiz durumlar yoktur, ümitsiz insanlar vardır; ben hiçbir zaman ümidimi kaybetmedim.",
+    "text": "Cumhuriyet sizden fikri hür, vicdanı hür, irfanı hür nesiller ister.",
     "author": "Mustafa Kemal Atatürk",
     "source": "Söylev ve Demeçler",
     "category": "wisdom",
@@ -81,7 +73,7 @@
   },
   {
     "id": "tr-w211",
-    "text": "Az zamanda çok ve büyük işler yaptık; bu işlerin en büyüğü, Türkiye Cumhuriyetidir.",
+    "text": "Az zamanda çok ve büyük işler yaptık.",
     "author": "Mustafa Kemal Atatürk",
     "source": "Söylev ve Demeçler",
     "category": "wisdom",
@@ -104,22 +96,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-w215",
-    "text": "Hak verilmez alınır; herkes kendi hakkını bilmeli ve onu korumayı öğrenmelidir.",
-    "author": "Mehmet Akif Ersoy",
-    "source": "Safahat",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w216",
-    "text": "Bekayı hak tanıyan sayyü cehdi hak bilir; çalış çalış ki bu dünyada borcun ödenir.",
-    "author": "Mehmet Akif Ersoy",
-    "source": "Safahat",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
     "id": "tr-w217",
     "text": "Kim kazanmazsa bu dünyada bir ekmek parası, dostunun yüz karası, düşmanının maskarası.",
     "author": "Mehmet Akif Ersoy",
@@ -137,73 +113,33 @@
   },
   {
     "id": "tr-w219",
-    "text": "Yumuşak başlı isem, kim dedi uysal koyunum; kesilir belki, fakat çekmeye gelmez boyunum.",
+    "text": "Yumuşak başlı isem, kim dedi uysal koyunum? Kesilir belki, fakat çekmeye gelmez boyunum.",
     "author": "Mehmet Akif Ersoy",
     "source": "Safahat",
     "category": "wisdom",
     "locale": "tr"
   },
   {
-    "id": "tr-w220",
-    "text": "İnsan, ektiğini biçen değil; ektiğini sulayıp emek vereni biçendir.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
+    "id": "tr-n001",
+    "text": "Az söz erin yüküdür, çok söz hayvan yüküdür.",
+    "author": "Yunus Emre",
+    "source": "Divan",
     "category": "wisdom",
     "locale": "tr"
   },
   {
-    "id": "tr-w221",
-    "text": "Düşünmeden öğrenmek vakit kaybı, öğrenmeden düşünmek ise tehlikelidir.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
+    "id": "tr-n008",
+    "text": "Mevla görelim neyler, neylerse güzel eyler.",
+    "author": "Erzurumlu İbrahim Hakkı",
+    "source": "Tefvizname",
     "category": "wisdom",
     "locale": "tr"
   },
   {
-    "id": "tr-w222",
-    "text": "En sağlam dostluklar, en uzun süren küslüklerin ardından kurulur.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w223",
-    "text": "Cahil cesur olur, çünkü tehlikeyi göremez; bilgili ise temkinlidir.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w224",
-    "text": "Bir milletin kıymeti, ortaya koyduğu büyük adamların kıymetiyle ölçülür.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w225",
-    "text": "Aklın yolu birdir, fakat o yola girmek herkesin harcı değildir.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w226",
-    "text": "Bir cemiyetin değeri, kadına verdiği değerle anlaşılır.",
-    "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w231",
-    "text": "Bir milletin medeniyet seviyesi, kadınların serbestliği ile ölçülür.",
-    "author": "Mustafa Kemal Atatürk",
-    "source": "Söylev ve Demeçler",
+    "id": "tr-n014",
+    "text": "Tarihi tekerrür diye tarif ediyorlar; hiç ibret alınsaydı tekerrür mü ederdi?",
+    "author": "Mehmet Akif Ersoy",
+    "source": "Safahat",
     "category": "wisdom",
     "locale": "tr"
   }

@@ -2,7 +2,7 @@
   {
     "id": "fr-x010",
     "text": "La parole est moitié à celui qui parle, moitié à celui qui l'écoute.",
-    "author": "Montaigne",
+    "author": "Michel de Montaigne",
     "source": "Essais",
     "category": "wisdom",
     "locale": "fr"
@@ -61,14 +61,6 @@
     "author": "Proverbe français",
     "source": "Tradition",
     "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-x312",
-    "text": "Le génie, c'est une longue patience.",
-    "author": "Buffon",
-    "source": "Discours",
-    "category": "wisdom",
     "locale": "fr"
   }
 ]

@@ -51,17 +51,9 @@
   },
   {
     "id": "es-c207",
-    "text": "Aún hay sol en las bardas, y por la mañana se ven mejor las cosas.",
+    "text": "Aún hay sol en las bardas.",
     "author": "Miguel de Cervantes",
     "source": "Don Quijote de la Mancha",
-    "category": "classics",
-    "locale": "es"
-  },
-  {
-    "id": "es-c208",
-    "text": "Pero apenas llega un mal cuando otro viene a darle alcance.",
-    "author": "Pedro Calderón de la Barca",
-    "source": "La vida es sueño",
     "category": "classics",
     "locale": "es"
   },
@@ -78,22 +70,6 @@
     "text": "Toda la dicha humana, en fin, pasa como sueño, y quiero hoy aprovecharla el tiempo que me durare.",
     "author": "Pedro Calderón de la Barca",
     "source": "La vida es sueño",
-    "category": "classics",
-    "locale": "es"
-  },
-  {
-    "id": "es-c211",
-    "text": "Cuán mejor fuera, Fabio, oh cuánto mejor, en la mitad del bien, gozarlo entero.",
-    "author": "Andrés Fernández de Andrada",
-    "source": "Epístola moral a Fabio",
-    "category": "classics",
-    "locale": "es"
-  },
-  {
-    "id": "es-c212",
-    "text": "Un ángel malo me sigue y vela junto a mi sueño, y yo, sin alma, le sirvo.",
-    "author": "Lope de Vega",
-    "source": "Rimas sacras",
     "category": "classics",
     "locale": "es"
   },
@@ -131,7 +107,7 @@
   },
   {
     "id": "es-c217",
-    "text": "Cuándo será que pueda libre de esta prisión volar al cielo, Francisco, y en la rueda?",
+    "text": "¿Cuándo será que pueda, libre de esta prisión, volar al cielo?",
     "author": "Fray Luis de León",
     "source": "Noche serena",
     "category": "classics",
@@ -176,6 +152,46 @@
     "text": "Fue sueño ayer; mañana será tierra; poco antes, nada; y poco después, humo.",
     "author": "Francisco de Quevedo",
     "source": "Sonetos morales",
+    "category": "classics",
+    "locale": "es"
+  },
+  {
+    "id": "es-n012",
+    "text": "A mis soledades voy, de mis soledades vengo, porque para andar conmigo me bastan mis pensamientos.",
+    "author": "Lope de Vega",
+    "source": "La Dorotea",
+    "category": "classics",
+    "locale": "es"
+  },
+  {
+    "id": "es-n013",
+    "text": "Esto es amor; quien lo probó lo sabe.",
+    "author": "Lope de Vega",
+    "source": "Rimas",
+    "category": "classics",
+    "locale": "es"
+  },
+  {
+    "id": "es-n015",
+    "text": "En tierra, en humo, en polvo, en sombra, en nada.",
+    "author": "Luis de Góngora",
+    "source": "Sonetos",
+    "category": "classics",
+    "locale": "es"
+  },
+  {
+    "id": "es-n043",
+    "text": "¿No es verdad, ángel de amor, que en esta apartada orilla más pura la luna brilla y se respira mejor?",
+    "author": "José Zorrilla",
+    "source": "Don Juan Tenorio",
+    "category": "classics",
+    "locale": "es"
+  },
+  {
+    "id": "es-n045",
+    "text": "Vivo sin vivir en mí, y tan alta vida espero, que muero porque no muero.",
+    "author": "Santa Teresa de Jesús",
+    "source": "Poesías",
     "category": "classics",
     "locale": "es"
   }

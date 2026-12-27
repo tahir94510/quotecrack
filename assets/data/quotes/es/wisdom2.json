@@ -1,33 +1,9 @@
 [
   {
-    "id": "es-w201",
-    "text": "Nada se pierde con probar; quizá lo que buscas lo encuentres donde menos lo esperas.",
-    "author": "Santa Teresa de Jesús",
-    "source": "Camino de perfección",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w202",
-    "text": "Quien a Dios tiene, nada le falta: solo Dios basta.",
-    "author": "Santa Teresa de Jesús",
-    "source": "Poesías",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w203",
     "text": "La paciencia todo lo alcanza; quien a Dios tiene, nada le falta.",
     "author": "Santa Teresa de Jesús",
     "source": "Poesías",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w204",
-    "text": "Más vale acto que palabra, y más obran ejemplos que razones.",
-    "author": "Baltasar Gracián",
-    "source": "Oráculo manual y arte de prudencia",
     "category": "wisdom",
     "locale": "es"
   },
@@ -41,7 +17,7 @@
   },
   {
     "id": "es-w206",
-    "text": "El sabio lo lleva todo consigo, pues lleva su propia sabiduría.",
+    "text": "El sabio lo lleva todo consigo.",
     "author": "Baltasar Gracián",
     "source": "El Criticón",
     "category": "wisdom",
@@ -52,14 +28,6 @@
     "text": "No hay desierto como vivir sin amigos.",
     "author": "Baltasar Gracián",
     "source": "Oráculo manual y arte de prudencia",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w208",
-    "text": "Lo que no se comienza nunca tiene fin.",
-    "author": "Baltasar Gracián",
-    "source": "El Criticón",
     "category": "wisdom",
     "locale": "es"
   },
@@ -75,39 +43,23 @@
     "id": "es-w211",
     "text": "Cúrate de la afición a dar noticia de lo que ignoras.",
     "author": "Miguel de Unamuno",
-    "source": "Cómo se hace una novela",
+    "source": "Frase atribuida",
     "category": "wisdom",
     "locale": "es"
   },
   {
     "id": "es-w212",
-    "text": "Solo el hombre que lo arriesga todo por una idea es capaz de transformar el mundo.",
+    "text": "Solo el que ensaya lo absurdo es capaz de conquistar lo imposible.",
     "author": "Miguel de Unamuno",
-    "source": "Ensayos",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w213",
-    "text": "Vivir es ir cayendo de un sueño en otro sueño.",
-    "author": "Miguel de Unamuno",
-    "source": "Ensayos",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w220",
-    "text": "No hay nada que enseñe tanto como aquello que nos cuesta trabajo aprender.",
-    "author": "Baltasar Gracián",
-    "source": "El Criticón",
+    "source": "Vida de Don Quijote y Sancho",
     "category": "wisdom",
     "locale": "es"
   },
   {
     "id": "es-w222",
     "text": "Lo que se sabe sentir se sabe decir.",
-    "author": "Baltasar Gracián",
-    "source": "Agudeza y arte de ingenio",
+    "author": "Miguel de Cervantes",
+    "source": "El amante liberal",
     "category": "wisdom",
     "locale": "es"
   },
@@ -128,14 +80,6 @@
     "locale": "es"
   },
   {
-    "id": "es-w225",
-    "text": "La libertad no es negociable, y un pueblo que no piensa por sí mismo nunca será libre.",
-    "author": "José Martí",
-    "source": "Nuestra América",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w226",
     "text": "Los hombres van en dos bandos: los que aman y fundan, y los que odian y deshacen.",
     "author": "José Martí",
@@ -144,34 +88,138 @@
     "locale": "es"
   },
   {
-    "id": "es-w227",
-    "text": "Honrar honra, y servir a la patria es deber de todo hombre.",
-    "author": "José Martí",
-    "source": "Obras completas",
+    "id": "es-w230",
+    "text": "El primer paso de la ignorancia es presumir de saber.",
+    "author": "Baltasar Gracián",
+    "source": "El Criticón",
     "category": "wisdom",
     "locale": "es"
   },
   {
-    "id": "es-w228",
-    "text": "El amor pone su esperanza en lo que cree, y por eso todo lo soporta.",
-    "author": "Santa Teresa de Jesús",
-    "source": "Las moradas",
+    "id": "es-n001",
+    "text": "Confía en el tiempo, que suele dar dulces salidas a muchas amargas dificultades.",
+    "author": "Miguel de Cervantes",
+    "source": "Don Quijote de la Mancha",
     "category": "wisdom",
     "locale": "es"
   },
   {
-    "id": "es-w229",
-    "text": "Quien tiene tiempo y espera tiempo, tiempo viene que se arrepiente.",
+    "id": "es-n002",
+    "text": "Por la libertad, así como por la honra, se puede y debe aventurar la vida.",
+    "author": "Miguel de Cervantes",
+    "source": "Don Quijote de la Mancha",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n003",
+    "text": "Sé breve en tus razonamientos, que ninguno hay gustoso si es largo.",
+    "author": "Miguel de Cervantes",
+    "source": "Don Quijote de la Mancha",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n008",
+    "text": "El andar tierras y comunicar con diversas gentes hace a los hombres discretos.",
+    "author": "Miguel de Cervantes",
+    "source": "El coloquio de los perros",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n018",
+    "text": "Saber olvidar, más es dicha que arte.",
     "author": "Baltasar Gracián",
     "source": "Oráculo manual y arte de prudencia",
     "category": "wisdom",
     "locale": "es"
   },
   {
-    "id": "es-w230",
-    "text": "El primer paso de la ignorancia es presumir de saber.",
+    "id": "es-n019",
+    "text": "Las cosas no pasan por lo que son, sino por lo que parecen.",
     "author": "Baltasar Gracián",
-    "source": "El Criticón",
+    "source": "Oráculo manual y arte de prudencia",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n021",
+    "text": "Todo lo dora un buen fin.",
+    "author": "Baltasar Gracián",
+    "source": "Oráculo manual y arte de prudencia",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n022",
+    "text": "No hay cosa que requiera más tiento que la verdad.",
+    "author": "Baltasar Gracián",
+    "source": "Oráculo manual y arte de prudencia",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n024",
+    "text": "¿Tu verdad? No, la Verdad, y ven conmigo a buscarla. La tuya, guárdatela.",
+    "author": "Antonio Machado",
+    "source": "Proverbios y cantares",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n026",
+    "text": "Moneda que está en la mano quizá se deba guardar; la monedita del alma se pierde si no se da.",
+    "author": "Antonio Machado",
+    "source": "Soledades",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n027",
+    "text": "Tras el vivir y el soñar, está lo que más importa: despertar.",
+    "author": "Antonio Machado",
+    "source": "Proverbios y cantares",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n028",
+    "text": "Busca a tu complementario, que marcha siempre contigo, y suele ser tu contrario.",
+    "author": "Antonio Machado",
+    "source": "Proverbios y cantares",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n029",
+    "text": "Para dialogar, preguntad primero; después, escuchad.",
+    "author": "Antonio Machado",
+    "source": "Proverbios y cantares",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n037",
+    "text": "Patria es humanidad.",
+    "author": "José Martí",
+    "source": "Obras completas",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n044",
+    "text": "Venceréis, pero no convenceréis.",
+    "author": "Miguel de Unamuno",
+    "source": "Salamanca, 1936",
+    "category": "wisdom",
+    "locale": "es"
+  },
+  {
+    "id": "es-n046",
+    "text": "A la tarde te examinarán en el amor.",
+    "author": "San Juan de la Cruz",
+    "source": "Dichos de luz y amor",
     "category": "wisdom",
     "locale": "es"
   }

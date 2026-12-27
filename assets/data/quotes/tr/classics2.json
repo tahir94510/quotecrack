@@ -3,15 +3,7 @@
     "id": "tr-c201",
     "text": "Ne kadar bilirsen bil, söylediklerin karşındakinin anlayabildiği kadardır.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c203",
-    "text": "Gönül, sevgiliye giden yolun aynasıdır; o ayna pas tutmazsa, sevgili orada görünür.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
@@ -19,7 +11,7 @@
     "id": "tr-c204",
     "text": "Su, geminin altında olduğu sürece gemiyi yüzdürür; içine dolarsa batırır.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
@@ -27,33 +19,24 @@
     "id": "tr-c205",
     "text": "Aynı dili konuşanlar değil, aynı duyguları paylaşanlar anlaşabilir.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr",
     "note": "Mevlânâ'dan: gerçek anlaşmanın ortak dilde değil, ortak duyguda olduğunu söyleyen, Mesnevî'nin gönül birliği temasını taşıyan ünlü söz."
   },
   {
-    "id": "tr-c206",
-    "text": "Tövbe kapısı, gökyüzünden geniştir; gel, yine gel, o kapı asla kapanmaz.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Divan-ı Kebir",
-    "category": "classics",
-    "locale": "tr",
-    "note": "Mevlânâ'ya atfedilen meşhur 'Gel, yine gel' çağrısı: tövbe ve bağışlanma kapısının herkese her zaman açık olduğunu anlatır."
-  },
-  {
     "id": "tr-c207",
     "text": "Sessizlik, Hakkın dilidir; gerisi kötü bir tercümeden ibarettir.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Divan-ı Kebir",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
   {
     "id": "tr-c208",
-    "text": "Yara, ışığın sana girdiği yerdir; her acı bir aydınlanma kapısıdır.",
+    "text": "Yara, ışığın sana girdiği yerdir.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Divan-ı Kebir",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr",
     "note": "Mevlânâ'ya atfedilen ünlü söz: 'Yara, ışığın sana girdiği yerdir' — her acının bir aydınlanma kapısı olabileceğini anlatır."
@@ -62,15 +45,7 @@
     "id": "tr-c209",
     "text": "Ölümümüzden sonra mezarımızı yerde aramayın; bizim mezarımız ariflerin gönlündedir.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c210",
-    "text": "İlim insanın cehlini alır, edep ise insana paha biçilmez bir taç giydirir.",
-    "author": "Yunus Emre",
-    "source": "Divan",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
@@ -87,22 +62,6 @@
     "text": "Bir kez gönül yıktın ise, bu kıldığın namaz değil; yetmiş iki millet dahi elin yüzün yumaz değil.",
     "author": "Yunus Emre",
     "source": "Divan",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c213",
-    "text": "Dünya bir gelin gibi süslenmiş, herkes ona aşık; oysa o, kimseye kalmaz, geçici bir konuktur.",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c214",
-    "text": "Mecnun ki dağlara düşmüş, Leyla aşkıyla yanar; her görünen taşta sevgilinin yüzünü arar.",
-    "author": "Fuzuli",
-    "source": "Leyla ile Mecnun",
     "category": "classics",
     "locale": "tr"
   },
@@ -124,7 +83,7 @@
   },
   {
     "id": "tr-c217",
-    "text": "Söylesem tesiri yok, sussam gönül razı değil; çektiğim alemde bir ahuzar imiş, bilmez gönül.",
+    "text": "Söylesem tesiri yok, sussam gönül razı değil.",
     "author": "Fuzuli",
     "source": "Divan",
     "category": "classics",
@@ -148,9 +107,51 @@
   },
   {
     "id": "tr-c220",
-    "text": "Eline, beline, diline sahip ol; bu üç emaneti koruyan, gönül evini temiz tutar.",
+    "text": "Eline, beline, diline sahip ol.",
     "author": "Hacı Bektaş Veli",
-    "source": "Makalat",
+    "source": "Atfedilen",
+    "category": "classics",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n006",
+    "text": "Tüfek icat oldu mertlik bozuldu; eğri kılıç kında paslanmalıdır.",
+    "author": "Köroğlu",
+    "source": "Koçaklama",
+    "category": "classics",
+    "locale": "tr",
+    "note": "Köroğlu'na mal edilen bu dizeler, ateşli silahların gelişiyle biten bir çağa yakılmış ağıttır."
+  },
+  {
+    "id": "tr-n007",
+    "text": "Benden selam olsun Bolu Beyi'ne.",
+    "author": "Köroğlu",
+    "source": "Koçaklama",
+    "category": "classics",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n009",
+    "text": "Halk içinde muteber bir nesne yok devlet gibi; olmaya devlet cihanda bir nefes sıhhat gibi.",
+    "author": "Kanuni Sultan Süleyman",
+    "source": "Divan",
+    "category": "classics",
+    "locale": "tr",
+    "note": "Kanuni, şiirlerini Muhibbi adıyla yazardı. Beyit, sağlığın her makamdan değerli olduğunu söyler."
+  },
+  {
+    "id": "tr-n010",
+    "text": "Bağ-ı dehrin hem hazanın hem baharın görmüşüz; biz neşatın da gamın da rüzgarın görmüşüz.",
+    "author": "Nabi",
+    "source": "Divan",
+    "category": "classics",
+    "locale": "tr"
+  },
+  {
+    "id": "tr-n011",
+    "text": "Gülelim, oynayalım, kam alalım dünyadan.",
+    "author": "Nedim",
+    "source": "Divan",
     "category": "classics",
     "locale": "tr"
   }

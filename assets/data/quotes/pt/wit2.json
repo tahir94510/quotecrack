@@ -1,93 +1,5 @@
 [
   {
-    "id": "pt-h201",
-    "text": "Não há nada como o tempo para acabar com a juventude.",
-    "author": "Eça de Queirós",
-    "source": "A Cidade e as Serras",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h202",
-    "text": "A vida séria, ainda mesmo quando bem provida de carruagens, não tem espaço para passatempos sentimentais.",
-    "author": "Eça de Queirós",
-    "source": "Os Maias",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h203",
-    "text": "Em política tudo se desculpa, tudo se compreende, menos a inutilidade.",
-    "author": "Eça de Queirós",
-    "source": "A Relíquia",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h204",
-    "text": "O homem só conhece bem aquilo que não lhe serve para nada.",
-    "author": "Eça de Queirós",
-    "source": "A Correspondência de Fradique Mendes",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h205",
-    "text": "A ciência, quando ultrapassa certos limites, transforma-se numa religião como as outras.",
-    "author": "Eça de Queirós",
-    "source": "A Cidade e as Serras",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h206",
-    "text": "É preciso desconfiar das primeiras impressões, que são quase sempre boas.",
-    "author": "Eça de Queirós",
-    "source": "A Correspondência de Fradique Mendes",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h207",
-    "text": "O bom português é desconfiado: só acredita naquilo que ainda não viu.",
-    "author": "Eça de Queirós",
-    "source": "A Relíquia",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h208",
-    "text": "Matamos sempre o ser que mais amamos. Uns matam-no com o ódio, outros matam-no com a indiferença.",
-    "author": "Eça de Queirós",
-    "source": "A Correspondência de Fradique Mendes",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h209",
-    "text": "Suprimi o ridículo e tereis suprimido metade da história do mundo.",
-    "author": "Eça de Queirós",
-    "source": "A Correspondência de Fradique Mendes",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h210",
-    "text": "O coração não envelhece; criam-se-lhe rugas é que sim.",
-    "author": "Eça de Queirós",
-    "source": "A Cidade e as Serras",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h211",
-    "text": "A vida é feita de perdas, e nem sempre se ganha o que se perde.",
-    "author": "Machado de Assis",
-    "source": "Esaú e Jacó",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
     "id": "pt-h212",
     "text": "Há coisas que melhor se dizem calando.",
     "author": "Machado de Assis",
@@ -108,38 +20,6 @@
     "text": "A melhor definição do amor não vale um beijo de moça namorada.",
     "author": "Machado de Assis",
     "source": "Dom Casmurro",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h215",
-    "text": "Não se aprende nada quando se julga que se sabe tudo.",
-    "author": "Machado de Assis",
-    "source": "Histórias sem Data",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h216",
-    "text": "Há nas almas algumas dobras escuras, onde a melhor das nossas qualidades vai por vezes esconder-se.",
-    "author": "Machado de Assis",
-    "source": "Quincas Borba",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h217",
-    "text": "A vaidade, essa adega de muitos vinhos, é também a mais doce companheira da solidão.",
-    "author": "Machado de Assis",
-    "source": "Memórias Póstumas de Brás Cubas",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h218",
-    "text": "Tudo nos vem do acaso e da necessidade; e a vaidade é a flor que nasce nesse jardim.",
-    "author": "Machado de Assis",
-    "source": "Quincas Borba",
     "category": "wit",
     "locale": "pt"
   },
@@ -212,6 +92,86 @@
     "text": "Quem com gatos se deita com pulgas se levanta.",
     "author": "Provérbio popular",
     "source": "Sabedoria popular",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n017",
+    "text": "Todas as cartas de amor são ridículas. Não seriam cartas de amor se não fossem ridículas.",
+    "author": "Álvaro de Campos",
+    "source": "Todas as cartas de amor",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n018",
+    "text": "Come chocolates, pequena; come chocolates!",
+    "author": "Álvaro de Campos",
+    "source": "Tabacaria",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n023",
+    "text": "Ai que prazer não cumprir um dever, ter um livro para ler e não o fazer!",
+    "author": "Fernando Pessoa",
+    "source": "Liberdade",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n027",
+    "text": "Pensar é estar doente dos olhos.",
+    "author": "Alberto Caeiro",
+    "source": "O Guardador de Rebanhos",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n033",
+    "text": "Marcela amou-me durante quinze meses e onze contos de réis; nada menos.",
+    "author": "Machado de Assis",
+    "source": "Memórias Póstumas de Brás Cubas",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n034",
+    "text": "Matamos o tempo; o tempo nos enterra.",
+    "author": "Machado de Assis",
+    "source": "Memórias Póstumas de Brás Cubas",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n035",
+    "text": "Suporta-se com paciência a cólica do próximo.",
+    "author": "Machado de Assis",
+    "source": "Memórias Póstumas de Brás Cubas",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n036",
+    "text": "Não te irrites se te pagarem mal um benefício: antes cair das nuvens, que de um terceiro andar.",
+    "author": "Machado de Assis",
+    "source": "Memórias Póstumas de Brás Cubas",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n038",
+    "text": "Deus te livre, leitor, de uma ideia fixa; antes um argueiro, antes uma trave no olho.",
+    "author": "Machado de Assis",
+    "source": "Memórias Póstumas de Brás Cubas",
+    "category": "wit",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n040",
+    "text": "Este governo não há de cair, porque não é um edifício. Tem de sair com benzina, porque é uma nódoa.",
+    "author": "Eça de Queirós",
+    "source": "O Conde de Abranhos",
     "category": "wit",
     "locale": "pt"
   }

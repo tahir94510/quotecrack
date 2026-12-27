@@ -96,24 +96,8 @@
     "locale": "de"
   },
   {
-    "id": "de-w015",
-    "text": "Wer weniger hat, als er begehrt, muss wissen, dass er mehr hat, als er verdient.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-w016",
     "text": "Es ist fast unmöglich, die Fackel der Wahrheit durch ein Gedränge zu tragen, ohne jemandem den Bart zu sengen.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w017",
-    "text": "Phantasie und Wissen liegen oft näher beieinander, als man denkt.",
     "author": "Georg Christoph Lichtenberg",
     "source": "Sudelbücher",
     "category": "wisdom",
@@ -131,7 +115,7 @@
     "id": "de-w019",
     "text": "Zwei Dinge sind unendlich, das Universum und die menschliche Dummheit, aber beim Universum bin ich mir noch nicht ganz sicher.",
     "author": "Albert Einstein",
-    "source": "zugeschrieben",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },
@@ -139,23 +123,7 @@
     "id": "de-w020",
     "text": "Probleme kann man niemals mit derselben Denkweise lösen, durch die sie entstanden sind.",
     "author": "Albert Einstein",
-    "source": "zugeschrieben",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w021",
-    "text": "Es gibt nur zwei Tage im Jahr, an denen man gar nichts tun kann: der eine heißt gestern, der andere morgen.",
-    "author": "Albert Einstein",
-    "source": "zugeschrieben",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w022",
-    "text": "Der ist mein Feind, der mir die Wahrheit verbirgt.",
-    "author": "Gotthold Ephraim Lessing",
-    "source": "Nathan der Weise",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },
@@ -172,14 +140,6 @@
     "text": "Die Eule der Minerva beginnt erst mit der einbrechenden Dämmerung ihren Flug.",
     "author": "Georg Wilhelm Friedrich Hegel",
     "source": "Grundlinien der Philosophie des Rechts",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w027",
-    "text": "Der Wille zur Macht ist das Grundprinzip alles Lebendigen, das nach Wachstum und Überwindung strebt.",
-    "author": "Friedrich Nietzsche",
-    "source": "Der Wille zur Macht",
     "category": "wisdom",
     "locale": "de"
   },

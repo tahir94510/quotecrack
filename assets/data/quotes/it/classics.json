@@ -9,15 +9,6 @@
     "note": "L'ultimo verso dell'Inferno di Dante: risaliti dall'abisso, 'e quindi uscimmo a riveder le stelle'."
   },
   {
-    "id": "it-c002",
-    "text": "Considerate la vostra semenza: fatti non foste a viver come bruti.",
-    "author": "Dante Alighieri",
-    "source": "Divina Commedia, Inferno",
-    "category": "classics",
-    "locale": "it",
-    "note": "Dall'orazione di Ulisse (Inferno XXVI): 'fatti non foste a viver come bruti, ma per seguir virtute e canoscenza'."
-  },
-  {
     "id": "it-c003",
     "text": "Galeotto fu 'l libro e chi lo scrisse: quel giorno più non vi leggemmo avante.",
     "author": "Dante Alighieri",
@@ -120,22 +111,6 @@
     "category": "classics",
     "locale": "it",
     "note": "Dal 'Principe' di Machiavelli: il principe deve 'imparare a non essere buono' quando serve — il realismo politico."
-  },
-  {
-    "id": "it-c015",
-    "text": "Nel governare gli stati, gli uomini si guadagnano più con le opere che con le parole.",
-    "author": "Niccolò Machiavelli",
-    "source": "Discorsi sopra la prima deca di Tito Livio",
-    "category": "classics",
-    "locale": "it"
-  },
-  {
-    "id": "it-c016",
-    "text": "Erano disposti ad andare in galera per le idee, purché altri ce le mettesse.",
-    "author": "Niccolò Machiavelli",
-    "source": "La Mandragola",
-    "category": "classics",
-    "locale": "it"
   },
   {
     "id": "it-c017",

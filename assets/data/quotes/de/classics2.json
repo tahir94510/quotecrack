@@ -90,7 +90,7 @@
   },
   {
     "id": "de-c213",
-    "text": "Der Mensch ist mehr, als ihr von ihm gehalten.",
+    "text": "Der Mensch ist mehr, als Sie von ihm gehalten.",
     "author": "Friedrich Schiller",
     "source": "Don Karlos",
     "category": "classics",
@@ -137,18 +137,10 @@
     "locale": "de"
   },
   {
-    "id": "de-c219",
-    "text": "Kein Mensch ist so frei, dass er nicht durch seine Pflichten gebunden wäre.",
-    "author": "Immanuel Kant",
-    "source": "Metaphysik der Sitten",
-    "category": "classics",
-    "locale": "de"
-  },
-  {
-    "id": "de-c220",
-    "text": "Der bestirnte Himmel über mir und das moralische Gesetz in mir erfüllen mich mit Ehrfurcht.",
-    "author": "Immanuel Kant",
-    "source": "Kritik der praktischen Vernunft",
+    "id": "de-n001",
+    "text": "Hier bin ich Mensch, hier darf ich's sein!",
+    "author": "Johann Wolfgang von Goethe",
+    "source": "Faust I",
     "category": "classics",
     "locale": "de"
   }

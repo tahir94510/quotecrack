@@ -17,17 +17,9 @@
   },
   {
     "id": "de-w203",
-    "text": "Es ist nicht der Zweifel, es ist die Gewissheit, die wahnsinnig macht.",
+    "text": "Nicht der Zweifel, die Gewissheit ist das, was wahnsinnig macht.",
     "author": "Friedrich Nietzsche",
     "source": "Ecce homo",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w204",
-    "text": "Der Glaube an die Wahrheit beginnt mit dem Zweifel an allen bisher geglaubten Wahrheiten.",
-    "author": "Friedrich Nietzsche",
-    "source": "Menschliches, Allzumenschliches",
     "category": "wisdom",
     "locale": "de"
   },
@@ -59,7 +51,7 @@
     "id": "de-w208",
     "text": "Nicht alles, was zählt, ist zählbar, und nicht alles, was zählbar ist, zählt.",
     "author": "Albert Einstein",
-    "source": "zugeschrieben",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },
@@ -67,7 +59,7 @@
     "id": "de-w209",
     "text": "Der gesunde Menschenverstand ist nichts anderes als eine Ansammlung von Vorurteilen, die man bis zum achtzehnten Lebensjahr erworben hat.",
     "author": "Albert Einstein",
-    "source": "zugeschrieben",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },
@@ -96,26 +88,10 @@
     "locale": "de"
   },
   {
-    "id": "de-w213",
-    "text": "Das Leben ist eine fortgesetzte Lektion, die uns lehrt, dass wir wenig wissen.",
-    "author": "Arthur Schopenhauer",
-    "source": "Aphorismen zur Lebensweisheit",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-w214",
     "text": "Das Leben schwingt wie ein Pendel hin und her zwischen dem Schmerz und der Langeweile.",
     "author": "Arthur Schopenhauer",
     "source": "Die Welt als Wille und Vorstellung",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w215",
-    "text": "Die Höflichkeit ist zur Natur, was die Wärme zum Wachs ist.",
-    "author": "Arthur Schopenhauer",
-    "source": "Aphorismen zur Lebensweisheit",
     "category": "wisdom",
     "locale": "de"
   },
@@ -137,15 +113,7 @@
   },
   {
     "id": "de-w218",
-    "text": "Der Mensch liebt die Gesellschaft, und wäre es nur die einer brennenden Kerze.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w219",
-    "text": "Man kann nicht verlangen, dass die Vernunft alles beweise, was sie behauptet.",
+    "text": "Der Mensch liebt die Gesellschaft, und sollte es auch nur die von einem brennenden Rauchkerzchen sein.",
     "author": "Georg Christoph Lichtenberg",
     "source": "Sudelbücher",
     "category": "wisdom",
@@ -163,13 +131,13 @@
     "id": "de-w221",
     "text": "Auch aus Steinen, die einem in den Weg gelegt werden, kann man Schönes bauen.",
     "author": "Johann Wolfgang von Goethe",
-    "source": "Maximen und Reflexionen",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },
   {
     "id": "de-w223",
-    "text": "Es ist nicht genug zu wissen, man muss auch anwenden.",
+    "text": "Es ist nicht genug, zu wissen, man muss auch anwenden; es ist nicht genug, zu wollen, man muss auch tun.",
     "author": "Johann Wolfgang von Goethe",
     "source": "Wilhelm Meisters Wanderjahre",
     "category": "wisdom",
@@ -208,18 +176,74 @@
     "locale": "de"
   },
   {
-    "id": "de-w229",
-    "text": "Alles Vergängliche ist nur ein Schein der ewigen Wahrheit, die dahinter ruht.",
-    "author": "Arthur Schopenhauer",
-    "source": "Die Welt als Wille und Vorstellung",
+    "id": "de-w230",
+    "text": "Der Friedenszustand ist kein Naturzustand; er muss also gestiftet werden.",
+    "author": "Immanuel Kant",
+    "source": "Zum ewigen Frieden",
     "category": "wisdom",
     "locale": "de"
   },
   {
-    "id": "de-w230",
-    "text": "Der Friede ist kein Naturzustand, sondern muss von den Menschen gestiftet werden.",
-    "author": "Immanuel Kant",
-    "source": "Zum ewigen Frieden",
+    "id": "de-n002",
+    "text": "Wo viel Licht ist, ist starker Schatten.",
+    "author": "Johann Wolfgang von Goethe",
+    "source": "Götz von Berlichingen",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n005",
+    "text": "So fühlt man Absicht, und man ist verstimmt.",
+    "author": "Johann Wolfgang von Goethe",
+    "source": "Torquato Tasso",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n008",
+    "text": "Von der Stirne heiß rinnen muss der Schweiß, soll das Werk den Meister loben.",
+    "author": "Friedrich Schiller",
+    "source": "Das Lied von der Glocke",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n011",
+    "text": "Man muss etwas Neues machen, um etwas Neues zu sehen.",
+    "author": "Georg Christoph Lichtenberg",
+    "source": "Sudelbücher",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n015",
+    "text": "Man kann nicht allen helfen, sagt der Engherzige und hilft keinem.",
+    "author": "Marie von Ebner-Eschenbach",
+    "source": "Aphorismen",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n024",
+    "text": "Hier stehe ich, ich kann nicht anders.",
+    "author": "Martin Luther",
+    "source": "Zugeschrieben",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n025",
+    "text": "Die stillsten Worte sind es, welche den Sturm bringen.",
+    "author": "Friedrich Nietzsche",
+    "source": "Also sprach Zarathustra",
+    "category": "wisdom",
+    "locale": "de"
+  },
+  {
+    "id": "de-n026",
+    "text": "Gedanken, die mit Taubenfüßen kommen, lenken die Welt.",
+    "author": "Friedrich Nietzsche",
+    "source": "Also sprach Zarathustra",
     "category": "wisdom",
     "locale": "de"
   }

@@ -8,16 +8,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w203",
-    "text": "Penso muitas vezes que seria feliz se pudesse não ter sido nada disto. Mas então não seria eu.",
-    "author": "Fernando Pessoa",
-    "source": "Livro do Desassossego",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w204",
-    "text": "Cumpre o teu destino, rega tuas plantas, ama as tuas rosas. O resto é a sombra de árvores alheias.",
+    "text": "Segue o teu destino, rega as tuas plantas, ama as tuas rosas. O resto é a sombra de árvores alheias.",
     "author": "Ricardo Reis",
     "source": "Odes de Ricardo Reis",
     "category": "wisdom",
@@ -84,22 +76,6 @@
     "text": "Quem muito escolhe acaba com o pior.",
     "author": "Sabedoria popular",
     "source": "Sabedoria popular",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w214",
-    "text": "A justiça, dilatada além de certo termo, é injustiça.",
-    "author": "Rui Barbosa",
-    "source": "Oração aos Moços",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w215",
-    "text": "Não há, na vida humana, situação que a ciência e a virtude não possam remir.",
-    "author": "Rui Barbosa",
-    "source": "Oração aos Moços",
     "category": "wisdom",
     "locale": "pt"
   },
@@ -200,10 +176,106 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w230",
-    "text": "Liberdade não se concede; conquista-se. E o pão da liberdade amassa-se com suor.",
-    "author": "Rui Barbosa",
-    "source": "Oração aos Moços",
+    "id": "pt-n010",
+    "text": "Melhor é merecê-los sem os ter, que possuí-los sem os merecer.",
+    "author": "Luís de Camões",
+    "source": "Os Lusíadas",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n013",
+    "text": "Para falar ao vento bastam palavras; para falar ao coração são necessárias obras.",
+    "author": "Padre António Vieira",
+    "source": "Sermão da Sexagésima",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n014",
+    "text": "Palavras sem obras são tiro sem bala; atroam, mas não ferem.",
+    "author": "Padre António Vieira",
+    "source": "Sermão da Sexagésima",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n015",
+    "text": "Quem quer mais do que lhe convém, perde o que quer e o que tem.",
+    "author": "Padre António Vieira",
+    "source": "Sermão de Santo António",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n016",
+    "text": "O livro é um mudo que fala, um surdo que responde, um cego que guia, um morto que vive.",
+    "author": "Padre António Vieira",
+    "source": "Atribuído",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n022",
+    "text": "O mito é o nada que é tudo.",
+    "author": "Fernando Pessoa",
+    "source": "Mensagem",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n029",
+    "text": "Eu não tenho filosofia: tenho sentidos.",
+    "author": "Alberto Caeiro",
+    "source": "O Guardador de Rebanhos",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n031",
+    "text": "Sábio é o que se contenta com o espetáculo do mundo.",
+    "author": "Ricardo Reis",
+    "source": "Odes",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n037",
+    "text": "Crê em ti; mas nem sempre duvides dos outros.",
+    "author": "Machado de Assis",
+    "source": "Memórias Póstumas de Brás Cubas",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n041",
+    "text": "A curiosidade leva por um lado a escutar às portas, e por outro a descobrir a América.",
+    "author": "Eça de Queirós",
+    "source": "Atribuído",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n043",
+    "text": "Não chores, meu filho; não chores, que a vida é luta renhida: viver é lutar.",
+    "author": "Gonçalves Dias",
+    "source": "Canção do Tamoio",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n046",
+    "text": "Oh! Bendito o que semeia livros, livros à mão-cheia, e manda o povo pensar!",
+    "author": "Castro Alves",
+    "source": "O Livro e a América",
+    "category": "wisdom",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n049",
+    "text": "O sertanejo é, antes de tudo, um forte.",
+    "author": "Euclides da Cunha",
+    "source": "Os Sertões",
     "category": "wisdom",
     "locale": "pt"
   }

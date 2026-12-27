@@ -73,7 +73,7 @@
   },
   {
     "id": "es-l212",
-    "text": "La princesa está triste; qué tendrá la princesa? Los suspiros se escapan de su boca de fresa.",
+    "text": "La princesa está triste; ¿qué tendrá la princesa? Los suspiros se escapan de su boca de fresa.",
     "author": "Rubén Darío",
     "source": "Sonatina",
     "category": "literature",
@@ -113,7 +113,7 @@
   },
   {
     "id": "es-l217",
-    "text": "En perseguirme, mundo, qué interesas? En qué te ofendo, cuando solo intento poner bellezas en mi entendimiento?",
+    "text": "En perseguirme, mundo, ¿qué interesas? ¿En qué te ofendo, cuando solo intento poner bellezas en mi entendimiento?",
     "author": "Sor Juana Inés de la Cruz",
     "source": "Sonetos",
     "category": "literature",
@@ -128,16 +128,8 @@
     "locale": "es"
   },
   {
-    "id": "es-l219",
-    "text": "En una noche oscura ardía mi pecho de amor inflamado.",
-    "author": "San Juan de la Cruz",
-    "source": "Noche oscura del alma",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
     "id": "es-l220",
-    "text": "Adónde te escondiste, Amado, y me dejaste con gemido?",
+    "text": "¿Adónde te escondiste, Amado, y me dejaste con gemido?",
     "author": "San Juan de la Cruz",
     "source": "Cántico espiritual",
     "category": "literature",
@@ -201,7 +193,7 @@
   },
   {
     "id": "es-l229",
-    "text": "Anoche cuando dormía soñé, bendita ilusión, que una fontana fluía dentro de mi corazón.",
+    "text": "Anoche cuando dormía soñé, ¡bendita ilusión!, que una fontana fluía dentro de mi corazón.",
     "author": "Antonio Machado",
     "source": "Soledades",
     "category": "literature",
@@ -216,10 +208,122 @@
     "locale": "es"
   },
   {
-    "id": "es-l231",
-    "text": "Hoy busco en la memoria del olvido tu reír de aljófar fugitivo y el suspiro de tu voz callada.",
+    "id": "es-n005",
+    "text": "No todo lo que se ama se desea, ni todo lo que se desea se ama.",
+    "author": "Miguel de Cervantes",
+    "source": "La Galatea",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n007",
+    "text": "Bien podrán los encantadores quitarme la ventura, pero el esfuerzo y el ánimo será imposible.",
+    "author": "Miguel de Cervantes",
+    "source": "Don Quijote de la Mancha",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n009",
+    "text": "Retirado en la paz de estos desiertos, con pocos, pero doctos libros juntos, vivo en conversación con los difuntos.",
+    "author": "Francisco de Quevedo",
+    "source": "Desde la Torre",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n011",
+    "text": "Ayer se fue; mañana no ha llegado; hoy se está yendo sin parar un punto.",
+    "author": "Francisco de Quevedo",
+    "source": "Sonetos",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n016",
+    "text": "Cuentan de un sabio que un día tan pobre y mísero estaba, que solo se sustentaba de unas hierbas que cogía.",
+    "author": "Pedro Calderón de la Barca",
+    "source": "La vida es sueño",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n023",
+    "text": "Todo pasa y todo queda, pero lo nuestro es pasar, pasar haciendo caminos, caminos sobre la mar.",
+    "author": "Antonio Machado",
+    "source": "Proverbios y cantares",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n025",
+    "text": "Converso con el hombre que siempre va conmigo.",
+    "author": "Antonio Machado",
+    "source": "Retrato",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n030",
+    "text": "¿Qué es poesía? ¿Y tú me lo preguntas? Poesía eres tú.",
     "author": "Gustavo Adolfo Bécquer",
     "source": "Rimas",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n031",
+    "text": "Los suspiros son aire y van al aire. Las lágrimas son agua y van al mar.",
+    "author": "Gustavo Adolfo Bécquer",
+    "source": "Rimas",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n032",
+    "text": "El alma que hablar puede con los ojos, también puede besar con la mirada.",
+    "author": "Gustavo Adolfo Bécquer",
+    "source": "Rimas",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n033",
+    "text": "Hoy la tierra y los cielos me sonríen; hoy llega al fondo de mi alma el sol.",
+    "author": "Gustavo Adolfo Bécquer",
+    "source": "Rimas",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n034",
+    "text": "Dicen que no hablan las plantas, ni las fuentes, ni los pájaros.",
+    "author": "Rosalía de Castro",
+    "source": "En las orillas del Sar",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n035",
+    "text": "Yo soy aquel que ayer no más decía el verso azul y la canción profana.",
+    "author": "Rubén Darío",
+    "source": "Cantos de vida y esperanza",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n036",
+    "text": "Yo soy un hombre sincero de donde crece la palma.",
+    "author": "José Martí",
+    "source": "Versos sencillos",
+    "category": "literature",
+    "locale": "es"
+  },
+  {
+    "id": "es-n047",
+    "text": "Buscando mis amores, iré por esos montes y riberas.",
+    "author": "San Juan de la Cruz",
+    "source": "Cántico espiritual",
     "category": "literature",
     "locale": "es"
   }

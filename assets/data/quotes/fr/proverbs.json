@@ -472,14 +472,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-119",
-    "text": "Je pense, donc je suis, était si ferme et si assurée que je pouvais la recevoir sans scrupule.",
-    "author": "René Descartes",
-    "source": "Discours de la méthode",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
     "id": "fr-120",
     "text": "Le bon sens est la chose du monde la mieux partagée.",
     "author": "René Descartes",
@@ -507,7 +499,7 @@
     "id": "fr-123",
     "text": "J'ai décidé d'être heureux parce que c'est bon pour la santé.",
     "author": "Voltaire",
-    "source": "Le Sottisier",
+    "source": "Attribué",
     "category": "proverbs",
     "locale": "fr"
   },
@@ -539,7 +531,7 @@
     "id": "fr-128",
     "text": "Rien n'est plus puissant qu'une idée dont l'heure est venue.",
     "author": "Victor Hugo",
-    "source": "Histoire d'un crime",
+    "source": "Attribué",
     "category": "proverbs",
     "locale": "fr"
   },

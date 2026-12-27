@@ -545,9 +545,9 @@
   },
   {
     "id": "de-146",
-    "text": "Das also war des Pudels Kern, das hätte ich nicht gedacht.",
+    "text": "Das also war des Pudels Kern!",
     "author": "Johann Wolfgang von Goethe",
-    "source": "Faust",
+    "source": "Faust I",
     "category": "proverbs",
     "locale": "de"
   },
@@ -584,16 +584,8 @@
     "locale": "de"
   },
   {
-    "id": "de-153",
-    "text": "Was uns nicht umbringt, das macht uns nur noch stärker.",
-    "author": "Friedrich Nietzsche",
-    "source": "Götzen-Dämmerung",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-154",
-    "text": "Wer ein Warum zu leben hat, der erträgt fast jedes Wie.",
+    "text": "Hat man sein Warum des Lebens, so verträgt man sich fast mit jedem Wie.",
     "author": "Friedrich Nietzsche",
     "source": "Götzen-Dämmerung",
     "category": "proverbs",

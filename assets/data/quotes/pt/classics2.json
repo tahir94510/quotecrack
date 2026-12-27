@@ -8,26 +8,10 @@
     "locale": "pt"
   },
   {
-    "id": "pt-c202",
-    "text": "Fracos serão, na guerra desumana, se a sua valentia não amparam.",
-    "author": "Luís de Camões",
-    "source": "Os Lusíadas",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
     "id": "pt-c203",
     "text": "Ó glória de mandar! Ó vã cobiça desta vaidade a quem chamamos Fama!",
     "author": "Luís de Camões",
     "source": "Os Lusíadas",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-c204",
-    "text": "Que matéria sem nódoa nem reparo tu só, tu, das delícias deste prado.",
-    "author": "Luís de Camões",
-    "source": "Sonetos",
     "category": "classics",
     "locale": "pt"
   },
@@ -64,50 +48,10 @@
     "locale": "pt"
   },
   {
-    "id": "pt-c209",
-    "text": "Suspende ó forte gente o duro intento; o vosso esforço e brio só pretende.",
-    "author": "Luís de Camões",
-    "source": "Os Lusíadas",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-c210",
-    "text": "Tudo o passado é sonho. Mas nem todo o sonho que sonhamos é passado.",
-    "author": "Antero de Quental",
-    "source": "Sonetos Completos",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
     "id": "pt-c211",
     "text": "Na mão de Deus, na sua mão direita, descansou afinal meu coração.",
     "author": "Antero de Quental",
     "source": "Sonetos Completos",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-c212",
-    "text": "Liberdade que à sombra dos teus pés altíssimos floresce, dá-me a forte alegria de viver.",
-    "author": "Antero de Quental",
-    "source": "Sonetos Completos",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-c213",
-    "text": "Só o silêncio é grande; tudo o mais é fraqueza.",
-    "author": "Antero de Quental",
-    "source": "Sonetos Completos",
-    "category": "classics",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-c214",
-    "text": "Bento, leitor amigo, era um menino de olhos vivos e cabeça inquieta.",
-    "author": "Machado de Assis",
-    "source": "Dom Casmurro",
     "category": "classics",
     "locale": "pt"
   },
@@ -136,26 +80,93 @@
     "locale": "pt"
   },
   {
-    "id": "pt-c218",
-    "text": "Lisboa, com as suas casas amontoadas no alto das colinas, surgia banhada da luz mole de uma tarde de outono.",
-    "author": "Eça de Queirós",
-    "source": "Os Maias",
+    "id": "pt-n001",
+    "text": "Todo o mundo é composto de mudança, tomando sempre novas qualidades.",
+    "author": "Luís de Camões",
+    "source": "Sonetos",
     "category": "classics",
     "locale": "pt"
   },
   {
-    "id": "pt-c219",
-    "text": "Luísa estendeu-se na rede preguiçosamente, com o livro aberto sobre o regaço, e os olhos perdidos na luz do jardim.",
-    "author": "Eça de Queirós",
-    "source": "O Primo Basílio",
+    "id": "pt-n002",
+    "text": "Continuamente vemos novidades, diferentes em tudo da esperança.",
+    "author": "Luís de Camões",
+    "source": "Sonetos",
     "category": "classics",
     "locale": "pt"
   },
   {
-    "id": "pt-c220",
-    "text": "Eram seis horas duma manhã de Abril. Toda a casa dormia ainda, num silêncio só quebrado pelo cantar dos galos.",
-    "author": "Eça de Queirós",
-    "source": "O Crime do Padre Amaro",
+    "id": "pt-n003",
+    "text": "Sete anos de pastor Jacob servia Labão, pai de Raquel, serrana bela.",
+    "author": "Luís de Camões",
+    "source": "Sonetos",
+    "category": "classics",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n004",
+    "text": "É um não querer mais que bem querer; é um andar solitário entre a gente.",
+    "author": "Luís de Camões",
+    "source": "Sonetos",
+    "category": "classics",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n005",
+    "text": "Descalça vai para a fonte Leonor pela verdura; vai formosa, e não segura.",
+    "author": "Luís de Camões",
+    "source": "Redondilhas",
+    "category": "classics",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n006",
+    "text": "Onde a terra se acaba e o mar começa.",
+    "author": "Luís de Camões",
+    "source": "Os Lusíadas",
+    "category": "classics",
+    "locale": "pt",
+    "note": "De 'Os Lusíadas': é assim que Camões descreve Portugal, na ponta da Europa."
+  },
+  {
+    "id": "pt-n007",
+    "text": "Estavas, linda Inês, posta em sossego, de teus anos colhendo doce fruto.",
+    "author": "Luís de Camões",
+    "source": "Os Lusíadas",
+    "category": "classics",
+    "locale": "pt",
+    "note": "Começo do episódio de Inês de Castro em 'Os Lusíadas', a história de amor mais célebre de Portugal."
+  },
+  {
+    "id": "pt-n008",
+    "text": "Que eu canto o peito ilustre lusitano, a quem Neptuno e Marte obedeceram.",
+    "author": "Luís de Camões",
+    "source": "Os Lusíadas",
+    "category": "classics",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n009",
+    "text": "Onde pode acolher-se um fraco humano, onde terá segura a curta vida?",
+    "author": "Luís de Camões",
+    "source": "Os Lusíadas",
+    "category": "classics",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n011",
+    "text": "Menina e moça me levaram de casa de minha mãe para muito longe.",
+    "author": "Bernardim Ribeiro",
+    "source": "Menina e Moça",
+    "category": "classics",
+    "locale": "pt",
+    "note": "Primeira frase de 'Menina e Moça', de 1554, uma das mais conhecidas da prosa portuguesa."
+  },
+  {
+    "id": "pt-n012",
+    "text": "Ai flores, ai flores do verde pino, se sabedes novas do meu amigo!",
+    "author": "D. Dinis",
+    "source": "Cantigas de amigo",
     "category": "classics",
     "locale": "pt"
   }

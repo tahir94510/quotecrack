@@ -143,14 +143,14 @@
     "id": "wis-021",
     "text": "Go confidently in the direction of your dreams. Live the life you have imagined.",
     "author": "Henry David Thoreau",
-    "source": "Walden, 1854, adapted",
+    "source": "Attributed",
     "category": "wisdom"
   },
   {
     "id": "wis-022",
     "text": "It is not what you look at that matters, it is what you see.",
     "author": "Henry David Thoreau",
-    "source": "Journal, 1851",
+    "source": "Attributed",
     "category": "wisdom"
   },
   {
@@ -345,13 +345,6 @@
   {
     "id": "wis-051",
     "text": "Time stays long enough for anyone who will use it.",
-    "author": "Leonardo da Vinci",
-    "source": "Attributed",
-    "category": "wisdom"
-  },
-  {
-    "id": "wis-052",
-    "text": "I have been impressed with the urgency of doing. Knowing is not enough; we must apply.",
     "author": "Leonardo da Vinci",
     "source": "Attributed",
     "category": "wisdom"
@@ -598,7 +591,7 @@
     "id": "wis-092",
     "text": "Knowledge is the pathway from slavery to freedom.",
     "author": "Frederick Douglass",
-    "source": "Narrative, 1845, adapted",
+    "source": "Attributed",
     "category": "wisdom"
   },
   {
@@ -864,7 +857,7 @@
     "id": "sci-017",
     "text": "The present is theirs; the future, for which I really worked, is mine.",
     "author": "Nikola Tesla",
-    "source": "Interview, 1927",
+    "source": "Attributed",
     "category": "wisdom"
   },
   {
@@ -934,7 +927,7 @@
     "id": "sci-027",
     "text": "Observation is a passive science, experimentation an active science.",
     "author": "Claude Bernard",
-    "source": "Experimental Medicine, 1865",
+    "source": "Attributed",
     "category": "wisdom"
   },
   {

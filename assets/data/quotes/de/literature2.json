@@ -24,14 +24,6 @@
     "locale": "de"
   },
   {
-    "id": "de-l204",
-    "text": "Und neue Lieder spielst du mir, ich aber höre nur das alte.",
-    "author": "Johann Wolfgang von Goethe",
-    "source": "An den Mond",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
     "id": "de-l205",
     "text": "Selig, wer sich vor der Welt ohne Hass verschließt, einen Freund am Busen hält und mit dem genießt.",
     "author": "Johann Wolfgang von Goethe",
@@ -49,17 +41,9 @@
   },
   {
     "id": "de-l207",
-    "text": "Ein Gleiches: Warte nur, balde ruhest du auch.",
+    "text": "Warte nur, balde ruhest du auch.",
     "author": "Johann Wolfgang von Goethe",
     "source": "Wandrers Nachtlied",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
-    "id": "de-l208",
-    "text": "Wer nie sein Brot im Bette aß, weiß nicht, wie Krümel schmecken.",
-    "author": "Heinrich Heine",
-    "source": "Gedanken und Einfälle",
     "category": "literature",
     "locale": "de"
   },
@@ -121,7 +105,7 @@
   },
   {
     "id": "de-l216",
-    "text": "Und manchmal richtet er die Lider auf, dann geht ein Bild hinein, geht durch der Glieder angespannte Stille.",
+    "text": "Nur manchmal schiebt der Vorhang der Pupille sich lautlos auf. Dann geht ein Bild hinein.",
     "author": "Rainer Maria Rilke",
     "source": "Der Panther",
     "category": "literature",
@@ -129,7 +113,7 @@
   },
   {
     "id": "de-l217",
-    "text": "Was aber bleibet, stiften die Dichter.",
+    "text": "Was bleibet aber, stiften die Dichter.",
     "author": "Friedrich Hölderlin",
     "source": "Andenken",
     "category": "literature",
@@ -137,7 +121,7 @@
   },
   {
     "id": "de-l218",
-    "text": "Komm! ins Offene, Freund! zwar glänzt ein Weniges heute nur drunten im Tale.",
+    "text": "Komm! ins Offene, Freund! zwar glänzt ein Weniges heute nur herunter.",
     "author": "Friedrich Hölderlin",
     "source": "Der Gang aufs Land",
     "category": "literature",
@@ -178,16 +162,8 @@
   {
     "id": "de-l223",
     "text": "Es ist so still; die Heide liegt im warmen Mittagssonnenstrahle.",
-    "author": "Annette von Droste-Hülshoff",
-    "source": "Heidebilder",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
-    "id": "de-l224",
-    "text": "Halte fest: du hast vom Leben doch am Ende nur dich selber.",
-    "author": "Theodor Fontane",
-    "source": "Ausgang",
+    "author": "Theodor Storm",
+    "source": "Abseits",
     "category": "literature",
     "locale": "de"
   },
@@ -200,10 +176,74 @@
     "locale": "de"
   },
   {
-    "id": "de-l229",
-    "text": "Mädchen, sei nicht so vermessen, wenn du deinen Liebsten siehst.",
-    "author": "Heinrich Heine",
-    "source": "Buch der Lieder",
+    "id": "de-n003",
+    "text": "Vom Eise befreit sind Strom und Bäche durch des Frühlings holden, belebenden Blick.",
+    "author": "Johann Wolfgang von Goethe",
+    "source": "Faust I",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n004",
+    "text": "Die ich rief, die Geister, werd ich nun nicht los.",
+    "author": "Johann Wolfgang von Goethe",
+    "source": "Der Zauberlehrling",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n009",
+    "text": "Ich sei, gewährt mir die Bitte, in eurem Bunde der dritte!",
+    "author": "Friedrich Schiller",
+    "source": "Die Bürgschaft",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n017",
+    "text": "Schläft ein Lied in allen Dingen, die da träumen fort und fort.",
+    "author": "Joseph von Eichendorff",
+    "source": "Wünschelrute",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n018",
+    "text": "Es war, als hätt der Himmel die Erde still geküsst.",
+    "author": "Joseph von Eichendorff",
+    "source": "Mondnacht",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n019",
+    "text": "Der Mond ist aufgegangen, die goldnen Sternlein prangen am Himmel hell und klar.",
+    "author": "Matthias Claudius",
+    "source": "Abendlied",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n021",
+    "text": "Frühling lässt sein blaues Band wieder flattern durch die Lüfte.",
+    "author": "Eduard Mörike",
+    "source": "Er ist's",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n022",
+    "text": "Die Blätter fallen, fallen wie von weit, als welkten in den Himmeln ferne Gärten.",
+    "author": "Rainer Maria Rilke",
+    "source": "Herbst",
+    "category": "literature",
+    "locale": "de"
+  },
+  {
+    "id": "de-n023",
+    "text": "Herr von Ribbeck auf Ribbeck im Havelland, ein Birnbaum in seinem Garten stand.",
+    "author": "Theodor Fontane",
+    "source": "Herr von Ribbeck",
     "category": "literature",
     "locale": "de"
   }

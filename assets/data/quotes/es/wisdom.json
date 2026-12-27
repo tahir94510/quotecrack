@@ -8,26 +8,10 @@
     "locale": "es"
   },
   {
-    "id": "es-w003",
-    "text": "La vida es aquello que te va sucediendo mientras te empeñas en hacer otros planes.",
-    "author": "Antonio Machado",
-    "source": "Proverbios y cantares",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w004",
     "text": "Hoy es siempre todavía, toda la vida es ahora.",
     "author": "Antonio Machado",
     "source": "Proverbios y cantares",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w006",
-    "text": "Saber esperar es el gran secreto de la vida.",
-    "author": "Concepción Arenal",
-    "source": "La mujer del porvenir",
     "category": "wisdom",
     "locale": "es"
   },
@@ -40,14 +24,6 @@
     "locale": "es"
   },
   {
-    "id": "es-w008",
-    "text": "La sabiduría consiste en saber cuál es el siguiente paso; la virtud, en darlo.",
-    "author": "Concepción Arenal",
-    "source": "Cartas a un obrero",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w009",
     "text": "La fe que no duda es fe muerta.",
     "author": "Miguel de Unamuno",
@@ -56,40 +32,8 @@
     "locale": "es"
   },
   {
-    "id": "es-w010",
-    "text": "Aprender es como remar contra corriente: en cuanto se deja, se retrocede.",
-    "author": "Benito Pérez Galdós",
-    "source": "Discursos",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w011",
-    "text": "El secreto de la buena memoria es el secreto de la atención.",
-    "author": "Santiago Ramón y Cajal",
-    "source": "Reglas y consejos",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w012",
-    "text": "Al que madruga, la fortuna le ayuda a hilar su propio destino.",
-    "author": "Baltasar Gracián",
-    "source": "El Criticón",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w013",
     "text": "Más obran quintaesencias que fárragos.",
-    "author": "Baltasar Gracián",
-    "source": "Oráculo manual y arte de prudencia",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w014",
-    "text": "Nunca por mucho desconfiar se pierde, sino por mucho confiar.",
     "author": "Baltasar Gracián",
     "source": "Oráculo manual y arte de prudencia",
     "category": "wisdom",
@@ -107,7 +51,7 @@
     "id": "es-w016",
     "text": "Solo el que sabe es libre, y más libre el que más sabe.",
     "author": "Miguel de Unamuno",
-    "source": "Ensayos",
+    "source": "Frase atribuida",
     "category": "wisdom",
     "locale": "es"
   },
@@ -116,22 +60,6 @@
     "text": "Odia el delito y compadece al delincuente.",
     "author": "Concepción Arenal",
     "source": "El visitador del preso",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w018",
-    "text": "Que toda la vida humana es representación, y la vida es sueño.",
-    "author": "Pedro Calderón de la Barca",
-    "source": "La vida es sueño",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w020",
-    "text": "La prudencia es saber distinguir lo posible de lo imposible.",
-    "author": "Baltasar Gracián",
-    "source": "Oráculo manual y arte de prudencia",
     "category": "wisdom",
     "locale": "es"
   }

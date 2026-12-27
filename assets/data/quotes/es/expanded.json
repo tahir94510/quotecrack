@@ -9,9 +9,9 @@
   },
   {
     "id": "es-x010",
-    "text": "Despacito y buena letra, que el hacer las cosas bien importa más que el hacerlas.",
+    "text": "Despacito y buena letra: el hacer las cosas bien importa más que el hacerlas.",
     "author": "Antonio Machado",
-    "source": "Juan de Mairena",
+    "source": "Proverbios y cantares",
     "category": "literature",
     "locale": "es",
     "note": "Máxima de Antonio Machado, por boca de Juan de Mairena: 'despacito y buena letra', hacer bien las cosas."
@@ -19,7 +19,7 @@
   {
     "id": "es-x022",
     "text": "Nada te turbe, nada te espante; todo se pasa.",
-    "author": "Santa Teresa de Ávila",
+    "author": "Santa Teresa de Jesús",
     "source": "Poesías",
     "category": "wisdom",
     "locale": "es"
@@ -33,18 +33,10 @@
     "locale": "es"
   },
   {
-    "id": "es-x201",
-    "text": "Tanto monta cortar como desatar.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote de la Mancha",
-    "category": "classics",
-    "locale": "es"
-  },
-  {
     "id": "es-x203",
-    "text": "Solo se pierde lo que se guarda; solo se gana lo que se da.",
+    "text": "En cuestiones de cultura y de saber, solo se pierde lo que se guarda; solo se gana lo que se da.",
     "author": "Antonio Machado",
-    "source": "Proverbios y cantares",
+    "source": "Frase atribuida",
     "category": "wisdom",
     "locale": "es"
   },
@@ -81,16 +73,8 @@
     "locale": "es"
   },
   {
-    "id": "es-x302",
-    "text": "Procura tener a Dios delante y en la memoria.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote de la Mancha",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-x303",
-    "text": "Lo que poco cuesta, poco se estima.",
+    "text": "Lo que cuesta poco se estima en menos.",
     "author": "Miguel de Cervantes",
     "source": "Don Quijote de la Mancha",
     "category": "wisdom",

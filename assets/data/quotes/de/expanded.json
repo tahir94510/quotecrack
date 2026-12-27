@@ -1,15 +1,7 @@
 [
   {
-    "id": "de-x001",
-    "text": "Es ist nicht genug zu wollen, man muss auch tun.",
-    "author": "Johann Wolfgang von Goethe",
-    "source": "Maximen und Reflexionen",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-x002",
-    "text": "Man sieht nur das, was man weiß.",
+    "text": "Man erblickt nur, was man schon weiß und versteht.",
     "author": "Johann Wolfgang von Goethe",
     "source": "Maximen und Reflexionen",
     "category": "wisdom",
@@ -25,7 +17,7 @@
   },
   {
     "id": "de-x010",
-    "text": "Dort, wo man Bücher verbrennt, verbrennt man am Ende auch Menschen.",
+    "text": "Dort, wo man Bücher verbrennt, verbrennt man auch am Ende Menschen.",
     "author": "Heinrich Heine",
     "source": "Almansor",
     "category": "classics",
@@ -48,14 +40,6 @@
     "locale": "de"
   },
   {
-    "id": "de-x023",
-    "text": "Der Gedanke ist frei, und das soll er bleiben.",
-    "author": "Friedrich Schiller",
-    "source": "Die Räuber",
-    "category": "classics",
-    "locale": "de"
-  },
-  {
     "id": "de-x024",
     "text": "Hoffnung ist der Regenbogen über dem herabstürzenden Bach des Lebens.",
     "author": "Friedrich Nietzsche",
@@ -67,7 +51,7 @@
     "id": "de-x200",
     "text": "Behandle die Menschen so, als wären sie, was sie sein sollten.",
     "author": "Johann Wolfgang von Goethe",
-    "source": "Wilhelm Meister",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },
@@ -83,7 +67,7 @@
     "id": "de-x206",
     "text": "Die Gesundheit ist nicht alles, aber ohne Gesundheit ist alles nichts.",
     "author": "Arthur Schopenhauer",
-    "source": "Aphorismen zur Lebensweisheit",
+    "source": "Zugeschrieben",
     "category": "wisdom",
     "locale": "de"
   },

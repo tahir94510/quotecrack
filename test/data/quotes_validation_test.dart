@@ -83,7 +83,7 @@ void main() {
         final isLetter = q.alphabet.isLetter(ch);
         // Allow spaces and simple punctuation; flag stray letter-like glyphs.
         final isAllowedNonLetter = RegExp(
-          r'''[ \-'".,;:!?()…’“”—]''',
+          r'''[ \-'".,;:!?¿¡()…’“”—]''',
         ).hasMatch(ch);
         expect(
           isLetter || isAllowedNonLetter,

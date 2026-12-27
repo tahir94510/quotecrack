@@ -1,7 +1,7 @@
 [
   {
     "id": "pt-l201",
-    "text": "Tudo quanto cesso de imaginar, cumpre que o realize. Tudo quanto desejo, por o desejar já o perdi.",
+    "text": "Tudo quanto penso, tudo quanto sou é um deserto imenso onde nem eu estou.",
     "author": "Fernando Pessoa",
     "source": "Livro do Desassossego",
     "category": "literature",
@@ -64,22 +64,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-l211",
-    "text": "Beijo-te os olhos, beijo-te o cabelo, e penso em ti como se tu não fosses.",
-    "author": "Florbela Espanca",
-    "source": "Charneca em Flor",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-l212",
-    "text": "Volúpia da minha alma triste e doente, tu és a noite e eu sou a madrugada.",
-    "author": "Florbela Espanca",
-    "source": "Charneca em Flor",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
     "id": "pt-l213",
     "text": "Eu sou a que no mundo anda perdida, eu sou a que na vida não tem norte.",
     "author": "Florbela Espanca",
@@ -88,17 +72,9 @@
     "locale": "pt"
   },
   {
-    "id": "pt-l214",
-    "text": "Há um trilho de luz na minha estrada, há névoas e pedras no meu caminho.",
-    "author": "Florbela Espanca",
-    "source": "Livro de Sóror Saudade",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
     "id": "pt-l216",
-    "text": "Tenho pena das estrelas que brilham há tanto tempo, há tanto tempo.",
-    "author": "Álvaro de Campos",
+    "text": "Tenho dó das estrelas luzindo há tanto tempo, há tanto tempo...",
+    "author": "Fernando Pessoa",
     "source": "Poemas",
     "category": "literature",
     "locale": "pt"
@@ -152,14 +128,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-l224",
-    "text": "Eu não sei se é amor, se aragem, esta brisa que me afaga.",
-    "author": "Almeida Garrett",
-    "source": "Folhas Caídas",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
     "id": "pt-l225",
     "text": "Ora direis ouvir estrelas! Certo perdeste o senso! E eu vos direi, no entanto.",
     "author": "Olavo Bilac",
@@ -192,18 +160,162 @@
     "locale": "pt"
   },
   {
-    "id": "pt-l229",
-    "text": "E descobri que tudo é mais sublime quando se sabe que se há de morrer.",
+    "id": "pt-l230",
+    "text": "Nas nossas ruas, ao anoitecer, há tal soturnidade, há tal melancolia.",
+    "author": "Cesário Verde",
+    "source": "O Livro de Cesário Verde",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n019",
+    "text": "Cumpriu-se o Mar, e o Império se desfez. Senhor, falta cumprir-se Portugal!",
+    "author": "Fernando Pessoa",
+    "source": "Mensagem",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n020",
+    "text": "Quem quer passar além do Bojador tem que passar além da dor.",
+    "author": "Fernando Pessoa",
+    "source": "Mensagem",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n021",
+    "text": "Deus ao mar o perigo e o abismo deu, mas nele é que espelhou o céu.",
+    "author": "Fernando Pessoa",
+    "source": "Mensagem",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n024",
+    "text": "Grande é a poesia, a bondade e as danças... Mas o melhor do mundo são as crianças.",
+    "author": "Fernando Pessoa",
+    "source": "Liberdade",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n025",
+    "text": "Gato que brincas na rua como se fosse na cama, invejo a sorte que é tua.",
+    "author": "Fernando Pessoa",
+    "source": "Cancioneiro",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n026",
+    "text": "Ó sino da minha aldeia, dolente na tarde calma.",
+    "author": "Fernando Pessoa",
+    "source": "Cancioneiro",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n028",
+    "text": "O meu olhar é nítido como um girassol.",
+    "author": "Alberto Caeiro",
+    "source": "O Guardador de Rebanhos",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n030",
+    "text": "O rio da minha aldeia não faz pensar em nada. Quem está ao pé dele está só ao pé dele.",
+    "author": "Alberto Caeiro",
+    "source": "O Guardador de Rebanhos",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n032",
+    "text": "Vem sentar-te comigo, Lídia, à beira do rio.",
+    "author": "Ricardo Reis",
+    "source": "Odes",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n039",
+    "text": "O destino não é só dramaturgo, é também o seu próprio contrarregra.",
+    "author": "Machado de Assis",
+    "source": "Dom Casmurro",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n042",
+    "text": "Nosso céu tem mais estrelas, nossas várzeas têm mais flores.",
+    "author": "Gonçalves Dias",
+    "source": "Canção do Exílio",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n044",
+    "text": "Verdes mares bravios de minha terra natal, onde canta a jandaia nas frondes da carnaúba.",
+    "author": "José de Alencar",
+    "source": "Iracema",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n045",
+    "text": "Iracema, a virgem dos lábios de mel, que tinha os cabelos mais negros que a asa da graúna.",
+    "author": "José de Alencar",
+    "source": "Iracema",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n047",
+    "text": "Última flor do Lácio, inculta e bela, és, a um tempo, esplendor e sepultura.",
+    "author": "Olavo Bilac",
+    "source": "Língua Portuguesa",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n048",
+    "text": "Só quem ama pode ter ouvido capaz de ouvir e de entender estrelas.",
+    "author": "Olavo Bilac",
+    "source": "Via Láctea",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n050",
+    "text": "Este inferno de amar, como eu amo!",
+    "author": "Almeida Garrett",
+    "source": "Folhas Caídas",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n051",
+    "text": "É seres alma, e sangue, e vida em mim e dizê-lo cantando a toda a gente!",
     "author": "Florbela Espanca",
     "source": "Charneca em Flor",
     "category": "literature",
     "locale": "pt"
   },
   {
-    "id": "pt-l230",
-    "text": "Nas nossas ruas, ao anoitecer, há tal soturnidade, há tal melancolia.",
-    "author": "Cesário Verde",
-    "source": "O Livro de Cesário Verde",
+    "id": "pt-n052",
+    "text": "A vida é o dia de hoje, a vida é ai que mal soa, a vida é sombra que foge, a vida é nuvem que voa.",
+    "author": "João de Deus",
+    "source": "Campo de Flores",
+    "category": "literature",
+    "locale": "pt"
+  },
+  {
+    "id": "pt-n053",
+    "text": "Sonho que sou um cavaleiro andante. Por desertos, por sóis, por noite escura.",
+    "author": "Antero de Quental",
+    "source": "O Palácio da Ventura",
     "category": "literature",
     "locale": "pt"
   }

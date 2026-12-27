@@ -56,30 +56,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-h009",
-    "text": "J'ai pris le parti de rire de tout, pour ne pas en pleurer.",
-    "author": "Voltaire",
-    "source": "Correspondance",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-h010",
-    "text": "Les gens qui ne se trompent jamais sont ceux qui ne tentent jamais rien.",
-    "author": "Voltaire",
-    "source": "Correspondance",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-h011",
-    "text": "Vivre est la chose la plus rare du monde. La plupart des gens existent, c'est tout.",
-    "author": "Nicolas de Chamfort",
-    "source": "Maximes et pensées",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
     "id": "fr-h012",
     "text": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
     "author": "Nicolas de Chamfort",
@@ -112,14 +88,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-h016",
-    "text": "Il y a des gens dont on demande à quoi ils servent, et qu'on ne donne pas envie d'imiter.",
-    "author": "Jean de La Bruyère",
-    "source": "Les Caractères",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
     "id": "fr-h017",
     "text": "Tout est dit, et l'on vient trop tard depuis plus de sept mille ans qu'il y a des hommes et qui pensent.",
     "author": "Jean de La Bruyère",
@@ -140,14 +108,6 @@
     "text": "On peut être plus fin qu'un autre, mais non pas plus fin que tous les autres.",
     "author": "François de La Rochefoucauld",
     "source": "Maximes",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-h020",
-    "text": "Le désespoir redouble les forces.",
-    "author": "Jean de La Bruyère",
-    "source": "Les Caractères",
     "category": "wit",
     "locale": "fr"
   }

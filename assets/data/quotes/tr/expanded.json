@@ -1,23 +1,15 @@
 [
   {
-    "id": "tr-x003",
-    "text": "Özgürlük ve bağımsızlık benim karakterimdir.",
-    "author": "Mustafa Kemal Atatürk",
-    "source": "Söylev ve Demeçler",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
     "id": "tr-x007",
     "text": "İnsanı yaşat ki devlet yaşasın.",
     "author": "Şeyh Edebali",
-    "source": "Anonim",
+    "source": "Atfedilen",
     "category": "wisdom",
     "locale": "tr"
   },
   {
     "id": "tr-x010",
-    "text": "İncinsen de incitme; olgun insan kimseyi kırmaz.",
+    "text": "İncinsen de incitme.",
     "author": "Hacı Bektaş Veli",
     "source": "Atfedilen",
     "category": "wisdom",
@@ -50,7 +42,7 @@
   },
   {
     "id": "tr-x018",
-    "text": "Sana dar gelmeyecek makberi kimler kazsın? Gömelim gel seni tarihe, desem, sığmazsın.",
+    "text": "Sana dar gelmeyecek makberi kimler kazsın? Gömelim gel seni tarihe desem, sığmazsın.",
     "author": "Mehmet Akif Ersoy",
     "source": "Safahat",
     "category": "classics",
@@ -58,34 +50,10 @@
   },
   {
     "id": "tr-x019",
-    "text": "Vatanın bağrına düşman dayadı hançerini, yok mudur kurtaracak bahtı kara maderini?",
+    "text": "Vatanın bağrına düşman dayadı hançerini; yoğ imiş kurtaracak bahtı kara maderini.",
     "author": "Namık Kemal",
     "source": "Vatan Yahut Silistre",
     "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x020",
-    "text": "Vatan ne Türkiye'dir Türklere, ne Türkistan; vatan büyük ve sonsuz bir ülkedir: Turan.",
-    "author": "Ziya Gökalp",
-    "source": "Turan",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x021",
-    "text": "Toprak vatanım, bütün insanlık milletim benim.",
-    "author": "Tevfik Fikret",
-    "source": "Rübab-ı Şikeste",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x026",
-    "text": "Buyurun kürküm, yiyin; anlaşılan itibar bana değil, sanaymış.",
-    "author": "Nasreddin Hoca",
-    "source": "Nasreddin Hoca Fıkraları",
-    "category": "wit",
     "locale": "tr"
   },
   {
@@ -147,7 +115,7 @@
   },
   {
     "id": "tr-x209",
-    "text": "Allah'a dayan, çalışmaya sarıl, hikmete uy; yol varsa budur, bilmiyorum başka çıkar yol.",
+    "text": "Allah'a dayan, saye sarıl, hikmete ram ol; yol varsa budur, bilmiyorum başka çıkar yol.",
     "author": "Mehmet Akif Ersoy",
     "source": "Safahat",
     "category": "classics",
@@ -155,7 +123,7 @@
   },
   {
     "id": "tr-x210",
-    "text": "Yeise düşmek yaraşır mı insana? Yeis öyle bir bataktır ki, düşersen boğulursun.",
+    "text": "Yeis öyle bataktır ki düşersen boğulursun; ümide sarıl sımsıkı, seyret ne olursun.",
     "author": "Mehmet Akif Ersoy",
     "source": "Safahat",
     "category": "classics",
@@ -163,7 +131,7 @@
   },
   {
     "id": "tr-x211",
-    "text": "Felek her türlü sebebi cefasını toplasın gelsin; dönersem kahpeyim millet yolunda bir azimetten.",
+    "text": "Felek her türlü esbabı cefasın toplasın gelsin; dönersem kahbeyim millet yolunda bir azimetten.",
     "author": "Namık Kemal",
     "source": "Hürriyet Kasidesi",
     "category": "classics",
@@ -199,14 +167,6 @@
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x313",
-    "text": "İnsanların en hayırlısı, insanlara faydası dokunandır.",
-    "author": "Hacı Bektaş Veli",
-    "source": "Atfedilen",
-    "category": "wisdom",
     "locale": "tr"
   },
   {

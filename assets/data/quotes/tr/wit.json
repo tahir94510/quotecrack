@@ -9,15 +9,7 @@
   },
   {
     "id": "tr-h002",
-    "text": "Ye kürküm ye; bu izzeti ikram sana değil, sırtımdaki kürke.",
-    "author": "Nasreddin Hoca",
-    "source": "Nasreddin Hoca Fıkraları",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h003",
-    "text": "Damdan düşersem halimden ancak damdan düşen anlar.",
+    "text": "Ye kürküm ye! Bu itibar bana değil, sana.",
     "author": "Nasreddin Hoca",
     "source": "Nasreddin Hoca Fıkraları",
     "category": "wit",
@@ -26,38 +18,6 @@
   {
     "id": "tr-h004",
     "text": "El elin eşeğini türkü çağırarak arar.",
-    "author": "Nasreddin Hoca",
-    "source": "Nasreddin Hoca Fıkraları",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h005",
-    "text": "Parayı denize ben attım, sesi senin paranı andırıyorsa al sesini.",
-    "author": "Nasreddin Hoca",
-    "source": "Nasreddin Hoca Fıkraları",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h006",
-    "text": "Allah versin diyene değil, çalışana verir; ben de işte o yüzden kazanı kaynatırım.",
-    "author": "Nasreddin Hoca",
-    "source": "Nasreddin Hoca Fıkraları",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h007",
-    "text": "Kazan doğurursa kazanın öldüğüne de inanırsın.",
-    "author": "Nasreddin Hoca",
-    "source": "Nasreddin Hoca Fıkraları",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h008",
-    "text": "Fil bu kadar olur dedim, daha büyüğünü göstermek istemedim.",
     "author": "Nasreddin Hoca",
     "source": "Nasreddin Hoca Fıkraları",
     "category": "wit",
@@ -83,7 +43,7 @@
     "id": "tr-h015",
     "text": "Tembellik o kadar tatlıdır ki, başlamak için bile bir hayli çalışmak gerekir.",
     "author": "Cenap Şahabettin",
-    "source": "Tiryaki Sözleri",
+    "source": "Atfedilen",
     "category": "wit",
     "locale": "tr"
   },

@@ -24,14 +24,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w008",
-    "text": "Onde quer que haja um homem oprimido, ali há a minha pátria.",
-    "author": "Rui Barbosa",
-    "source": "Pensamento",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w009",
     "text": "De tanto ver triunfar as nulidades, de tanto ver prosperar a desonra, o homem chega a desanimar da virtude.",
     "author": "Rui Barbosa",
@@ -52,14 +44,6 @@
     "text": "A pátria não é ninguém: são todos; e cada qual tem no seio dela o mesmo direito à ideia, à palavra, à associação.",
     "author": "Rui Barbosa",
     "source": "Oração aos Moços",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w012",
-    "text": "Tenho a impressão de ter chegado tarde demais a um mundo demasiado velho.",
-    "author": "Fernando Pessoa",
-    "source": "Livro do Desassossego",
     "category": "wisdom",
     "locale": "pt"
   },
@@ -96,14 +80,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w018",
-    "text": "O valor das coisas não está no tempo em que elas duram, mas na intensidade com que acontecem.",
-    "author": "Fernando Pessoa",
-    "source": "Atribuição literária",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w019",
     "text": "Para ser grande, sê inteiro: nada teu exagera ou exclui. Sê todo em cada coisa. Põe quanto és no mínimo que fazes.",
     "author": "Ricardo Reis",
@@ -123,7 +99,7 @@
     "id": "pt-w021",
     "text": "Aprender é a única coisa de que a mente nunca se cansa, nunca tem medo e nunca se arrepende.",
     "author": "Leonardo da Vinci",
-    "source": "Cadernos",
+    "source": "Atribuído",
     "category": "wisdom",
     "locale": "pt"
   },
@@ -172,14 +148,6 @@
     "text": "O ódio nunca cessa pelo ódio; o ódio cessa pelo amor; esta é a lei eterna.",
     "author": "Buda",
     "source": "Dhammapada",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w030",
-    "text": "Quem não tem ânimo para correr os seus riscos não realiza nunca coisa nenhuma.",
-    "author": "Marquês de Maricá",
-    "source": "Máximas, Pensamentos e Reflexões",
     "category": "wisdom",
     "locale": "pt"
   }

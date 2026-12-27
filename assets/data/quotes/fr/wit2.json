@@ -65,7 +65,7 @@
   },
   {
     "id": "fr-h209",
-    "text": "Le préjugé est la raison des sots.",
+    "text": "Les préjugés sont la raison des sots.",
     "author": "Voltaire",
     "source": "Le Dîner du comte de Boulainvilliers",
     "category": "wit",
@@ -88,14 +88,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-h212",
-    "text": "C'est une des superstitions de l'esprit humain d'avoir imaginé que la virginité pouvait être une vertu.",
-    "author": "Voltaire",
-    "source": "Notebooks",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
     "id": "fr-h213",
     "text": "Le superflu, chose si nécessaire, a réuni l'un et l'autre hémisphère.",
     "author": "Voltaire",
@@ -108,14 +100,6 @@
     "text": "La société des femmes est le fondement des bonnes mœurs.",
     "author": "Voltaire",
     "source": "Stances",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-h215",
-    "text": "Les préjugés sont la raison des sots, et la sottise des gens d'esprit.",
-    "author": "Nicolas de Chamfort",
-    "source": "Maximes et pensées",
     "category": "wit",
     "locale": "fr"
   },
@@ -146,14 +130,6 @@
   {
     "id": "fr-h219",
     "text": "L'homme arrive novice à chaque âge de la vie.",
-    "author": "Nicolas de Chamfort",
-    "source": "Maximes et pensées",
-    "category": "wit",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-h220",
-    "text": "Sois mon ami, c'est-à-dire sois de mon avis.",
     "author": "Nicolas de Chamfort",
     "source": "Maximes et pensées",
     "category": "wit",
@@ -194,7 +170,7 @@
   {
     "id": "fr-h225",
     "text": "Les sots depuis Adam sont en majorité.",
-    "author": "Nicolas Boileau",
+    "author": "Casimir Delavigne",
     "source": "Satires",
     "category": "wit",
     "locale": "fr"

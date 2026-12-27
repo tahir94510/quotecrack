@@ -33,7 +33,7 @@
   },
   {
     "id": "fr-w208",
-    "text": "Diversion. La seule chose qui nous console de nos misères est le divertissement.",
+    "text": "La seule chose qui nous console de nos misères est le divertissement.",
     "author": "Blaise Pascal",
     "source": "Pensées",
     "category": "wisdom",
@@ -96,18 +96,10 @@
     "locale": "fr"
   },
   {
-    "id": "fr-w216",
-    "text": "Les hommes deviennent meilleurs lorsqu'on leur montre ce qu'ils sont.",
-    "author": "Montesquieu",
-    "source": "Mes pensées",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
     "id": "fr-w217",
     "text": "La patience est amère, mais son fruit est doux.",
     "author": "Jean-Jacques Rousseau",
-    "source": "Émile ou De l'éducation",
+    "source": "Attribué",
     "category": "wisdom",
     "locale": "fr"
   },
@@ -121,7 +113,7 @@
   },
   {
     "id": "fr-w219",
-    "text": "Vivre n'est pas respirer, c'est agir.",
+    "text": "Vivre, ce n'est pas respirer, c'est agir.",
     "author": "Jean-Jacques Rousseau",
     "source": "Émile ou De l'éducation",
     "category": "wisdom",
@@ -160,14 +152,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-w224",
-    "text": "Ce que nous voyons aujourd'hui est l'aurore d'un beau jour.",
-    "author": "Nicolas de Condorcet",
-    "source": "Esquisse",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
     "id": "fr-w225",
     "text": "La gloire des grands hommes se doit toujours mesurer aux moyens dont ils se sont servis pour l'acquérir.",
     "author": "François de La Rochefoucauld",
@@ -176,34 +160,10 @@
     "locale": "fr"
   },
   {
-    "id": "fr-w226",
-    "text": "Le monde paie d'ingratitude les services les plus signalés.",
-    "author": "Voltaire",
-    "source": "Zadig",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
     "id": "fr-w227",
     "text": "Rien n'est si dangereux qu'un ignorant ami.",
     "author": "Jean de La Fontaine",
     "source": "Fables",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-w228",
-    "text": "La pure joie de l'amour, c'est de sentir que l'objet aimé existe.",
-    "author": "Simone Weil",
-    "source": "La Pesanteur et la Grâce",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-w229",
-    "text": "Une belle action est un don, mais un homme bon n'a pas l'air de donner.",
-    "author": "Simone Weil",
-    "source": "La Pesanteur et la Grâce",
     "category": "wisdom",
     "locale": "fr"
   },

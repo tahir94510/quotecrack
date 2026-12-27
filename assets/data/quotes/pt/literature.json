@@ -56,16 +56,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-l010",
-    "text": "Por mais que se desande, dará na mesma. A vida é um sonho, e o sonho é vida, e a vida é a morte.",
-    "author": "Mário de Sá-Carneiro",
-    "source": "Dispersão",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
     "id": "pt-l011",
-    "text": "O mar salgado, quanto do teu sal são lágrimas de Portugal!",
+    "text": "Ó mar salgado, quanto do teu sal são lágrimas de Portugal!",
     "author": "Fernando Pessoa",
     "source": "Mensagem",
     "category": "literature",
@@ -92,14 +84,6 @@
     "text": "As armas e os barões assinalados que da ocidental praia lusitana por mares nunca de antes navegados passaram.",
     "author": "Luís de Camões",
     "source": "Os Lusíadas",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-l015",
-    "text": "Quem quiser ser amado deve amar, pois o amor com amor se há de pagar.",
-    "author": "Almeida Garrett",
-    "source": "Folhas Caídas",
     "category": "literature",
     "locale": "pt"
   }

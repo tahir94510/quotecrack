@@ -55,16 +55,16 @@
   {
     "id": "fr-c009",
     "text": "Quand on n'a pas ce que l'on aime, il faut aimer ce que l'on a.",
-    "author": "Pierre Corneille",
+    "author": "Bussy-Rabutin",
     "source": "Le Cid",
     "category": "classics",
     "locale": "fr",
-    "note": "Attribué à Corneille: à défaut d'avoir ce que l'on aime, il faut aimer ce que l'on a."
+    "note": "Souvent prêté à Corneille, le vers est de Bussy-Rabutin : à défaut d'avoir ce que l'on aime, il faut aimer ce que l'on a."
   },
   {
     "id": "fr-c011",
     "text": "Le crime fait la honte, et non pas l'échafaud.",
-    "author": "Pierre Corneille",
+    "author": "Thomas Corneille",
     "source": "Le Comte d'Essex",
     "category": "classics",
     "locale": "fr"
@@ -93,15 +93,6 @@
     "category": "classics",
     "locale": "fr",
     "note": "Du 'Misanthrope' de Molière: Alceste, l'homme qui ne supporte plus l'hypocrisie du monde."
-  },
-  {
-    "id": "fr-c015",
-    "text": "Qu'il est doux de bercer ses chagrins et ses peines.",
-    "author": "Jean Racine",
-    "source": "Andromaque",
-    "category": "classics",
-    "locale": "fr",
-    "note": "De l'Andromaque de Racine, tragédie de la passion et de la jalousie."
   },
   {
     "id": "fr-c016",
@@ -136,15 +127,6 @@
     "source": "Pensées",
     "category": "classics",
     "locale": "fr"
-  },
-  {
-    "id": "fr-c021",
-    "text": "Pour savoir ce que Dieu voulait, il ne consultait que l'Évangile et n'écoutait que sa conscience.",
-    "author": "René Descartes",
-    "source": "Discours de la méthode",
-    "category": "classics",
-    "locale": "fr",
-    "note": "Du 'Discours de la méthode' de Descartes, acte de naissance de la philosophie rationaliste moderne."
   },
   {
     "id": "fr-c022",

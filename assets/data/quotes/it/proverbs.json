@@ -137,7 +137,7 @@
   },
   {
     "id": "it-020",
-    "text": "Non ti curar di lor, ma guarda e passa.",
+    "text": "Non ragioniam di lor, ma guarda e passa.",
     "author": "Dante Alighieri",
     "source": "Divina Commedia",
     "category": "proverbs",
@@ -364,14 +364,6 @@
     "text": "Il buon senso c’era, ma se ne stava nascosto per paura del senso comune.",
     "author": "Alessandro Manzoni",
     "source": "I promessi sposi",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-111",
-    "text": "La semplicità è la massima raffinatezza, e l’ingegno vero si riconosce nella misura e nell’ordine.",
-    "author": "Leonardo da Vinci",
-    "source": "Codice Atlantico",
     "category": "proverbs",
     "locale": "it"
   },

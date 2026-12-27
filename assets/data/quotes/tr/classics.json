@@ -3,15 +3,7 @@
     "id": "tr-c002",
     "text": "Aşk bir denizdir, gökyüzü bu denizin köpüğüdür; aşıkların gönlü o denizde damla gibidir.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c003",
-    "text": "Dün geçti, dünle beraber gitti; bugün yeni şeyler söylemek lazım artık.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
@@ -19,23 +11,23 @@
     "id": "tr-c004",
     "text": "Cömertlikte ve yardım etmede akarsu gibi ol; şefkat ve merhamette güneş gibi ol.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
   {
     "id": "tr-c005",
-    "text": "Kötülükleri örtmede gece gibi ol; öfke ve hiddet zamanında ölü gibi ol.",
+    "text": "Başkalarının kusurunu örtmede gece gibi ol; hiddet ve asabiyette ölü gibi ol.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
   {
     "id": "tr-c006",
-    "text": "Sevgide güneş gibi ol, dostluk ve kardeşlikte akarsu gibi ol; tevazu ve alçak gönüllülükte toprak gibi ol.",
+    "text": "Hoşgörülükte deniz gibi ol; tevazu ve alçak gönüllülükte toprak gibi ol.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
   },
@@ -43,43 +35,10 @@
     "id": "tr-c007",
     "text": "Mum olmak kolay değildir; ışık saçmak için önce yanmak gerekir.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr",
     "note": "Mevlânâ'nın Mesnevî'sinden: ışık saçmak için önce yanmayı göze almak gerektiğini söyleyen bu söz, olgunlaşmanın çileyle geldiği tasavvuf anlayışını özetler."
-  },
-  {
-    "id": "tr-c008",
-    "text": "Suret nakşına bakma, manaya bak; manası olan, surete köle olmaz.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Mesnevi",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c009",
-    "text": "Bu dünyada ne ararsan onu bulursun; ne ekersen sonunda onu biçersin.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Divan-ı Kebir",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c010",
-    "text": "Bizim aşkımız, gönlü temizleyen bir ateştir; o ateş düştü mü, ne varsa yakar yıkar.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Divan-ı Kebir",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-c011",
-    "text": "Cennet de sendedir cehennem de, gözünü aç ve gönlüne bak.",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "classics",
-    "locale": "tr",
-    "note": "Yûnus Emre'ye göre cennet de cehennem de insanın kendi içindedir; 13. yüzyıl Anadolu tasavvufunun insanı merkeze alan bakışını yansıtır."
   },
   {
     "id": "tr-c012",
@@ -130,16 +89,8 @@
     "locale": "tr"
   },
   {
-    "id": "tr-c018",
-    "text": "İlmin kapısı bilgidir, bilgisiz kimse körü körüne yürür; bilgili kişi yolunu şaşırmaz.",
-    "author": "Hoca Ahmet Yesevi",
-    "source": "Divan-ı Hikmet",
-    "category": "classics",
-    "locale": "tr"
-  },
-  {
     "id": "tr-c019",
-    "text": "Nerede bir gönül kırığı görsen, onun tamircisi ol; tek bir gönlü yapmak, bin kez hacca gitmekten yeğdir.",
+    "text": "Nerde görsen gönlü kırık, merhem ol.",
     "author": "Hoca Ahmet Yesevi",
     "source": "Divan-ı Hikmet",
     "category": "classics",
@@ -149,33 +100,24 @@
     "id": "tr-c020",
     "text": "Bir olalım, iri olalım, diri olalım.",
     "author": "Hacı Bektaş Veli",
-    "source": "Makalat",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr",
     "note": "Hacı Bektâş-ı Velî'nin birlik çağrısı: 'Bir olalım, iri (güçlü) olalım, diri olalım' — Anadolu'da kardeşliğin özlü ifadesi olmuştur."
   },
   {
     "id": "tr-c021",
-    "text": "İlimden gidilmeyen yolun sonu karanlıktır; bilgiyle yürüyen, gideceği yeri görür.",
+    "text": "İlimden gidilmeyen yolun sonu karanlıktır.",
     "author": "Hacı Bektaş Veli",
-    "source": "Makalat",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr"
-  },
-  {
-    "id": "tr-c022",
-    "text": "İncinsen de incitme; insanın olgunluğu, kendine yapılmasını istemediğini başkasına yapmamaktır.",
-    "author": "Hacı Bektaş Veli",
-    "source": "Makalat",
-    "category": "classics",
-    "locale": "tr",
-    "note": "Hacı Bektâş-ı Velî'den: kendine yapılmasını istemediğini başkasına yapmama ilkesini özetleyen, Bektaşî ahlakının temel düsturu."
   },
   {
     "id": "tr-c023",
     "text": "Okunacak en büyük kitap insandır.",
     "author": "Hacı Bektaş Veli",
-    "source": "Makalat",
+    "source": "Atfedilen",
     "category": "classics",
     "locale": "tr",
     "note": "Hacı Bektâş-ı Velî'nin hümanist öğretisi: okunacak en büyük kitabın insanın kendisi olduğunu söyler."

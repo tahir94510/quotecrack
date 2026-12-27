@@ -87,7 +87,7 @@
   },
   {
     "id": "de-c011",
-    "text": "An die Freude, schöner Götterfunken, Tochter aus Elysium, wir betreten feuertrunken, Himmlische, dein Heiligtum.",
+    "text": "Freude, schöner Götterfunken, Tochter aus Elysium, wir betreten feuertrunken, Himmlische, dein Heiligtum.",
     "author": "Friedrich Schiller",
     "source": "An die Freude",
     "category": "classics",
@@ -187,14 +187,5 @@
     "source": "Nathan der Weise",
     "category": "classics",
     "locale": "de"
-  },
-  {
-    "id": "de-c023",
-    "text": "Der gerade Weg ist immer der kürzeste.",
-    "author": "Gotthold Ephraim Lessing",
-    "source": "Emilia Galotti",
-    "category": "classics",
-    "locale": "de",
-    "note": "Aus Lessings 'Emilia Galotti': 'Der gerade Weg ist immer der kürzeste'."
   }
 ]

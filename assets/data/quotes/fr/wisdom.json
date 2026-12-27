@@ -121,7 +121,7 @@
   },
   {
     "id": "fr-w019",
-    "text": "L'homme qui pense est un animal dépravé.",
+    "text": "L'homme qui médite est un animal dépravé.",
     "author": "Jean-Jacques Rousseau",
     "source": "Discours sur l'origine de l'inégalité",
     "category": "wisdom",
@@ -172,22 +172,6 @@
     "text": "L'attention est la forme la plus rare et la plus pure de la générosité.",
     "author": "Simone Weil",
     "source": "Œuvres",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-w026",
-    "text": "Il n'y a pour l'homme que deux biens véritables : la pensée et l'action.",
-    "author": "Simone Weil",
-    "source": "La Condition ouvrière",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-w027",
-    "text": "Le malheur attaché à un être humain le rend muet.",
-    "author": "Simone Weil",
-    "source": "L'Enracinement",
     "category": "wisdom",
     "locale": "fr"
   },

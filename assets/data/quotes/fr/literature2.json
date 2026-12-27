@@ -209,9 +209,9 @@
   },
   {
     "id": "fr-l230",
-    "text": "Mon âme vers ton front où rêve, ô calme sœur, un automne jonché de taches de rousseur.",
-    "author": "Paul Verlaine",
-    "source": "Poèmes saturniens",
+    "text": "Mon âme vers ton front où rêve, ô calme sœur, un automne jonché de taches de rousseur, monte.",
+    "author": "Stéphane Mallarmé",
+    "source": "Soupir",
     "category": "literature",
     "locale": "fr"
   },
@@ -225,9 +225,9 @@
   },
   {
     "id": "fr-l232",
-    "text": "Mon rêve familier, d'une femme inconnue, et que j'aime, et qui m'aime.",
+    "text": "Je fais souvent ce rêve étrange et pénétrant d'une femme inconnue, et que j'aime, et qui m'aime.",
     "author": "Paul Verlaine",
-    "source": "Poèmes saturniens",
+    "source": "Mon rêve familier",
     "category": "literature",
     "locale": "fr"
   },
@@ -244,14 +244,6 @@
     "text": "La chair est triste, hélas ! et j'ai lu tous les livres.",
     "author": "Stéphane Mallarmé",
     "source": "Poésies",
-    "category": "literature",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-l235",
-    "text": "Je veux que le matin l'ignore le nom que le soir a connu.",
-    "author": "Paul Verlaine",
-    "source": "Romances sans paroles",
     "category": "literature",
     "locale": "fr"
   }

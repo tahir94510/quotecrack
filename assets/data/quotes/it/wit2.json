@@ -97,7 +97,7 @@
   },
   {
     "id": "it-h216",
-    "text": "La vita o la si vive o la si scrive.",
+    "text": "La vita, o si vive o si scrive.",
     "author": "Luigi Pirandello",
     "source": "Il fu Mattia Pascal",
     "category": "wit",
@@ -108,30 +108,6 @@
     "text": "Io sono colei che mi si crede.",
     "author": "Luigi Pirandello",
     "source": "Così è (se vi pare)",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h218",
-    "text": "Ciascuno si racconta a suo modo la propria storia, e ci crede.",
-    "author": "Luigi Pirandello",
-    "source": "Uno, nessuno e centomila",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h219",
-    "text": "Tutto scommosso, me ne andai, come uno che, per castigo, sia condannato a non poter mai più essere uno solo.",
-    "author": "Luigi Pirandello",
-    "source": "Uno, nessuno e centomila",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h220",
-    "text": "L'ostinato rigore è la chiave di ogni vera conquista.",
-    "author": "Leonardo da Vinci",
-    "source": "Pensieri",
     "category": "wit",
     "locale": "it"
   },
@@ -164,30 +140,6 @@
     "text": "La pittura è una poesia che si vede e non si sente, e la poesia è una pittura che si sente e non si vede.",
     "author": "Leonardo da Vinci",
     "source": "Trattato della pittura",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h225",
-    "text": "Dimmi se mai fu fatta alcuna cosa, e tu lo saprai meglio nell'averla provata.",
-    "author": "Leonardo da Vinci",
-    "source": "Codice Atlantico",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h226",
-    "text": "Acquista la fama del savio col tacere assai più che col parlare.",
-    "author": "Leonardo da Vinci",
-    "source": "Pensieri",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h227",
-    "text": "L'uomo è una macchina che cammina, ma che pensa di guidare il mondo.",
-    "author": "Luigi Pirandello",
-    "source": "Il fu Mattia Pascal",
     "category": "wit",
     "locale": "it"
   },
