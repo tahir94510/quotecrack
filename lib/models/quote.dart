@@ -31,12 +31,16 @@ class Quote {
   final String text;
 
   /// The text in the quotation marks its language prints with.
-  String get quoted => switch (locale) {
-    'de' => '\u{201E}$text\u{201C}',
-    'fr' => '\u{00AB}\u{00A0}$text\u{00A0}\u{00BB}',
-    'es' || 'it' => '\u{00AB}$text\u{00BB}',
-    _ => '\u{201C}$text\u{201D}',
-  };
+  String get quoted {
+    final t = text.replaceAll("'", '\u{2019}');
+    return switch (locale) {
+      'de' => '\u{201E}$t\u{201C}',
+      'fr' => '\u{00AB}\u{00A0}$t\u{00A0}\u{00BB}',
+      'es' || 'it' => '\u{00AB}$t\u{00BB}',
+      _ => '\u{201C}$t\u{201D}',
+    };
+  }
+
   final String author;
   final String source;
   final String category;

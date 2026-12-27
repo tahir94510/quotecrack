@@ -126,7 +126,7 @@ void main() {
 
     await controller.setLanguage('en');
     await controller.setReminder(enabled: true);
-    expect(notifications.scheduledTitle, 'Your daily cryptogram is ready');
+    expect(notifications.scheduledTitle, 'Today’s puzzle is out');
   });
 
   test(

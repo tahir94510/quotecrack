@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../models/pack.dart';
 import '../../services/haptics_service.dart';
 import '../../services/purchases/purchase_service.dart';
 import '../../services/sound_service.dart';
 import '../../state/economy_controller.dart';
+import '../theme/app_themes.dart';
+import '../theme/book_style.dart';
 import '../theme/palette.dart';
-import '../widgets/brand_mark.dart';
+import '../widgets/book_cover.dart';
 import '../widgets/premium_celebration.dart';
 
 /// One-time premium unlock pitch. Price comes live from the store.
@@ -135,14 +138,18 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       Expanded(
                         child: ListView(
                           children: [
-                            const Center(child: BrandMark(size: 72)),
-                            const SizedBox(height: 12),
+                            const _PremiumShelf(),
+                            const SizedBox(height: 22),
                             Text(
                               l10n.paywallHeadline,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: AppThemes.quoteFont,
+                                fontVariations: const [
+                                  FontVariation('wght', 600),
+                                ],
+                                fontSize: 26,
+                                height: 1.2,
                                 color: scheme.onSurface,
                               ),
                             ),
@@ -167,7 +174,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                               l10n.paywallHintsBody,
                             ),
                             benefit(
-                              Icons.workspace_premium_outlined,
+                              Icons.auto_stories_outlined,
                               l10n.paywallPacksTitle,
                               l10n.paywallPacksBody,
                             ),
@@ -265,6 +272,61 @@ class _PaywallScreenState extends State<PaywallScreen> {
             },
           ),
       ],
+    );
+  }
+}
+
+/// What the purchase adds to the shelf, shown as the real books: the two
+/// Premium volumes in front of the free ones.
+class _PremiumShelf extends StatelessWidget {
+  const _PremiumShelf();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    Widget book(String id, double width) => SizedBox(
+      width: width,
+      child: BookCover(
+        style: BookStyle.forPack(id),
+        title: Pack.byId(id).localizedTitle(l10n),
+      ),
+    );
+    return ExcludeSemantics(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: 312,
+          child: Column(
+            children: [
+              SizedBox(
+                height: 164,
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    Positioned(left: 6, bottom: 0, child: book('wisdom', 82)),
+                    Positioned(
+                      right: 6,
+                      bottom: 0,
+                      child: book('proverbs', 82),
+                    ),
+                    Positioned(
+                      left: 58,
+                      bottom: 0,
+                      child: book('classics', 104),
+                    ),
+                    Positioned(
+                      right: 58,
+                      bottom: 0,
+                      child: book('inspire', 104),
+                    ),
+                  ],
+                ),
+              ),
+              const ShelfBoard(),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

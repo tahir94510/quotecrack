@@ -386,18 +386,20 @@ class BookCoverPainter extends CustomPainter {
             p,
           );
           for (final (x, y, a) in [
-            (.16, .24, .5),
-            (.26, .1, .15),
-            (.29, -.08, -.15),
+            (.1, .28, .9),
+            (.2, .2, .55),
+            (.27, .07, .2),
+            (.29, -.08, -.1),
+            (.27, -.22, -.35),
           ]) {
             c.save();
             c.translate(x * s, y);
             c.rotate(a * s);
             c.drawOval(
               Rect.fromCenter(
-                center: Offset(.06 * s, -.05),
-                width: .07,
-                height: .16,
+                center: Offset(.07 * s, -.05),
+                width: .085,
+                height: .19,
               ),
               p,
             );

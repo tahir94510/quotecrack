@@ -91,8 +91,9 @@ abstract final class AppConfig {
   static final DateTime puzzleEpoch = DateTime(2026, 1, 1);
 
   // --- Review prompt ---
-  /// Ask for a store review once, after this many total solves.
-  static const int reviewPromptAfterSolves = 5;
+  /// Ask for a store review once, after this many total solves: the end of the
+  /// first chapter, when someone who stayed has something to say.
+  static const int reviewPromptAfterSolves = 10;
 
   // --- Links (replace listingUrl after the app is live on Google Play) ---
   static const String listingUrl =
