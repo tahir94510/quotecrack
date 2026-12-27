@@ -80,38 +80,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-h011",
-    "text": "İnsanların çoğu, kaybettiklerinin kıymetini ancak elden çıktıktan sonra anlar.",
-    "author": "Aziz Nesin",
-    "source": "Denemeler",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h012",
-    "text": "Bu memleketin yüzde altmışı aptal demiştim, alınan herkes geri kalan yüzde kırktandır.",
-    "author": "Aziz Nesin",
-    "source": "Söyleşiler",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h013",
-    "text": "Gülmek, insanı insan yapan en güzel silahtır; gülen yüze kimse kılıç çekemez.",
-    "author": "Aziz Nesin",
-    "source": "Denemeler",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h014",
-    "text": "Mizah, gerçeği gülerek söyleme sanatıdır.",
-    "author": "Aziz Nesin",
-    "source": "Denemeler",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
     "id": "tr-h015",
     "text": "Tembellik o kadar tatlıdır ki, başlamak için bile bir hayli çalışmak gerekir.",
     "author": "Cenap Şahabettin",
@@ -122,14 +90,6 @@
   {
     "id": "tr-h016",
     "text": "Kadının fendi erkeği yendi.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "wit",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-h017",
-    "text": "Bir deli kuyuya taş atmış, kırk akıllı çıkaramamış.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "wit",

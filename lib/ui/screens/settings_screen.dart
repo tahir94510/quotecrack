@@ -15,10 +15,10 @@ import '../../services/purchases/purchase_service.dart';
 import '../../services/sound_service.dart';
 import '../../state/economy_controller.dart';
 import '../../state/settings_controller.dart';
+import '../puzzle_launcher.dart';
 import '../theme/palette.dart';
 import '../widgets/page_body.dart';
 import '../widgets/scale_safe.dart';
-import 'onboarding_screen.dart';
 import 'paywall_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -161,24 +161,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               section(l10n.sectionGameplay),
-              // A calm way back to the 30-second interactive tutorial for anyone
-              // who wants a refresher — never resets progress.
+              // A calm way back to the very first puzzle and its coaching for
+              // anyone who wants a refresher — never resets progress.
               ListTile(
                 leading: const Icon(Icons.school_outlined),
                 title: Text(l10n.replayTutorial),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const OnboardingScreen(replay: true),
-                  ),
-                ),
+                onTap: () => PuzzleLauncher.openTutorial(context),
               ),
               SwitchListTile(
-                title: Text(l10n.errorCheckingTitle),
-                subtitle: Text(l10n.errorCheckingSubtitle),
-                value: settings.errorChecking,
-                onChanged: withHaptic(controller.setErrorChecking),
+                title: Text(l10n.startingLettersTitle),
+                subtitle: Text(l10n.startingLettersSubtitle),
+                value: settings.startingLetters,
+                onChanged: withHaptic(controller.setStartingLetters),
               ),
+              SwitchListTile(
+                title: Text(l10n.numberCluesTitle),
+                subtitle: Text(l10n.numberCluesSubtitle),
+                value: settings.numberClues,
+                onChanged: withHaptic(controller.setNumberClues),
+              ),
+              SwitchListTile(
+                title: Text(l10n.instantCheckTitle),
+                subtitle: Text(l10n.instantCheckSubtitle),
+                value: settings.instantCheck,
+                onChanged: withHaptic(controller.setInstantCheck),
+              ),
+              // Checking at the end only means something while letters are not
+              // already checked one by one.
+              if (!settings.instantCheck)
+                SwitchListTile(
+                  title: Text(l10n.errorCheckingTitle),
+                  subtitle: Text(l10n.errorCheckingSubtitle),
+                  value: settings.errorChecking,
+                  onChanged: withHaptic(controller.setErrorChecking),
+                ),
               SwitchListTile(
                 title: Text(l10n.showTimerTitle),
                 subtitle: Text(l10n.showTimerSubtitle),

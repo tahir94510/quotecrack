@@ -1,13 +1,5 @@
 [
   {
-    "id": "pt-l001",
-    "text": "As armas e os barões assinalados que da ocidental praia lusitana.",
-    "author": "Luís de Camões",
-    "source": "Os Lusíadas",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
     "id": "pt-l002",
     "text": "Errei todo o discurso de meus anos; dei causa a que a Fortuna castigasse.",
     "author": "Luís de Camões",
@@ -52,14 +44,6 @@
     "text": "É ter de mil desejos o esplendor e não saber sequer que se deseja!",
     "author": "Florbela Espanca",
     "source": "Ser Poeta",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-l008",
-    "text": "Fraco rei faz fraca a forte gente.",
-    "author": "Luís de Camões",
-    "source": "Os Lusíadas",
     "category": "literature",
     "locale": "pt"
   },

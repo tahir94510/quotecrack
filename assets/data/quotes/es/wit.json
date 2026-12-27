@@ -32,14 +32,6 @@
     "locale": "es"
   },
   {
-    "id": "es-h005",
-    "text": "Casarse es como ir a un restaurante con amigos; uno pide lo que quiere y al ver lo del vecino quisiera haber pedido aquello.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
     "id": "es-h006",
     "text": "Donde hay poca justicia es un peligro tener razón.",
     "author": "Francisco de Quevedo",
@@ -82,14 +74,6 @@
   {
     "id": "es-h011",
     "text": "Cada loco con su tema, y cada cual con su sistema.",
-    "author": "Refranero español",
-    "source": "Tradicional",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h012",
-    "text": "Quien mucho abarca, poco aprieta, y al final nada sujeta.",
     "author": "Refranero español",
     "source": "Tradicional",
     "category": "wit",

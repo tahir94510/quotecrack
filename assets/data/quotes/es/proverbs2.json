@@ -8,24 +8,8 @@
     "locale": "es"
   },
   {
-    "id": "es-p202",
-    "text": "El que tiene tienda, que la atienda.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-p203",
     "text": "Cuando el gato no está, los ratones bailan.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-p204",
-    "text": "Quien no se aventura, no pasa la mar.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -66,14 +50,6 @@
   {
     "id": "es-p209",
     "text": "Quien tiene oficio, tiene beneficio.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-p210",
-    "text": "El mejor maestro es el tiempo, y la mejor escuela, la vida.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -272,22 +248,6 @@
     "locale": "es"
   },
   {
-    "id": "es-p238",
-    "text": "Quien hace un cesto, hace ciento, si le dan mimbres y tiempo.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-p239",
-    "text": "El que tiene boca, no diga a otro sopla.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-p240",
     "text": "Cría fama y échate a dormir.",
     "author": "Refrán español",
@@ -304,14 +264,6 @@
     "locale": "es"
   },
   {
-    "id": "es-p243",
-    "text": "Vale más prevenir que curar, dice el saber popular.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-p244",
     "text": "Quien bien ata, bien desata.",
     "author": "Refrán español",
@@ -322,14 +274,6 @@
   {
     "id": "es-p245",
     "text": "A la ocasión la pintan calva.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-p246",
-    "text": "El que espera, desespera.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -402,14 +346,6 @@
   {
     "id": "es-p256",
     "text": "Tras la tempestad viene la calma.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-p258",
-    "text": "El que no arriesga, ni gana ni pierde, pero tampoco vive.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -546,14 +482,6 @@
   {
     "id": "es-p276",
     "text": "El ojo del amo engorda al caballo.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-p277",
-    "text": "Donde hay patrón, no manda marinero, y donde hay capitán, callan los demás.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",

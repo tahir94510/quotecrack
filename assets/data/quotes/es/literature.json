@@ -48,14 +48,6 @@
     "locale": "es"
   },
   {
-    "id": "es-l007",
-    "text": "Caminante, son tus huellas el camino y nada más; caminante, no hay camino, se hace camino al andar.",
-    "author": "Antonio Machado",
-    "source": "Proverbios y cantares",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
     "id": "es-l008",
     "text": "Por una mirada, un mundo; por una sonrisa, un cielo; por un beso, yo no sé qué te diera.",
     "author": "Gustavo Adolfo Bécquer",
@@ -92,14 +84,6 @@
     "text": "En cuestiones de cultura y de saber, solo se pierde lo que se guarda.",
     "author": "Antonio Machado",
     "source": "Juan de Mairena",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
-    "id": "es-l013",
-    "text": "La princesa está triste; qué tendrá la princesa.",
-    "author": "Rubén Darío",
-    "source": "Sonatina",
     "category": "literature",
     "locale": "es"
   },

@@ -16,14 +16,6 @@
     "locale": "it"
   },
   {
-    "id": "it-w003",
-    "text": "Gli uomini dimenticano più presto la morte del padre che la perdita del patrimonio.",
-    "author": "Niccolò Machiavelli",
-    "source": "Il Principe",
-    "category": "wisdom",
-    "locale": "it"
-  },
-  {
     "id": "it-w004",
     "text": "Non è titolo onorevole quel che si ottiene con l'inganno e con la fortuna, ma quel che si merita.",
     "author": "Niccolò Machiavelli",
@@ -192,14 +184,6 @@
     "locale": "it"
   },
   {
-    "id": "it-w026",
-    "text": "Odio gli indifferenti. Vivere vuol dire essere partigiani.",
-    "author": "Antonio Gramsci",
-    "source": "La Città Futura",
-    "category": "wisdom",
-    "locale": "it"
-  },
-  {
     "id": "it-w027",
     "text": "La cultura è quella cosa che resta dopo aver dimenticato tutto ciò che si è imparato.",
     "author": "Edmondo De Amicis",
@@ -218,14 +202,6 @@
   {
     "id": "it-w029",
     "text": "Chi sa fa, e chi non sa insegna; ma chi davvero impara insegna a sé stesso ogni giorno.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wisdom",
-    "locale": "it"
-  },
-  {
-    "id": "it-w030",
-    "text": "La pazienza è la virtù dei forti, e il tempo è padre di tutte le verità.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "wisdom",

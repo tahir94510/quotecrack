@@ -67,9 +67,9 @@ class HeatmapCalendar extends StatelessWidget {
               ),
               style: TextStyle(
                 fontSize: 12,
-                color: Theme.of(
-                  context,
-                ).extension<GamePalette>()!.textSecondary,
+                color: Theme.of(context)
+                    .extension<GamePalette>()!
+                    .textSecondary,
               ),
             );
           },

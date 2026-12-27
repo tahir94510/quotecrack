@@ -168,14 +168,6 @@
     "locale": "de"
   },
   {
-    "id": "de-w222",
-    "text": "Wer ein Warum zum Leben hat, erträgt fast jedes Wie.",
-    "author": "Friedrich Nietzsche",
-    "source": "Götzen-Dämmerung",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-w223",
     "text": "Es ist nicht genug zu wissen, man muss auch anwenden.",
     "author": "Johann Wolfgang von Goethe",
@@ -212,14 +204,6 @@
     "text": "Wovon man nicht sprechen kann, darüber muss man schweigen.",
     "author": "Ludwig Wittgenstein",
     "source": "Tractatus logico-philosophicus",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w228",
-    "text": "Die Höflichkeit ist zur Natur, was die Wärme zum Wachse.",
-    "author": "Arthur Schopenhauer",
-    "source": "Aphorismen zur Lebensweisheit",
     "category": "wisdom",
     "locale": "de"
   },

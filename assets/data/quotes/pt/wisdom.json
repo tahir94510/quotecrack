@@ -1,41 +1,9 @@
 [
   {
-    "id": "pt-w001",
-    "text": "Pedras no caminho? Guardo todas, um dia vou construir um castelo.",
-    "author": "Fernando Pessoa",
-    "source": "Atribuição literária",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w002",
-    "text": "Cada estação da vida é uma edição que corrige a anterior.",
-    "author": "Machado de Assis",
-    "source": "Esaú e Jacó",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w003",
     "text": "A vida sem luta é um mar morto no centro do organismo universal.",
     "author": "Machado de Assis",
     "source": "Quincas Borba",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w004",
-    "text": "De tanto ver triunfar as nulidades, o homem chega a desanimar da virtude.",
-    "author": "Rui Barbosa",
-    "source": "Discursos",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w005",
-    "text": "O bom senso é a coisa mais bem distribuída do mundo.",
-    "author": "René Descartes",
-    "source": "Discurso do Método",
     "category": "wisdom",
     "locale": "pt"
   },
@@ -128,14 +96,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w017",
-    "text": "Há um tempo em que é preciso abandonar as roupas usadas, que já têm a forma do nosso corpo.",
-    "author": "Fernando Pessoa",
-    "source": "Atribuição literária",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w018",
     "text": "O valor das coisas não está no tempo em que elas duram, mas na intensidade com que acontecem.",
     "author": "Fernando Pessoa",
@@ -168,24 +128,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w022",
-    "text": "Quem semeia em campo alheio perde a semente e o trabalho.",
-    "author": "Sabedoria popular",
-    "source": "Sabedoria popular",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w023",
     "text": "Quem espera por defunto morre primeiro.",
-    "author": "Sabedoria popular",
-    "source": "Sabedoria popular",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w024",
-    "text": "Cabeça vazia é oficina do diabo.",
     "author": "Sabedoria popular",
     "source": "Sabedoria popular",
     "category": "wisdom",

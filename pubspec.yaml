@@ -7,7 +7,7 @@ publish_to: 'none'
 # build if they drift. The versionCode (+N) is derived automatically in CI from
 # the commit count (see .github/workflows/ci.yml --build-number), so it always
 # increases without a manual bump; the +49 here is only a local-build fallback.
-version: 2.15.0+49
+version: 2.16.0+50
 
 environment:
   sdk: ^3.12.1

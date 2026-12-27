@@ -1,8 +1,9 @@
 import '../../config/app_config.dart';
 
 /// Pure decision logic for interstitial pacing, kept plugin-free so it can
-/// be unit-tested: every Nth completed puzzle, but never within the
-/// cooldown window of the previous one.
+/// be unit-tested: every Nth completed puzzle once the player has settled in
+/// ([AppConfig.interstitialMinSolves]), but never within the cooldown window of
+/// the previous one.
 class InterstitialPolicy {
   const InterstitialPolicy();
 
@@ -11,7 +12,7 @@ class InterstitialPolicy {
     required DateTime? lastShownAt,
     required DateTime now,
   }) {
-    if (completedCount <= 0) return false;
+    if (completedCount < AppConfig.interstitialMinSolves) return false;
     if (completedCount % AppConfig.interstitialEveryNSolves != 0) {
       return false;
     }

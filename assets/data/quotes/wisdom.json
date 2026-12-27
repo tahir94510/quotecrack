@@ -301,13 +301,6 @@
     "category": "wisdom"
   },
   {
-    "id": "wis-044",
-    "text": "The journey of a thousand miles begins with a single step.",
-    "author": "Lao Tzu",
-    "source": "Tao Te Ching",
-    "category": "wisdom"
-  },
-  {
     "id": "wis-045",
     "text": "Knowing others is intelligence; knowing yourself is true wisdom.",
     "author": "Lao Tzu",
@@ -441,20 +434,6 @@
     "category": "wisdom"
   },
   {
-    "id": "wis-064",
-    "text": "The smallest minority on earth is the individual.",
-    "author": "Ralph Waldo Emerson",
-    "source": "Attributed",
-    "category": "wisdom"
-  },
-  {
-    "id": "wis-065",
-    "text": "Quality is not an act, it is a habit.",
-    "author": "Aristotle",
-    "source": "Attributed",
-    "category": "wisdom"
-  },
-  {
     "id": "wis-066",
     "text": "He that can have patience can have what he will.",
     "author": "Benjamin Franklin",
@@ -525,13 +504,6 @@
     "category": "wisdom"
   },
   {
-    "id": "wis-076",
-    "text": "The greater the difficulty, the more glory in surmounting it.",
-    "author": "Epicurus",
-    "source": "Attributed",
-    "category": "wisdom"
-  },
-  {
     "id": "wis-077",
     "text": "Judge a man by his questions rather than by his answers.",
     "author": "Voltaire",
@@ -550,13 +522,6 @@
     "text": "Perfect is the enemy of good.",
     "author": "Voltaire",
     "source": "La Begueule, 1772",
-    "category": "wisdom"
-  },
-  {
-    "id": "wis-080",
-    "text": "Each player must accept the cards life deals him or her: but once they are in hand, he or she alone must decide how to play the cards.",
-    "author": "Voltaire",
-    "source": "Attributed",
     "category": "wisdom"
   },
   {
@@ -623,13 +588,6 @@
     "category": "wisdom"
   },
   {
-    "id": "wis-090",
-    "text": "Without struggle there can be no progress.",
-    "author": "Frederick Douglass",
-    "source": "Speech, 1857, adapted",
-    "category": "wisdom"
-  },
-  {
     "id": "wis-091",
     "text": "It is easier to build strong children than to repair broken men.",
     "author": "Frederick Douglass",
@@ -641,13 +599,6 @@
     "text": "Knowledge is the pathway from slavery to freedom.",
     "author": "Frederick Douglass",
     "source": "Narrative, 1845, adapted",
-    "category": "wisdom"
-  },
-  {
-    "id": "wis-093",
-    "text": "Success is to be measured not so much by the position that one has reached in life as by the obstacles which he has overcome.",
-    "author": "Booker T. Washington",
-    "source": "Up from Slavery, 1901",
     "category": "wisdom"
   },
   {
@@ -774,13 +725,6 @@
     "text": "The beginning is the most important part of the work.",
     "author": "Plato",
     "source": "The Republic, translated",
-    "category": "wisdom"
-  },
-  {
-    "id": "wis2-007",
-    "text": "Raise your words, not your voice. It is rain that grows flowers, not thunder.",
-    "author": "Rumi",
-    "source": "Attributed",
     "category": "wisdom"
   },
   {

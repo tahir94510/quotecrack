@@ -112,14 +112,6 @@
     "locale": "it"
   },
   {
-    "id": "it-015",
-    "text": "Chi ride l’ultimo ride meglio.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-016",
     "text": "Tanto va la gatta al lardo che ci lascia lo zampino.",
     "author": "Proverbio italiano",
@@ -130,14 +122,6 @@
   {
     "id": "it-017",
     "text": "L’erba del vicino è sempre più verde.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-018",
-    "text": "Can che abbaia non morde mai davvero.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -176,14 +160,6 @@
     "locale": "it"
   },
   {
-    "id": "it-023",
-    "text": "Chi non risica non rosica.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-024",
     "text": "Lontano dagli occhi, lontano dal cuore.",
     "author": "Proverbio italiano",
@@ -194,14 +170,6 @@
   {
     "id": "it-025",
     "text": "Una mela al giorno toglie il medico di torno.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-026",
-    "text": "Chi cerca trova, dice la saggezza antica.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -225,7 +193,7 @@
   },
   {
     "id": "it-029",
-    "text": "Chi tace acconsente, dicono in paese.",
+    "text": "Chi tace acconsente.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -234,14 +202,6 @@
   {
     "id": "it-030",
     "text": "Tra moglie e marito non mettere il dito.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-031",
-    "text": "A buon intenditor poche parole bastano.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -273,7 +233,7 @@
   },
   {
     "id": "it-035",
-    "text": "Chi fa da sé fa per tre, dice il proverbio.",
+    "text": "Chi fa da sé fa per tre.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -297,7 +257,7 @@
   },
   {
     "id": "it-038",
-    "text": "Sbagliando si impara, dice la gente.",
+    "text": "Sbagliando si impara.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -329,7 +289,7 @@
   },
   {
     "id": "it-042",
-    "text": "Chi disprezza compra, dice il mercante.",
+    "text": "Chi disprezza compra.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -360,22 +320,6 @@
     "locale": "it"
   },
   {
-    "id": "it-102",
-    "text": "Nel mezzo del cammin di nostra vita mi ritrovai per una selva oscura.",
-    "author": "Dante Alighieri",
-    "source": "Divina Commedia",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-103",
-    "text": "All’alta fantasia qui mancò possa; ma già volgeva il mio disio e il velle l’amor che move il sole e l’altre stelle.",
-    "author": "Dante Alighieri",
-    "source": "Divina Commedia",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-104",
     "text": "Amor, ch’a nullo amato amar perdona, mi prese del costui piacer sì forte.",
     "author": "Dante Alighieri",
@@ -394,14 +338,6 @@
   {
     "id": "it-106",
     "text": "Sempre caro mi fu quest’ermo colle, e questa siepe, che da tanta parte dell’ultimo orizzonte il guardo esclude.",
-    "author": "Giacomo Leopardi",
-    "source": "L’infinito",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-107",
-    "text": "E il naufragar m’è dolce in questo mare.",
     "author": "Giacomo Leopardi",
     "source": "L’infinito",
     "category": "proverbs",
@@ -448,14 +384,6 @@
     "locale": "it"
   },
   {
-    "id": "it-113",
-    "text": "La sapienza è figliola della sperienza.",
-    "author": "Leonardo da Vinci",
-    "source": "Codice Atlantico",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-114",
     "text": "Chi non punisce il male comanda che si faccia.",
     "author": "Leonardo da Vinci",
@@ -464,24 +392,8 @@
     "locale": "it"
   },
   {
-    "id": "it-115",
-    "text": "Ognuno tira l’acqua al suo mulino e pensa prima di tutto al proprio interesse.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-116",
     "text": "Tale il padre, tale il figlio.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-117",
-    "text": "Chi ha tempo non aspetti tempo, perché l’occasione perduta non ritorna.",
     "author": "Proverbio italiano",
     "source": "Tradizionale",
     "category": "proverbs",
@@ -512,14 +424,6 @@
     "locale": "it"
   },
   {
-    "id": "it-121",
-    "text": "Il diavolo fa le pentole ma non i coperchi, e prima o poi ogni inganno viene scoperto.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-122",
     "text": "Buon sangue non mente e i figli somigliano sempre ai genitori.",
     "author": "Proverbio italiano",
@@ -530,22 +434,6 @@
   {
     "id": "it-123",
     "text": "L’abito non fa il monaco e l’apparenza spesso inganna chi guarda.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-124",
-    "text": "Chi nasce tondo non muore quadrato.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-125",
-    "text": "Gallina vecchia fa buon brodo, e l’esperienza degli anni ha sempre il suo valore.",
     "author": "Proverbio italiano",
     "source": "Tradizionale",
     "category": "proverbs",
@@ -584,14 +472,6 @@
     "locale": "it"
   },
   {
-    "id": "it-130",
-    "text": "Chi dice donna dice danno.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-131",
     "text": "Natale con i tuoi, Pasqua con chi vuoi.",
     "author": "Proverbio italiano",
@@ -601,7 +481,7 @@
   },
   {
     "id": "it-132",
-    "text": "Anno nuovo, vita nuova, dicono tutti al primo giorno di gennaio.",
+    "text": "Anno nuovo, vita nuova.",
     "author": "Proverbio italiano",
     "source": "Tradizionale",
     "category": "proverbs",
@@ -618,14 +498,6 @@
   {
     "id": "it-134",
     "text": "Non si vive di solo pane, ma anche di affetti e di buone parole.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-135",
-    "text": "La gatta frettolosa fece i gattini ciechi.",
     "author": "Proverbio italiano",
     "source": "Tradizionale",
     "category": "proverbs",
@@ -744,14 +616,6 @@
     "locale": "it"
   },
   {
-    "id": "it-150",
-    "text": "Chi ha denti non ha pane e chi ha pane non ha denti.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-151",
     "text": "Tutto fa brodo quando si ha fame.",
     "author": "Proverbio italiano",
@@ -760,32 +624,8 @@
     "locale": "it"
   },
   {
-    "id": "it-152",
-    "text": "Fidarsi è bene, ma non fidarsi è meglio.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-153",
-    "text": "La fortuna aiuta gli audaci e abbandona i timidi che esitano.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-154",
     "text": "Chi tardi arriva male alloggia.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-155",
-    "text": "Le bugie hanno le gambe corte e non vanno lontano.",
     "author": "Proverbio italiano",
     "source": "Tradizionale",
     "category": "proverbs",
@@ -810,14 +650,6 @@
   {
     "id": "it-158",
     "text": "Il tempo guarisce tutte le ferite del cuore.",
-    "author": "Proverbio italiano",
-    "source": "Tradizionale",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-159",
-    "text": "Chi semina spine non vada scalzo per il mondo.",
     "author": "Proverbio italiano",
     "source": "Tradizionale",
     "category": "proverbs",

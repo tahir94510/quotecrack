@@ -8,14 +8,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-x006",
-    "text": "Sevgide güneş gibi ol, dostlukta akarsu gibi ol.",
-    "author": "Mevlânâ",
-    "source": "Atfedilen",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
     "id": "tr-x007",
     "text": "İnsanı yaşat ki devlet yaşasın.",
     "author": "Şeyh Edebali",
@@ -29,23 +21,6 @@
     "author": "Hacı Bektaş Veli",
     "source": "Atfedilen",
     "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x011",
-    "text": "İlim ilim bilmektir, ilim kendin bilmektir.",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "literature",
-    "locale": "tr",
-    "note": "Yûnus Emre'nin en bilinen dizelerinden: gerçek ilmin, insanın kendini bilmesi olduğunu söyler — Anadolu irfanının özü."
-  },
-  {
-    "id": "tr-x012",
-    "text": "Bir kez gönül yıktın ise, bu kıldığın namaz değil.",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "literature",
     "locale": "tr"
   },
   {
@@ -122,14 +97,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-x028",
-    "text": "Bir millet, sanattan ve sanatçıdan yoksunsa tam bir hayata sahip olamaz.",
-    "author": "Mustafa Kemal Atatürk",
-    "source": "Söylev ve Demeçler",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
     "id": "tr-x200",
     "text": "Cennet cennet dedikleri birkaç köşkle birkaç huri; isteyene ver sen onları, bana seni gerek seni.",
     "author": "Yunus Emre",
@@ -143,22 +110,6 @@
     "author": "Yunus Emre",
     "source": "Divan",
     "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x202",
-    "text": "Mal sahibi, mülk sahibi; hani bunun ilk sahibi?",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x203",
-    "text": "Söz ola kese savaşı, söz ola kestire başı.",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "wisdom",
     "locale": "tr"
   },
   {
@@ -221,14 +172,6 @@
   {
     "id": "tr-x216",
     "text": "Ateş düştüğü yeri yakar.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-x217",
-    "text": "Ne ekersen onu biçersin.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",

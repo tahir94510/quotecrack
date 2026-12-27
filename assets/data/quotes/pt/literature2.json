@@ -56,26 +56,10 @@
     "locale": "pt"
   },
   {
-    "id": "pt-l208",
-    "text": "Tudo vale a pena se a alma não é pequena.",
-    "author": "Fernando Pessoa",
-    "source": "Mensagem",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
     "id": "pt-l209",
     "text": "O Tejo é mais belo que o rio que corre pela minha aldeia.",
     "author": "Alberto Caeiro",
     "source": "O Guardador de Rebanhos",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-l210",
-    "text": "Para ser grande, sê inteiro: nada teu exagera ou exclui.",
-    "author": "Ricardo Reis",
-    "source": "Odes",
     "category": "literature",
     "locale": "pt"
   },
@@ -108,14 +92,6 @@
     "text": "Há um trilho de luz na minha estrada, há névoas e pedras no meu caminho.",
     "author": "Florbela Espanca",
     "source": "Livro de Sóror Saudade",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-l215",
-    "text": "Não sou nada. Nunca serei nada. Não posso querer ser nada.",
-    "author": "Álvaro de Campos",
-    "source": "Tabacaria",
     "category": "literature",
     "locale": "pt"
   },
@@ -164,14 +140,6 @@
     "text": "Senhor Deus dos desgraçados! Dizei-me vós, Senhor Deus!",
     "author": "Castro Alves",
     "source": "O Navio Negreiro",
-    "category": "literature",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-l222",
-    "text": "Ser poeta é ser mais alto, é ser maior do que os homens!",
-    "author": "Florbela Espanca",
-    "source": "Charneca em Flor",
     "category": "literature",
     "locale": "pt"
   },

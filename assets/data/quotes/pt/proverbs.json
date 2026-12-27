@@ -24,14 +24,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-004",
-    "text": "Mais vale um pássaro na mão do que dois voando.",
-    "author": "Provérbio popular",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-005",
     "text": "Quem semeia ventos colhe tempestades.",
     "author": "Provérbio popular",
@@ -201,7 +193,7 @@
   },
   {
     "id": "pt-026",
-    "text": "Onde há fumaça, há fogo, dizem por aí.",
+    "text": "Onde há fumaça, há fogo.",
     "author": "Provérbio popular",
     "source": "Tradicional",
     "category": "proverbs",
@@ -210,30 +202,6 @@
   {
     "id": "pt-027",
     "text": "Cada um sabe onde lhe aperta o sapato.",
-    "author": "Provérbio popular",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-028",
-    "text": "O seguro morreu de velho, diz o ditado.",
-    "author": "Provérbio popular",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-029",
-    "text": "Não se faz omelete sem quebrar os ovos.",
-    "author": "Provérbio popular",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-030",
-    "text": "Quem semeia colhe o que plantou.",
     "author": "Provérbio popular",
     "source": "Tradicional",
     "category": "proverbs",
@@ -312,14 +280,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-040",
-    "text": "Para bom entendedor, meia palavra basta.",
-    "author": "Provérbio popular",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-041",
     "text": "O que os olhos não veem, o coração não sente.",
     "author": "Provérbio popular",
@@ -344,24 +304,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-044",
-    "text": "Cavalo dado não se olham os dentes.",
-    "author": "Provérbio popular",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-101",
-    "text": "Cão que ladra não morde, diz o povo.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-102",
-    "text": "Grão a grão enche a galinha o papo.",
+    "text": "Cão que ladra não morde.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -384,14 +328,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-105",
-    "text": "Quem tem telhados de vidro não atira pedras ao do vizinho.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-106",
     "text": "A cavalo dado não se olha o dente.",
     "author": "Provérbio português",
@@ -402,14 +338,6 @@
   {
     "id": "pt-107",
     "text": "Quem não tem nada não teme nada.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-108",
-    "text": "Em casa de ferreiro espeto de pau.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -441,7 +369,7 @@
   },
   {
     "id": "pt-112",
-    "text": "Quem cala consente, dizem por aí.",
+    "text": "Quem cala consente.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -456,24 +384,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-114",
-    "text": "Quem mente uma vez não merece crédito mais nenhum.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-115",
     "text": "Burro velho não aprende línguas.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-116",
-    "text": "Quem corre por gosto não cansa.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -552,14 +464,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-126",
-    "text": "Mais depressa se apanha um mentiroso do que um coxo.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-127",
     "text": "Quando o gato sai, os ratos fazem a festa.",
     "author": "Provérbio português",
@@ -569,7 +473,7 @@
   },
   {
     "id": "pt-128",
-    "text": "Tal pai, tal filho, igualzinho.",
+    "text": "Tal pai, tal filho.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -584,24 +488,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-130",
-    "text": "Quem não tem cabeça tem que ter pernas.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-131",
     "text": "Não há fome que não dê em fartura, nem fartura que não dê em fome.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-132",
-    "text": "Quem tem cu tem sempre medo.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -624,14 +512,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-135",
-    "text": "Quem trabalha tem alfaia, quem não trabalha não a tem.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-136",
     "text": "Grão de bico não enche barriga.",
     "author": "Provérbio português",
@@ -642,14 +522,6 @@
   {
     "id": "pt-137",
     "text": "Pela boca morre o peixe e o homem.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-138",
-    "text": "Quem semeia trigo, colhe pão; quem semeia ódio, colhe solidão.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -681,7 +553,7 @@
   },
   {
     "id": "pt-142",
-    "text": "Quem casa, quer casa e sossego.",
+    "text": "Quem casa, quer casa.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -697,7 +569,7 @@
   },
   {
     "id": "pt-144",
-    "text": "Quem não chora, não mama, diz o povo.",
+    "text": "Quem não chora, não mama.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
@@ -720,26 +592,10 @@
     "locale": "pt"
   },
   {
-    "id": "pt-147",
-    "text": "Quem muito abarca pouco aperta e tudo deixa cair.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-148",
-    "text": "A ocasião faz o ladrão, dizem.",
+    "text": "A ocasião faz o ladrão.",
     "author": "Provérbio português",
     "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-149",
-    "text": "Tudo vale a pena quando a alma não é pequena.",
-    "author": "Fernando Pessoa",
-    "source": "Mensagem",
     "category": "proverbs",
     "locale": "pt"
   },
@@ -760,14 +616,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-152",
-    "text": "Tenho em mim todos os sonhos do mundo.",
-    "author": "Fernando Pessoa",
-    "source": "Poemas de Álvaro de Campos",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-153",
     "text": "Deus quer, o homem sonha, a obra nasce.",
     "author": "Fernando Pessoa",
@@ -780,22 +628,6 @@
     "text": "Amor é fogo que arde sem se ver; é ferida que dói e não se sente.",
     "author": "Luís de Camões",
     "source": "Sonetos",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-155",
-    "text": "Mudam-se os tempos, mudam-se as vontades, muda-se o ser, muda-se a confiança.",
-    "author": "Luís de Camões",
-    "source": "Sonetos",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-156",
-    "text": "Cesse tudo o que a Musa antiga canta, que outro valor mais alto se alevanta.",
-    "author": "Luís de Camões",
-    "source": "Os Lusíadas",
     "category": "proverbs",
     "locale": "pt"
   },

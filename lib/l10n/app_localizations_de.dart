@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,12 +14,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return 'Buchstabe $letter, leer';
+    return 'Hinweis $letter, leer';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return 'Buchstabe $letter, Antwort $guess';
+    return 'Hinweis $letter, Antwort $guess';
   }
 
   @override
@@ -448,39 +449,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get onbStep1Title => 'Jeder Buchstabe ist vertauscht';
-
-  @override
-  String get onbStep1Body =>
-      'In einem Kryptogramm steht jeder Buchstabe des Alphabets für einen anderen. E kann K sein, T kann A sein, aber die Ersetzung ist überall gleich.';
-
-  @override
-  String get onbStep2Title => 'Knack es mit Mustern';
-
-  @override
-  String get onbStep2Body =>
-      'Kurze Wörter sind Stützen: häufige Buchstaben sind E und N, und Wörter wie DER, DIE und UND tauchen überall auf. Buchstabenhäufigkeit ist dein Freund.';
-
-  @override
-  String get onbStep3Title => 'Tippen, dann eingeben';
-
-  @override
-  String get onbStep3Body =>
-      'Tippe auf eine Zelle, um diesen Geheimbuchstaben auszuwählen, und wähle dann seinen echten Buchstaben auf der Tastatur. Gleiche Buchstaben füllen sich gemeinsam.';
-
-  @override
-  String get onbNext => 'Weiter';
-
-  @override
-  String get onbTryOne => 'Probier eins (30 Sekunden)';
-
-  @override
-  String get onbSkip => 'Überspringen';
-
-  @override
-  String get onbDone => 'Fertig';
-
-  @override
   String get replayTutorial => 'Tutorial wiederholen';
 
   @override
@@ -701,4 +669,88 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateRestartAction => 'Neu starten';
+
+  @override
+  String levelTitle(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String continueToLevel(int level) {
+    return 'Weiter: Level $level';
+  }
+
+  @override
+  String chapterLabel(int chapter) {
+    return 'KAPITEL $chapter';
+  }
+
+  @override
+  String get challengeLevel => 'Kniffliges Level';
+
+  @override
+  String get playLevel => 'Spielen';
+
+  @override
+  String get coachStart =>
+      'Die Zahl unter jedem Strich steht für einen Buchstaben. Tippe die fehlenden Buchstaben ein und vervollständige den Spruch.';
+
+  @override
+  String get coachStartLetters =>
+      'Der kleine Buchstabe unter jedem Strich steht für einen anderen. Tippe die fehlenden Buchstaben ein und vervollständige den Spruch.';
+
+  @override
+  String get coachSame =>
+      'Gut! Derselbe Hinweis ist immer derselbe Buchstabe, ein Treffer kann also mehrere Lücken füllen.';
+
+  @override
+  String get coachWrong =>
+      'Der ist es nicht. Lies den Rest des Wortes und probiere einen anderen Buchstaben.';
+
+  @override
+  String get coachHint =>
+      'Kommst du nicht weiter? Die Glühbirne deckt einen Buchstaben auf.';
+
+  @override
+  String get solveFlawless => 'Fehlerfrei';
+
+  @override
+  String get startingLettersTitle => 'Startbuchstaben';
+
+  @override
+  String get startingLettersSubtitle =>
+      'Rätsel beginnen mit einigen Buchstaben. Experte bleibt leer.';
+
+  @override
+  String get numberCluesTitle => 'Zahlen als Hinweise';
+
+  @override
+  String get numberCluesSubtitle =>
+      'Zahlen statt Buchstaben unter den Strichen zeigen';
+
+  @override
+  String get instantCheckTitle => 'Beim Tippen prüfen';
+
+  @override
+  String get instantCheckSubtitle => 'Richtige rasten ein, falsche werden rot';
+
+  @override
+  String get styleNoticeTitle => 'Entspannter spielen';
+
+  @override
+  String get styleNoticeBody =>
+      'Rätsel können jetzt mit einigen Buchstaben, Zahlenhinweisen und sofortiger Prüfung beginnen. Dein Fortschritt bleibt, und in den Einstellungen kannst du zurückwechseln.';
+
+  @override
+  String get styleNoticeTry => 'Ausprobieren';
+
+  @override
+  String get styleNoticeKeep => 'Klassisch bleiben';
+
+  @override
+  String get shareQuote => 'Zitat teilen';
+
+  @override
+  String get journeyDone =>
+      'Du hast alle Level gelöst. Neue kommen mit Updates.';
 }

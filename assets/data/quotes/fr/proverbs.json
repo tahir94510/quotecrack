@@ -185,7 +185,7 @@
   },
   {
     "id": "fr-024",
-    "text": "La fin justifie les moyens, dit-on parfois.",
+    "text": "La fin justifie les moyens.",
     "author": "Proverbe français",
     "source": "Tradition",
     "category": "proverbs",
@@ -226,14 +226,6 @@
   {
     "id": "fr-029",
     "text": "On reconnaît l’arbre à ses fruits.",
-    "author": "Proverbe français",
-    "source": "Tradition",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-030",
-    "text": "Chose promise, chose due entre amis.",
     "author": "Proverbe français",
     "source": "Tradition",
     "category": "proverbs",
@@ -313,7 +305,7 @@
   },
   {
     "id": "fr-040",
-    "text": "Qui ne dit mot consent, dit-on.",
+    "text": "Qui ne dit mot consent.",
     "author": "Proverbe français",
     "source": "Tradition",
     "category": "proverbs",
@@ -356,14 +348,6 @@
     "text": "Il faut cultiver notre jardin.",
     "author": "Voltaire",
     "source": "Candide",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-102",
-    "text": "On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.",
-    "author": "Antoine de Saint-Exupéry",
-    "source": "Le Petit Prince",
     "category": "proverbs",
     "locale": "fr"
   },
@@ -418,14 +402,6 @@
   {
     "id": "fr-109",
     "text": "Il faut se réserver une arrière-boutique toute nôtre, en laquelle nous établissons notre vraie liberté.",
-    "author": "Michel de Montaigne",
-    "source": "Essais",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-110",
-    "text": "Mieux vaut une tête bien faite qu'une tête bien pleine.",
     "author": "Michel de Montaigne",
     "source": "Essais",
     "category": "proverbs",
@@ -552,14 +528,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-126",
-    "text": "Demain, dès l'aube, à l'heure où blanchit la campagne, je partirai.",
-    "author": "Victor Hugo",
-    "source": "Les Contemplations",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
     "id": "fr-127",
     "text": "Ceux qui vivent, ce sont ceux qui luttent.",
     "author": "Victor Hugo",
@@ -604,22 +572,6 @@
     "text": "Je suis jeune, il est vrai, mais aux âmes bien nées la valeur n'attend point le nombre des années.",
     "author": "Pierre Corneille",
     "source": "Le Cid",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-133",
-    "text": "Aimer, ce n'est pas se regarder l'un l'autre, c'est regarder ensemble dans la même direction.",
-    "author": "Antoine de Saint-Exupéry",
-    "source": "Terre des hommes",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-134",
-    "text": "Les murs ont des oreilles, dit-on.",
-    "author": "Proverbe français",
-    "source": "Tradition",
     "category": "proverbs",
     "locale": "fr"
   },
@@ -776,14 +728,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-154",
-    "text": "C'est en forgeant que l'on devient forgeron.",
-    "author": "Proverbe français",
-    "source": "Traditionnel",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
     "id": "fr-155",
     "text": "L'occasion fait le larron.",
     "author": "Proverbe français",
@@ -810,14 +754,6 @@
   {
     "id": "fr-158",
     "text": "Chien qui aboie ne mord pas.",
-    "author": "Proverbe français",
-    "source": "Traditionnel",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-159",
-    "text": "Il faut tourner sa langue sept fois dans sa bouche avant de parler.",
     "author": "Proverbe français",
     "source": "Traditionnel",
     "category": "proverbs",

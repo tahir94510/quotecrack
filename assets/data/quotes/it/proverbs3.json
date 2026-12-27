@@ -8,14 +8,6 @@
   "locale": "it"
  },
  {
-  "id": "it-x501",
-  "text": "Il bue che dice cornuto all'asino.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x502",
   "text": "Gallina vecchia fa buon brodo.",
   "author": "Proverbio italiano",
@@ -34,14 +26,6 @@
  {
   "id": "it-x504",
   "text": "Anno bisesto anno funesto.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x505",
-  "text": "Chi vuol esser lieto sia, di doman non c'è certezza.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -82,14 +66,6 @@
  {
   "id": "it-x510",
   "text": "La fame è il miglior condimento.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x511",
-  "text": "A goccia a goccia si scava la pietra.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -352,24 +328,8 @@
   "locale": "it"
  },
  {
-  "id": "it-x544",
-  "text": "Chi pratica con lo zoppo impara a zoppicare.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x545",
   "text": "Il vino è il latte dei vecchi.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x546",
-  "text": "Chi semina al vento raccoglie tempesta.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -544,14 +504,6 @@
   "locale": "it"
  },
  {
-  "id": "it-x568",
-  "text": "Le ore del mattino hanno l'oro in bocca.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x569",
   "text": "Chi compra a credito vende caro.",
   "author": "Proverbio italiano",
@@ -688,14 +640,6 @@
   "locale": "it"
  },
  {
-  "id": "it-x586",
-  "text": "Il riso abbonda sulla bocca degli sciocchi.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x587",
   "text": "Chi sta sano ha più che un sultano.",
   "author": "Proverbio italiano",
@@ -776,14 +720,6 @@
   "locale": "it"
  },
  {
-  "id": "it-x597",
-  "text": "L'appetito vien mangiando, la sete vien bevendo.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x598",
   "text": "L'ospite e il pesce dopo tre giorni puzzano.",
   "author": "Proverbio italiano",
@@ -858,14 +794,6 @@
  {
   "id": "it-x607",
   "text": "Chi serve al comune non serve a nessuno.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x608",
-  "text": "A pagare e a morire c'è sempre tempo.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -1024,14 +952,6 @@
   "locale": "it"
  },
  {
-  "id": "it-x628",
-  "text": "Chi non ha cuore abbia gambe.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x629",
   "text": "A chi piace il bere parla sempre di vino.",
   "author": "Proverbio italiano",
@@ -1058,14 +978,6 @@
  {
   "id": "it-x632",
   "text": "La miglior difesa è l'attacco.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x633",
-  "text": "Chi va al mulino si infarina.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -1120,24 +1032,8 @@
   "locale": "it"
  },
  {
-  "id": "it-x640",
-  "text": "Chi mangia solo crepa solo.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x641",
   "text": "Chi sputa in cielo in faccia gli ritorna.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x642",
-  "text": "Chi dorme non piglia pesci ma chi veglia se li mangia.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -1210,14 +1106,6 @@
  {
   "id": "it-x651",
   "text": "La gatta frettolosa fa i gattini ciechi.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x652",
-  "text": "Chi lascia la via vecchia per la nuova sa quel che lascia ma non sa quel che trova.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",
@@ -1304,24 +1192,8 @@
   "locale": "it"
  },
  {
-  "id": "it-x663",
-  "text": "Aiutati che il ciel ti aiuta.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
   "id": "it-x664",
   "text": "Chi ha sospetti rari di rado erra.",
-  "author": "Proverbio italiano",
-  "source": "Tradizione",
-  "category": "proverbs",
-  "locale": "it"
- },
- {
-  "id": "it-x665",
-  "text": "Chi semina raccoglie e chi semina vento raccoglie tempesta.",
   "author": "Proverbio italiano",
   "source": "Tradizione",
   "category": "proverbs",

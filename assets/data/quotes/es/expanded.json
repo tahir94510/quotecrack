@@ -1,13 +1,5 @@
 [
   {
-    "id": "es-x004",
-    "text": "Toda la vida es sueño, y los sueños, sueños son.",
-    "author": "Calderón de la Barca",
-    "source": "La vida es sueño",
-    "category": "classics",
-    "locale": "es"
-  },
-  {
     "id": "es-x005",
     "text": "Lo bueno, si breve, dos veces bueno.",
     "author": "Baltasar Gracián",
@@ -25,35 +17,11 @@
     "note": "Máxima de Antonio Machado, por boca de Juan de Mairena: 'despacito y buena letra', hacer bien las cosas."
   },
   {
-    "id": "es-x020",
-    "text": "La pluma es la lengua del alma.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote de la Mancha",
-    "category": "classics",
-    "locale": "es"
-  },
-  {
-    "id": "es-x021",
-    "text": "Todo necio confunde valor y precio.",
-    "author": "Antonio Machado",
-    "source": "Proverbios y cantares",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
     "id": "es-x022",
     "text": "Nada te turbe, nada te espante; todo se pasa.",
     "author": "Santa Teresa de Ávila",
     "source": "Poesías",
     "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-x024",
-    "text": "Quien madruga, Dios le ayuda.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
     "locale": "es"
   },
   {
@@ -105,27 +73,11 @@
     "locale": "es"
   },
   {
-    "id": "es-x210",
-    "text": "El que la sigue, la consigue.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-x212",
     "text": "No es oro todo lo que reluce.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-x301",
-    "text": "Bien predica quien bien vive.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote de la Mancha",
-    "category": "wisdom",
     "locale": "es"
   },
   {

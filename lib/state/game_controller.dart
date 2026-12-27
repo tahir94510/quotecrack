@@ -44,6 +44,11 @@ class GameController extends ChangeNotifier {
   String? _originPackId;
   String? get originPackId => _originPackId;
 
+  /// Journey level this puzzle is being played as, or null when it was opened
+  /// from a pack or as the daily.
+  int? _level;
+  int? get level => _level;
+
   /// The cursor's position within [PuzzleSession.cipherText]. Selection is
   /// tracked by board POSITION, not by cipher letter: a cipher letter can
   /// appear many times on the board, so "advance to the cell after the one I
@@ -91,6 +96,17 @@ class GameController extends ChangeNotifier {
   /// fanfare). Drives the small "word done" sound cue.
   bool _lastInputCompletedWord = false;
   bool get lastInputCompletedWord => _lastInputCompletedWord;
+
+  /// True when the most recent [enterGuess] was judged wrong on the spot. Only
+  /// ever set while [PuzzleSession.instantCheck] is on; the cursor then stays
+  /// put so the next key simply replaces the wrong letter.
+  bool _lastInputWrong = false;
+  bool get lastInputWrong => _lastInputWrong;
+
+  /// Wrong guesses in this attempt (instant check only). Never punished: it
+  /// only decides whether the finish screen can say "no mistakes".
+  int _mistakes = 0;
+  int get mistakes => _mistakes;
 
   /// Board POSITIONS (cipherText indices) most recently LOCKED — the cells of the
   /// word a typed guess just completed, or the cells a hint just revealed. Drives
@@ -173,13 +189,23 @@ class GameController extends ChangeNotifier {
   /// [alreadySolved] (from [ProgressController.isSolved]) marks a replay: the
   /// board still starts blank and fully playable, but the UI exposes an
   /// on-demand "Show solution" button so the answer is never shown unbidden.
+  ///
+  /// [missingLetters] opens the board with starter letters: all but that many
+  /// distinct letters are already filled in (null = the classic blank board).
+  /// It only applies to an attempt nobody has touched yet; a half-finished one
+  /// always resumes exactly as it was left. [instantCheck] judges every letter
+  /// as it is typed. [level] marks the puzzle as a journey level.
   void start(
     Quote quote, {
     required bool daily,
     String? packId,
     bool alreadySolved = false,
+    int? missingLetters,
+    bool instantCheck = false,
+    int? level,
   }) {
     _originPackId = packId;
+    _level = level;
     _ticker?.cancel();
     final saved = _storage.readJson(StorageService.puzzleStateKey(quote.id));
 
@@ -188,6 +214,8 @@ class GameController extends ChangeNotifier {
     // puzzle entry — we simply start the puzzle fresh in that case.
     Map<String, String>? savedGuesses;
     var savedRevealed = const <String>[];
+    var savedGiven = const <String>[];
+    var savedMistakes = 0;
     var savedHints = 0;
     var savedElapsed = 0;
     final savedUndo = <_Move>[];
@@ -200,6 +228,9 @@ class GameController extends ChangeNotifier {
         );
         savedRevealed = ((saved['revealed'] as List<dynamic>?) ?? const [])
             .cast<String>();
+        savedGiven = ((saved['given'] as List<dynamic>?) ?? const [])
+            .cast<String>();
+        savedMistakes = saved['mistakes'] as int? ?? 0;
         savedHints = saved['hintsUsed'] as int? ?? 0;
         savedElapsed = saved['elapsedSeconds'] as int? ?? 0;
         // Undo/redo history must survive leaving and re-entering the puzzle:
@@ -214,6 +245,8 @@ class GameController extends ChangeNotifier {
         // Discard whatever was partially decoded and start fresh.
         savedGuesses = null;
         savedRevealed = const [];
+        savedGiven = const [];
+        savedMistakes = 0;
         savedHints = 0;
         savedElapsed = 0;
         savedUndo.clear();
@@ -221,7 +254,24 @@ class GameController extends ChangeNotifier {
       }
     }
 
-    _session = PuzzleSession(quote: quote, guesses: savedGuesses);
+    // Opened but never played (nothing beyond its starter letters): treat it as
+    // new, so the current starting-letters choice decides how it opens.
+    final untouched =
+        (savedGuesses?.length ?? 0) <= savedGiven.length &&
+        savedHints == 0 &&
+        savedUndo.isEmpty &&
+        savedRedo.isEmpty;
+    if (untouched) {
+      savedGuesses = null;
+      savedRevealed = const [];
+      savedGiven = const [];
+    }
+
+    _session = PuzzleSession(
+      quote: quote,
+      guesses: savedGuesses,
+      instantCheck: instantCheck,
+    );
     _undoStack
       ..clear()
       ..addAll(savedUndo);
@@ -229,6 +279,11 @@ class GameController extends ChangeNotifier {
       ..clear()
       ..addAll(savedRedo);
     _session!.revealed.addAll(savedRevealed);
+    _session!.given.addAll(savedGiven);
+    if (untouched && missingLetters != null) {
+      _session!.applyStarterLetters(missingLetters);
+    }
+    _mistakes = savedMistakes;
     _hintsUsed = savedHints;
     _elapsed = Duration(seconds: savedElapsed);
 
@@ -239,6 +294,7 @@ class GameController extends ChangeNotifier {
     _attemptRevealed = null;
     _lastInputCreatedConflict = false;
     _lastInputCompletedWord = false;
+    _lastInputWrong = false;
     _lastLockedPositions = <int>{};
     _lastTypedCipherLetter = null;
 
@@ -321,8 +377,14 @@ class GameController extends ChangeNotifier {
   void replay() {
     final s = _session;
     if (s == null) return;
+    // The starter letters are part of the puzzle, so a replay keeps them.
+    final given = s.given.toList();
     s.guesses.clear();
     s.revealed.clear();
+    s.given.clear();
+    s.addGiven(given);
+    _mistakes = 0;
+    _lastInputWrong = false;
     _undoStack.clear();
     _redoStack.clear();
     _reviewingSolved = false;
@@ -483,7 +545,8 @@ class GameController extends ChangeNotifier {
     final j = _storage.readJson(StorageService.puzzleStateKey(quoteId));
     if (j == null || j['solved'] == true) return false;
     final g = j['guesses'];
-    return g is Map && g.isNotEmpty;
+    final given = j['given'];
+    return g is Map && g.length > (given is List ? given.length : 0);
   }
 
   /// Selects a board cell by its position in the cipher text. This is what the
@@ -565,6 +628,7 @@ class GameController extends ChangeNotifier {
     // Any new interaction invalidates the one-shot cue, even when the call
     // turns out to be a no-op (stale flags must never replay a sound).
     _lastInputCompletedWord = false;
+    _lastInputWrong = false;
     final s = _session;
     final target = selectedCipherLetter;
     if (s == null || target == null || _completed || _reviewingSolved) return;
@@ -582,8 +646,13 @@ class GameController extends ChangeNotifier {
       // move the quiet "last typed" cue to this (editable) cell so the highlight
       // follows the cursor's action, then walk forward to the next unlocked cell.
       _lastTypedCipherLetter = target;
-      _selectedIndex =
-          _nextEditableIndexAfter(_selectedIndex) ?? _selectedIndex;
+      if (s.instantCheck) {
+        // Still wrong (a right one would be locked): say so again, stay here.
+        _lastInputWrong = true;
+      } else {
+        _selectedIndex =
+            _nextEditableIndexAfter(_selectedIndex) ?? _selectedIndex;
+      }
       notifyListeners();
       return;
     }
@@ -617,7 +686,20 @@ class GameController extends ChangeNotifier {
     // letters found earlier through other words keep their calm confirmed look. A
     // tentative guess completes no word and leaves the previous highlight in
     // place — as do delete / undo / navigation.
-    if (newlyCorrectWords.isNotEmpty) {
+    final wrong = s.instantCheck && !s.isGuessCorrect(target);
+    if (wrong) {
+      _lastInputWrong = true;
+      _mistakes += 1;
+      _lastInputCreatedConflict = false;
+    }
+    if (s.instantCheck && !wrong) {
+      // The letter just locked everywhere at once: light up all its copies, so
+      // the payoff of one good guess is visible across the whole board.
+      _lastLockedPositions = {
+        for (var p = 0; p < s.cipherText.length; p++)
+          if (s.cipherText[p] == target) p,
+      };
+    } else if (newlyCorrectWords.isNotEmpty) {
       final positions = <int>{};
       for (final wi in newlyCorrectWords) {
         for (final p in s.wordCellPositions(wi)) {
@@ -626,7 +708,7 @@ class GameController extends ChangeNotifier {
       }
       if (positions.isNotEmpty) _lastLockedPositions = positions;
     }
-    _afterChange();
+    _afterChange(advance: !wrong);
   }
 
   /// Smart backspace, matching the crossword/cryptogram convention: if the
@@ -947,6 +1029,7 @@ class GameController extends ChangeNotifier {
     _storage.writeJson(StorageService.puzzleStateKey(s.quote.id), {
       ...s.toJson(),
       'hintsUsed': _hintsUsed,
+      if (_mistakes > 0) 'mistakes': _mistakes,
       'elapsedSeconds': _elapsed.inSeconds,
       'undo': _undoStack.map((m) => m.toJson()).toList(),
       'redo': _redoStack.map((m) => m.toJson()).toList(),
@@ -963,7 +1046,8 @@ class GameController extends ChangeNotifier {
     if (s == null) return;
     _storage.writeJson(StorageService.puzzleStateKey(s.quote.id), {
       'solved': true,
-      'solvedRevealed': s.revealed.toList(),
+      // Hint letters only: starter letters were part of the puzzle, not help.
+      'solvedRevealed': s.revealed.difference(s.given).toList(),
       'solvedHintsUsed': _hintsUsed,
       'solvedTimeSec': _elapsed.inSeconds,
     });

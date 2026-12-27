@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,12 +14,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return 'Letra $letter, vazia';
+    return 'Pista $letter, vazia';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return 'Letra $letter, resposta $guess';
+    return 'Pista $letter, resposta $guess';
   }
 
   @override
@@ -451,39 +452,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get onbStep1Title => 'Cada letra é trocada';
-
-  @override
-  String get onbStep1Body =>
-      'Num criptograma, cada letra do alfabeto representa outra. O E pode ser K, o T pode ser A, mas a troca é consistente em todo o texto.';
-
-  @override
-  String get onbStep2Title => 'Decifre com padrões';
-
-  @override
-  String get onbStep2Body =>
-      'Palavras curtas são apoios: as letras mais frequentes são A e E, e palavras como O, A, E aparecem por toda parte. A frequência das letras é sua aliada.';
-
-  @override
-  String get onbStep3Title => 'Toque e digite';
-
-  @override
-  String get onbStep3Body =>
-      'Toque em qualquer célula para selecionar aquela letra cifrada e escolha a letra real no teclado. Letras iguais se preenchem juntas.';
-
-  @override
-  String get onbNext => 'Avançar';
-
-  @override
-  String get onbTryOne => 'Experimente um (30 segundos)';
-
-  @override
-  String get onbSkip => 'Pular';
-
-  @override
-  String get onbDone => 'Concluído';
-
-  @override
   String get replayTutorial => 'Repetir tutorial';
 
   @override
@@ -702,4 +670,88 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get updateRestartAction => 'Reiniciar';
+
+  @override
+  String levelTitle(int level) {
+    return 'Nível $level';
+  }
+
+  @override
+  String continueToLevel(int level) {
+    return 'Continuar: nível $level';
+  }
+
+  @override
+  String chapterLabel(int chapter) {
+    return 'CAPÍTULO $chapter';
+  }
+
+  @override
+  String get challengeLevel => 'Nível desafio';
+
+  @override
+  String get playLevel => 'Jogar';
+
+  @override
+  String get coachStart =>
+      'O número embaixo de cada traço representa uma letra. Digite as letras que faltam para completar a frase.';
+
+  @override
+  String get coachStartLetters =>
+      'A letra pequena embaixo de cada traço representa outra. Digite as letras que faltam para completar a frase.';
+
+  @override
+  String get coachSame =>
+      'Boa! A mesma pista é sempre a mesma letra, então um acerto pode preencher várias lacunas.';
+
+  @override
+  String get coachWrong =>
+      'Não é essa. Leia o resto da palavra e tente outra letra.';
+
+  @override
+  String get coachHint => 'Travou? A lâmpada revela uma letra para você.';
+
+  @override
+  String get solveFlawless => 'Sem erros';
+
+  @override
+  String get startingLettersTitle => 'Letras iniciais';
+
+  @override
+  String get startingLettersSubtitle =>
+      'Os enigmas começam com algumas letras. Especialista continua vazio.';
+
+  @override
+  String get numberCluesTitle => 'Pistas numéricas';
+
+  @override
+  String get numberCluesSubtitle =>
+      'Mostra números em vez de letras embaixo dos traços';
+
+  @override
+  String get instantCheckTitle => 'Verificar ao digitar';
+
+  @override
+  String get instantCheckSubtitle =>
+      'As certas travam, as erradas ficam vermelhas';
+
+  @override
+  String get styleNoticeTitle => 'Um jeito mais leve de jogar';
+
+  @override
+  String get styleNoticeBody =>
+      'Os enigmas agora podem começar com algumas letras, pistas numéricas e verificação na hora. Seu progresso continua igual e você pode voltar atrás nas Configurações.';
+
+  @override
+  String get styleNoticeTry => 'Experimentar';
+
+  @override
+  String get styleNoticeKeep => 'Manter clássico';
+
+  @override
+  String get shareQuote => 'Compartilhar a citação';
+
+  @override
+  String get journeyDone =>
+      'Você resolveu todos os níveis. Novos chegam com as atualizações.';
 }

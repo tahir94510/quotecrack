@@ -1,13 +1,5 @@
 [
   {
-    "id": "it-h201",
-    "text": "Chi compra il superfluo venderà presto il necessario.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
     "id": "it-h202",
     "text": "Aiuto di Dio e di buon vicino, poco vale senza il fattorino.",
     "author": "Proverbio italiano",
@@ -50,14 +42,6 @@
   {
     "id": "it-h207",
     "text": "Chi fa quel che non deve, gli intervien quel che non crede.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h208",
-    "text": "Gallina vecchia fa buon brodo, dicono i golosi.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "wit",

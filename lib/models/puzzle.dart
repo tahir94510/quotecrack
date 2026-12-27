@@ -1,5 +1,6 @@
 import '../engine/alphabet.dart';
 import '../engine/cipher.dart';
+import '../engine/starter_letters.dart';
 import 'quote.dart';
 
 /// Live state of one cryptogram being solved.
@@ -8,10 +9,16 @@ import 'quote.dart';
 /// distinct cipher letter. Identical cipher letters always share one guess,
 /// so "auto-fill" is inherent to the data model.
 class PuzzleSession {
-  PuzzleSession({required this.quote, Map<String, String>? guesses})
-    : alphabet = quote.alphabet,
-      cipher = CipherMap.forQuoteId(quote.id, alphabet: quote.alphabet.letters),
-      guesses = Map.of(guesses ?? const {}) {
+  PuzzleSession({
+    required this.quote,
+    Map<String, String>? guesses,
+    this.instantCheck = false,
+  }) : alphabet = quote.alphabet,
+       cipher = CipherMap.forQuoteId(
+         quote.id,
+         alphabet: quote.alphabet.letters,
+       ),
+       guesses = Map.of(guesses ?? const {}) {
     cipherText = cipher.encrypt(quote.normalizedText);
   }
 
@@ -27,6 +34,47 @@ class PuzzleSession {
 
   /// Cipher letters revealed via hints (locked, not editable).
   final Set<String> revealed = {};
+
+  /// Cipher letters that were already filled in when the board opened
+  /// ("starter letters", see [StarterLetters]). Always a subset of [revealed],
+  /// so every lock rule applies to them unchanged; kept apart because they are
+  /// part of the puzzle, not help the player asked for: they never count as
+  /// hints and render in plain ink instead of the hint colour.
+  final Set<String> given = {};
+
+  /// When true every guess is judged as it is typed: a right letter locks at
+  /// once and a wrong one turns red. When false (the classic game) letters lock
+  /// only once a whole word reads correctly.
+  final bool instantCheck;
+
+  /// Opens the board with all but [missing] distinct letters filled in.
+  void applyStarterLetters(int missing) {
+    addGiven(
+      StarterLetters.pickCipher(
+        cipher: cipher,
+        words: [
+          for (final w in quote.normalizedText.split(' '))
+            if (alphabet.lettersOnly(w).isNotEmpty) alphabet.lettersOnly(w),
+        ],
+        missing: missing,
+        seed: quote.id,
+      ),
+    );
+  }
+
+  /// Fills in and locks exactly [letters] (cipher letters) as starter letters.
+  void addGiven(Iterable<String> letters) {
+    for (final c in letters) {
+      if (!cipherLetters.contains(c)) continue;
+      guesses[c] = cipher.decryptLetter(c);
+      revealed.add(c);
+      given.add(c);
+    }
+  }
+
+  /// Share (0..1) of distinct letters that were given up front.
+  double get givenShare =>
+      cipherLetters.isEmpty ? 0 : given.length / cipherLetters.length;
 
   /// Distinct cipher letters present on the board. Memoized: it is a pure
   /// function of the immutable [cipherText], yet it is read on nearly every
@@ -167,6 +215,13 @@ class PuzzleSession {
   /// the same per-token, alphabet-aware tokenizing as [correctWordCount].
   Set<String> get confirmedLetters {
     final out = <String>{};
+    if (instantCheck) {
+      // Every right guess is already known to be right, so it locks at once.
+      for (final c in guesses.keys) {
+        if (isGuessCorrect(c)) out.add(c);
+      }
+      return out;
+    }
     for (final cells in _wordCells) {
       if (cells.every(isGuessCorrect)) out.addAll(cells);
     }
@@ -189,5 +244,6 @@ class PuzzleSession {
     'quoteId': quote.id,
     'guesses': guesses,
     'revealed': revealed.toList(),
+    if (given.isNotEmpty) 'given': given.toList(),
   };
 }

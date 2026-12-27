@@ -24,27 +24,11 @@
     "locale": "de"
   },
   {
-    "id": "de-x009",
-    "text": "Jeder Mensch hält die Grenzen seines Gesichtsfeldes für die Grenzen der Welt.",
-    "author": "Arthur Schopenhauer",
-    "source": "Aphorismen zur Lebensweisheit",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-x010",
     "text": "Dort, wo man Bücher verbrennt, verbrennt man am Ende auch Menschen.",
     "author": "Heinrich Heine",
     "source": "Almansor",
     "category": "classics",
-    "locale": "de"
-  },
-  {
-    "id": "de-x011",
-    "text": "Ich kann nicht sagen, ob es besser wird, wenn es anders wird; aber es muss anders werden, wenn es gut werden soll.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
-    "category": "wit",
     "locale": "de"
   },
   {
@@ -80,14 +64,6 @@
     "locale": "de"
   },
   {
-    "id": "de-x025",
-    "text": "Wer ein Warum zu leben hat, erträgt fast jedes Wie.",
-    "author": "Friedrich Nietzsche",
-    "source": "Götzen-Dämmerung",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-x200",
     "text": "Behandle die Menschen so, als wären sie, was sie sein sollten.",
     "author": "Johann Wolfgang von Goethe",
@@ -101,14 +77,6 @@
     "author": "Johann Wolfgang von Goethe",
     "source": "Maximen und Reflexionen",
     "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-x205",
-    "text": "Der bestirnte Himmel über mir und das moralische Gesetz in mir.",
-    "author": "Immanuel Kant",
-    "source": "Kritik der praktischen Vernunft",
-    "category": "classics",
     "locale": "de"
   },
   {

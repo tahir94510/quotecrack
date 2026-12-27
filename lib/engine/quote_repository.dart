@@ -6,6 +6,7 @@ import 'package:flutter/services.dart'
 import '../models/pack.dart';
 import '../models/quote.dart';
 import 'difficulty.dart';
+import 'journey.dart';
 
 /// Loads and indexes the bundled quote dataset.
 class QuoteRepository {
@@ -67,6 +68,18 @@ class QuoteRepository {
   List<Quote> get all => List.unmodifiable(_quotes);
 
   Quote? byId(String id) => _byId[id];
+
+  /// Memoized level order per language (see [Journey.order]).
+  final Map<String, List<Quote>> _journeyCache = {};
+
+  /// Every level quote for [locale] in play order, the tutorial quote first.
+  List<Quote> journeyFor(String locale) => _journeyCache.putIfAbsent(
+    locale,
+    () => Journey.order(locale, [
+      for (final q in _quotes)
+        if (q.locale == locale && !premiumCategories.contains(q.category)) q,
+    ]),
+  );
 
   List<Quote> byCategory(String category) =>
       _quotes.where((q) => q.category == category).toList();

@@ -19,6 +19,7 @@ import '../theme/app_themes.dart';
 import '../theme/palette.dart';
 import '../widgets/cipher_board.dart';
 import '../widgets/board_controls.dart';
+import '../widgets/coach_card.dart';
 import '../widgets/hint_bar.dart';
 import '../widgets/puzzle_keyboard.dart';
 import '../widgets/stat_chip.dart';
@@ -172,6 +173,12 @@ class _PuzzleScreenState extends State<PuzzleScreen>
       // The keystroke that SOLVES the puzzle gets no per-key cue: the solve
       // celebration (success chime + heavy haptic + green wave) owns this
       // moment, so a stray tap/word blip under the fanfare would only muddy it.
+    } else if (game.lastInputWrong) {
+      // Instant checking: a wrong letter gets one soft buzz and a small shake,
+      // never a penalty, and the cursor waits right there for another try.
+      haptics.error();
+      sounds.conflict();
+      _conflictPulse++;
     } else if (game.lastInputCreatedConflict && settings.errorChecking) {
       haptics.error();
       sounds.conflict();
@@ -352,11 +359,12 @@ class _PuzzleScreenState extends State<PuzzleScreen>
             title: Text(
               game.isDaily
                   ? l10n.dailyPuzzleTitle
+                  : game.level != null
+                  ? l10n.levelTitle(game.level!)
                   // The difficulty enum names match the difficulty pack ids, so
                   // we reuse their already-localized titles (Beginner→Başlangıç…).
-                  : Pack.byId(
-                      session.quote.difficulty.name,
-                    ).localizedTitle(l10n),
+                  : Pack.byId(session.quote.difficulty.name)
+                        .localizedTitle(l10n),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -387,7 +395,8 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                     }
                   },
                 ),
-              if (settings.showTimer && !reviewing)
+              // No clock over the very first puzzle: nobody learns against time.
+              if (settings.showTimer && !reviewing && game.level != 1)
                 _TimerText(elapsedListenable: game.elapsedListenable),
             ],
           ),
@@ -408,13 +417,19 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                       // mid-scroll, re-centering the Wrap and nudging the board
                       // sideways. Removing it keeps the board width rock-stable.
                       child: ScrollConfiguration(
-                        behavior: ScrollConfiguration.of(
-                          context,
-                        ).copyWith(scrollbars: false),
+                        behavior: ScrollConfiguration.of(context)
+                            .copyWith(scrollbars: false),
                         child: SingleChildScrollView(
                           padding: const EdgeInsets.fromLTRB(12, 18, 12, 20),
                           child: Column(
                             children: [
+                              if (CoachCard.appliesTo(game)) ...[
+                                CoachCard(
+                                  game: game,
+                                  numberClues: settings.numberClues,
+                                ),
+                                const SizedBox(height: 22),
+                              ],
                               // The board only repaints when the game state actually
                               // changes — clock ticks repaint just the AppBar text.
                               RepaintBoundary(
@@ -427,6 +442,7 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                                     // flat all-green wash, no cursor/last-move cue).
                                     ? CipherBoard(
                                         session: session,
+                                        numberClues: settings.numberClues,
                                         selected: null,
                                         errorChecking: false,
                                         onSelect: (_) {},
@@ -445,6 +461,7 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                                         builder: (context, wave, _) =>
                                             CipherBoard(
                                               session: session,
+                                              numberClues: settings.numberClues,
                                               selected: null,
                                               errorChecking:
                                                   settings.errorChecking,
@@ -458,6 +475,7 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                                           trigger: _conflictPulse,
                                           child: CipherBoard(
                                             session: session,
+                                            numberClues: settings.numberClues,
                                             selected: game.selectedCipherLetter,
                                             selectedIndex: game.selectedIndex,
                                             lastLockedPositions:
@@ -554,27 +572,32 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                                 HintBar(
                                   hintNudge: _hintNudge,
                                   rewardedNudge: _rewardedNudge,
+                                  simple: game.level == 1,
                                 ),
                                 // Breathing room so the hint row and the
                                 // undo/redo/navigation strip don't read as one
                                 // cramped cluster.
                                 const SizedBox(height: 10),
-                                BoardControls(
-                                  onPrev: () {
-                                    haptics.tap();
-                                    game.moveSelection(-1);
-                                  },
-                                  onNext: () {
-                                    haptics.tap();
-                                    game.moveSelection(1);
-                                  },
-                                  onUndo: _onUndo,
-                                  onRedo: _onRedo,
-                                  canPrev: game.canMovePrev,
-                                  canNext: game.canMoveNext,
-                                  canUndo: game.canUndo,
-                                  canRedo: game.canRedo,
-                                ),
+                                // The first level needs no cursor strip: every
+                                // gap can be tapped and there is nothing to undo.
+                                if (game.level != 1)
+                                  BoardControls(
+                                    onPrev: () {
+                                      haptics.tap();
+                                      game.moveSelection(-1);
+                                    },
+                                    onNext: () {
+                                      haptics.tap();
+                                      game.moveSelection(1);
+                                    },
+                                    onUndo: _onUndo,
+                                    onRedo: _onRedo,
+                                    canPrev: game.canMovePrev,
+                                    canNext: game.canMoveNext,
+                                    canUndo: game.canUndo,
+                                    canRedo: game.canRedo,
+                                    showHistory: !session.instantCheck,
+                                  ),
                                 const SizedBox(height: 4),
                                 PuzzleKeyboard(
                                   rows: session.alphabet.keyboardRows,

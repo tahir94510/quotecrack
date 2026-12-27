@@ -83,8 +83,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,9 +91,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -117,13 +114,13 @@ abstract class AppLocalizations {
   /// No description provided for @a11yLetterCellEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Letter {letter}, empty'**
+  /// **'Clue {letter}, empty'**
   String a11yLetterCellEmpty(String letter);
 
   /// No description provided for @a11yLetterCellFilled.
   ///
   /// In en, this message translates to:
-  /// **'Letter {letter}, answer {guess}'**
+  /// **'Clue {letter}, answer {guess}'**
   String a11yLetterCellFilled(String letter, String guess);
 
   /// No description provided for @a11yDismiss.
@@ -870,66 +867,6 @@ abstract class AppLocalizations {
   /// **'Achievements ({unlocked}/{total})'**
   String achievementsCountTitle(int unlocked, int total);
 
-  /// No description provided for @onbStep1Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Every letter is swapped'**
-  String get onbStep1Title;
-
-  /// No description provided for @onbStep1Body.
-  ///
-  /// In en, this message translates to:
-  /// **'In a cryptogram, each letter of the alphabet stands for a different one. E might be K, T might be A, but the swap is consistent everywhere.'**
-  String get onbStep1Body;
-
-  /// No description provided for @onbStep2Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Crack it with patterns'**
-  String get onbStep2Title;
-
-  /// No description provided for @onbStep2Body.
-  ///
-  /// In en, this message translates to:
-  /// **'Short words are footholds: a single letter is usually A or I, and THE is everywhere. Letter frequency is your friend.'**
-  String get onbStep2Body;
-
-  /// No description provided for @onbStep3Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap, then type'**
-  String get onbStep3Title;
-
-  /// No description provided for @onbStep3Body.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap any cell to select that cipher letter, then choose its real letter on the keyboard. Identical letters fill in together.'**
-  String get onbStep3Body;
-
-  /// No description provided for @onbNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get onbNext;
-
-  /// No description provided for @onbTryOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Try one (30 seconds)'**
-  String get onbTryOne;
-
-  /// No description provided for @onbSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get onbSkip;
-
-  /// No description provided for @onbDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get onbDone;
-
   /// No description provided for @replayTutorial.
   ///
   /// In en, this message translates to:
@@ -1325,6 +1262,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restart'**
   String get updateRestartAction;
+
+  /// No description provided for @levelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelTitle(int level);
+
+  /// No description provided for @continueToLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue: level {level}'**
+  String continueToLevel(int level);
+
+  /// No description provided for @chapterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CHAPTER {chapter}'**
+  String chapterLabel(int chapter);
+
+  /// No description provided for @challengeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge level'**
+  String get challengeLevel;
+
+  /// No description provided for @playLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playLevel;
+
+  /// No description provided for @coachStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The number under each line stands for one letter. Type the missing letters to finish the saying.'**
+  String get coachStart;
+
+  /// No description provided for @coachStartLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'The small letter under each line stands for a different one. Type the missing letters to finish the saying.'**
+  String get coachStartLetters;
+
+  /// No description provided for @coachSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice! The same clue is always the same letter, so one guess can fill several gaps.'**
+  String get coachSame;
+
+  /// No description provided for @coachWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not that one. Read the rest of the word and try another letter.'**
+  String get coachWrong;
+
+  /// No description provided for @coachHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck? The lightbulb opens a letter for you.'**
+  String get coachHint;
+
+  /// No description provided for @solveFlawless.
+  ///
+  /// In en, this message translates to:
+  /// **'No mistakes'**
+  String get solveFlawless;
+
+  /// No description provided for @startingLettersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting letters'**
+  String get startingLettersTitle;
+
+  /// No description provided for @startingLettersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles open with some letters filled in. Expert stays blank.'**
+  String get startingLettersSubtitle;
+
+  /// No description provided for @numberCluesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number clues'**
+  String get numberCluesTitle;
+
+  /// No description provided for @numberCluesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show numbers instead of letters under the lines'**
+  String get numberCluesSubtitle;
+
+  /// No description provided for @instantCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check letters as you type'**
+  String get instantCheckTitle;
+
+  /// No description provided for @instantCheckSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Right letters lock, wrong ones turn red'**
+  String get instantCheckSubtitle;
+
+  /// No description provided for @styleNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentler way to play'**
+  String get styleNoticeTitle;
+
+  /// No description provided for @styleNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles can now open with some letters in place, with number clues and instant checking. Your progress stays as it is, and you can switch back in Settings.'**
+  String get styleNoticeBody;
+
+  /// No description provided for @styleNoticeTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it'**
+  String get styleNoticeTry;
+
+  /// No description provided for @styleNoticeKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep classic'**
+  String get styleNoticeKeep;
+
+  /// No description provided for @shareQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this quote'**
+  String get shareQuote;
+
+  /// No description provided for @journeyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You solved every level. New ones arrive with updates.'**
+  String get journeyDone;
 }
 
 class _AppLocalizationsDelegate

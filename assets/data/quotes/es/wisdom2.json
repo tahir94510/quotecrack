@@ -64,14 +64,6 @@
     "locale": "es"
   },
   {
-    "id": "es-w209",
-    "text": "Fe que no duda es fe muerta.",
-    "author": "Miguel de Unamuno",
-    "source": "Del sentimiento trágico de la vida",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w210",
     "text": "El progreso consiste en renovarse, y vivir es ir muriendo y renaciendo.",
     "author": "Miguel de Unamuno",
@@ -104,66 +96,10 @@
     "locale": "es"
   },
   {
-    "id": "es-w214",
-    "text": "La vida es lo que hacemos de ella, y el destino se llama nuestro propio carácter.",
-    "author": "José Ortega y Gasset",
-    "source": "Meditaciones del Quijote",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w215",
-    "text": "Vivir es sentirse perdido; el que lo acepta ya ha empezado a encontrarse.",
-    "author": "José Ortega y Gasset",
-    "source": "La rebelión de las masas",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w216",
-    "text": "El esfuerzo inútil conduce a la melancolía.",
-    "author": "José Ortega y Gasset",
-    "source": "La rebelión de las masas",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w217",
-    "text": "La claridad es la cortesía del filósofo.",
-    "author": "José Ortega y Gasset",
-    "source": "¿Qué es filosofía?",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w218",
-    "text": "Las ideas se tienen; en las creencias se está.",
-    "author": "José Ortega y Gasset",
-    "source": "Ideas y creencias",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w219",
-    "text": "Solo cabe progresar cuando se piensa en grande, solo es posible avanzar cuando se mira lejos.",
-    "author": "José Ortega y Gasset",
-    "source": "La rebelión de las masas",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w220",
     "text": "No hay nada que enseñe tanto como aquello que nos cuesta trabajo aprender.",
     "author": "Baltasar Gracián",
     "source": "El Criticón",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w221",
-    "text": "Cada uno es artífice de su propia fortuna.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote de la Mancha",
     "category": "wisdom",
     "locale": "es"
   },

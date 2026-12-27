@@ -192,30 +192,6 @@
     "locale": "de"
   },
   {
-    "id": "de-l225",
-    "text": "Geben Sie Gedankenfreiheit, Sire!",
-    "author": "Friedrich Schiller",
-    "source": "Don Karlos",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
-    "id": "de-l226",
-    "text": "Spät kommt Ihr, doch Ihr kommt; der weite Weg entschuldigt Euer Säumen.",
-    "author": "Friedrich Schiller",
-    "source": "Wallenstein",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
-    "id": "de-l227",
-    "text": "Du musst dein Leben ändern, sagt der steinerne Torso.",
-    "author": "Rainer Maria Rilke",
-    "source": "Archaïscher Torso Apollos",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
     "id": "de-l228",
     "text": "Am grauen Strand, am grauen Meer und seitab liegt die Stadt.",
     "author": "Theodor Storm",
@@ -228,14 +204,6 @@
     "text": "Mädchen, sei nicht so vermessen, wenn du deinen Liebsten siehst.",
     "author": "Heinrich Heine",
     "source": "Buch der Lieder",
-    "category": "literature",
-    "locale": "de"
-  },
-  {
-    "id": "de-l230",
-    "text": "Wer Großes will, muss sich zusammenraffen; in der Beschränkung zeigt sich erst der Meister.",
-    "author": "Johann Wolfgang von Goethe",
-    "source": "Natur und Kunst",
     "category": "literature",
     "locale": "de"
   }

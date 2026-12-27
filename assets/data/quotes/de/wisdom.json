@@ -96,22 +96,6 @@
     "locale": "de"
   },
   {
-    "id": "de-w013",
-    "text": "Reichtum gleicht dem Seewasser: je mehr man davon trinkt, desto durstiger wird man.",
-    "author": "Arthur Schopenhauer",
-    "source": "Aphorismen zur Lebensweisheit",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w014",
-    "text": "Ich weiß nicht, ob es besser wird, wenn es anders wird. Aber es muss anders werden, wenn es gut werden soll.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-w015",
     "text": "Wer weniger hat, als er begehrt, muss wissen, dass er mehr hat, als er verdient.",
     "author": "Georg Christoph Lichtenberg",
@@ -176,14 +160,6 @@
     "locale": "de"
   },
   {
-    "id": "de-w023",
-    "text": "Es muss anders werden, wenn es gut werden soll.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
     "id": "de-w024",
     "text": "Es ist nichts schrecklicher als eine tätige Unwissenheit.",
     "author": "Johann Wolfgang von Goethe",
@@ -196,14 +172,6 @@
     "text": "Die Eule der Minerva beginnt erst mit der einbrechenden Dämmerung ihren Flug.",
     "author": "Georg Wilhelm Friedrich Hegel",
     "source": "Grundlinien der Philosophie des Rechts",
-    "category": "wisdom",
-    "locale": "de"
-  },
-  {
-    "id": "de-w026",
-    "text": "Was du heute kannst besorgen, das verschiebe nicht auf morgen, doch denke selbst, ehe du handelst.",
-    "author": "Georg Christoph Lichtenberg",
-    "source": "Sudelbücher",
     "category": "wisdom",
     "locale": "de"
   },

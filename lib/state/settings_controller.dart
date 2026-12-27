@@ -200,6 +200,33 @@ class SettingsController extends ChangeNotifier with WidgetsBindingObserver {
     return _save();
   }
 
+  Future<void> setStartingLetters(bool value) {
+    settings.startingLetters = value;
+    return _save();
+  }
+
+  Future<void> setNumberClues(bool value) {
+    settings.numberClues = value;
+    return _save();
+  }
+
+  Future<void> setInstantCheck(bool value) {
+    settings.instantCheck = value;
+    return _save();
+  }
+
+  /// Answers the one-time "gentler way to play" card shown to returning
+  /// players: [accept] turns on all three play-style switches together.
+  Future<void> answerStyleNotice({required bool accept}) {
+    settings.styleNoticeDone = true;
+    if (accept) {
+      settings.startingLetters = true;
+      settings.numberClues = true;
+      settings.instantCheck = true;
+    }
+    return _save();
+  }
+
   Future<void> setShowTimer(bool value) {
     settings.showTimer = value;
     return _save();

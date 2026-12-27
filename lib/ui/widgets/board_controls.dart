@@ -26,7 +26,13 @@ class BoardControls extends StatelessWidget {
     required this.canNext,
     required this.canUndo,
     required this.canRedo,
+    this.showHistory = true,
   });
+
+  /// Undo and redo are pointless while every letter is checked as it is typed
+  /// (right ones lock, a wrong one is simply typed over), so they are hidden
+  /// then.
+  final bool showHistory;
 
   final VoidCallback onPrev;
   final VoidCallback onNext;
@@ -50,16 +56,19 @@ class BoardControls extends StatelessWidget {
           tooltip: l10n.actionPrev,
           onPressed: canPrev ? onPrev : null,
         ),
-        _HoldRepeatButton(
-          icon: Icons.undo,
-          tooltip: l10n.actionUndo,
-          onPressed: canUndo ? onUndo : null,
-        ),
-        _HoldRepeatButton(
-          icon: Icons.redo,
-          tooltip: l10n.actionRedo,
-          onPressed: canRedo ? onRedo : null,
-        ),
+        if (showHistory) ...[
+          _HoldRepeatButton(
+            icon: Icons.undo,
+            tooltip: l10n.actionUndo,
+            onPressed: canUndo ? onUndo : null,
+          ),
+          _HoldRepeatButton(
+            icon: Icons.redo,
+            tooltip: l10n.actionRedo,
+            onPressed: canRedo ? onRedo : null,
+          ),
+        ] else
+          const SizedBox(width: 48),
         _HoldRepeatButton(
           icon: Icons.chevron_right,
           tooltip: l10n.actionNext,

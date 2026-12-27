@@ -1,69 +1,5 @@
 [
   {
-    "id": "es-h201",
-    "text": "Las mujeres dan a los hombres los mejores años de su vida; los peores también.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h202",
-    "text": "El amor es lo único que crece cuando se reparte.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h203",
-    "text": "Cuando una mujer te dice que no, lo que quiere decir es que insistas.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h204",
-    "text": "La vida es aquello que nos pasa mientras estamos haciendo planes.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h205",
-    "text": "Si la montaña viene hacia ti, corre: es un alud.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h206",
-    "text": "El dinero no da la felicidad, pero procura una sensación tan parecida que casi no se nota.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h207",
-    "text": "Lo malo de ser puntual es que no hay nadie para apreciarlo.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h208",
-    "text": "Todas las mujeres tienen algo bonito, aunque sea una prima soltera.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
     "id": "es-h209",
     "text": "El llanto de un heredero es una risa disfrazada.",
     "author": "Francisco de Quevedo",
@@ -200,14 +136,6 @@
     "locale": "es"
   },
   {
-    "id": "es-h226",
-    "text": "El que no sabe gozar de la ventura cuando le viene, no se debe quejar si se le pasa.",
-    "author": "Francisco de Quevedo",
-    "source": "Obras satíricas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
     "id": "es-h227",
     "text": "Es el casarse acción tan principal que pide toda la vida de cordura.",
     "author": "Francisco de Quevedo",
@@ -228,14 +156,6 @@
     "text": "El que enferma de amor no quiere médico.",
     "author": "Ramón de Campoamor",
     "source": "Humoradas",
-    "category": "wit",
-    "locale": "es"
-  },
-  {
-    "id": "es-h230",
-    "text": "Donde una se cierra, ciento se abren, decía el optimista cayendo por la escalera.",
-    "author": "Enrique Jardiel Poncela",
-    "source": "Máximas mínimas",
     "category": "wit",
     "locale": "es"
   }

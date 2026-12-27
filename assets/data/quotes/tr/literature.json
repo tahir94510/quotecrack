@@ -27,32 +27,6 @@
     "note": "Yûnus Emre'nin en meşhur ilkesi: 'Yaratılanı severiz, Yaradan'dan ötürü' — insana ve tüm varlığa sevgiyle bakan Anadolu irfanının özeti."
   },
   {
-    "id": "tr-l004",
-    "text": "Yaşamak bir ağaç gibi tek ve hür ve bir orman gibi kardeşçesine, bu hasret bizim.",
-    "author": "Nazım Hikmet",
-    "source": "Davet",
-    "category": "literature",
-    "locale": "tr",
-    "note": "Nâzım Hikmet'in 'Davet' şiirinden: hem birey gibi 'tek ve hür', hem orman gibi 'kardeşçesine' yaşamayı diler."
-  },
-  {
-    "id": "tr-l005",
-    "text": "En güzel deniz henüz gidilmemiş olandır, en güzel çocuk henüz büyümedi.",
-    "author": "Nazım Hikmet",
-    "source": "Bugün Pazar",
-    "category": "literature",
-    "locale": "tr",
-    "note": "Nâzım Hikmet'ten: en güzelin hep 'henüz yaşanmamış' olduğunu söyleyen, geleceğe umutla bakan ünlü dizeler."
-  },
-  {
-    "id": "tr-l006",
-    "text": "Memleketim, memleketim, memleketim; ne kasketim kaldı senin ora işi, ne yollarını taşımış ayakkabım.",
-    "author": "Nazım Hikmet",
-    "source": "Memleketim",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
     "id": "tr-l007",
     "text": "Bir gün anlarsın beni, gel zaman git zaman; ama ben o zaman çoktan gitmiş olurum buralardan.",
     "author": "Orhan Veli Kanık",
@@ -77,51 +51,10 @@
     "locale": "tr"
   },
   {
-    "id": "tr-l010",
-    "text": "Durup dururken aklıma sen geliyorsun, sonra bir yağmur başlıyor içime.",
-    "author": "Necip Fazıl Kısakürek",
-    "source": "Çile",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-l011",
-    "text": "Ne hoş, ne mübarek geceymiş, o gece; bir ömre bedeldir, o nurlu gece.",
-    "author": "Necip Fazıl Kısakürek",
-    "source": "Çile",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-l012",
-    "text": "Sessiz gemi gibi geçtin gönlümden, dönmemek üzere uzaklara gittin.",
-    "author": "Yahya Kemal Beyatlı",
-    "source": "Kendi Gök Kubbemiz",
-    "category": "literature",
-    "locale": "tr",
-    "note": "Yahya Kemal'in 'Sessiz Gemi' şiirinden: ölümü, limandan sessizce ayrılan bir gemiye benzeten sevilen veda dizeleri."
-  },
-  {
-    "id": "tr-l013",
-    "text": "Ben en hakir bir insanı kardeş sayan bir ruhum; bende esir olmayı reddeden bir ruh vardır.",
-    "author": "Yahya Kemal Beyatlı",
-    "source": "Kendi Gök Kubbemiz",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
     "id": "tr-l014",
     "text": "Aşkın aldı benden beni, bana seni gerek seni; ben yanarım dün ü günü, bana seni gerek seni.",
     "author": "Yunus Emre",
     "source": "Divan",
-    "category": "literature",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-l015",
-    "text": "Sen gittin yaşamaya yeniden başladım, gözlerimi yumdum dünyaya, seni düşledim durmadan.",
-    "author": "Nazım Hikmet",
-    "source": "Şiirler",
     "category": "literature",
     "locale": "tr"
   },

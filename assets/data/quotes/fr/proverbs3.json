@@ -32,14 +32,6 @@
   "locale": "fr"
  },
  {
-  "id": "fr-x504",
-  "text": "Aide-toi et le ciel t'aidera.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
   "id": "fr-x505",
   "text": "À grand cheval, grand gué.",
   "author": "Proverbe français",
@@ -138,14 +130,6 @@
  {
   "id": "fr-x517",
   "text": "Ce n'est pas la mer à boire.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
-  "id": "fr-x518",
-  "text": "Ce que l'on conçoit bien s'énonce clairement.",
   "author": "Proverbe français",
   "source": "Tradition",
   "category": "proverbs",
@@ -312,14 +296,6 @@
   "locale": "fr"
  },
  {
-  "id": "fr-x539",
-  "text": "Il n'est de pire eau que l'eau qui dort.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
   "id": "fr-x540",
   "text": "Il n'est jamais trop tard pour bien faire.",
   "author": "Proverbe français",
@@ -386,14 +362,6 @@
  {
   "id": "fr-x548",
   "text": "La nuit, tous les chats sont gris.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
-  "id": "fr-x549",
-  "text": "La parure d'une femme est son silence.",
   "author": "Proverbe français",
   "source": "Tradition",
   "category": "proverbs",
@@ -592,14 +560,6 @@
   "locale": "fr"
  },
  {
-  "id": "fr-x574",
-  "text": "On n'attrape pas les mouches avec du vinaigre.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
   "id": "fr-x575",
   "text": "On ne prête qu'aux riches.",
   "author": "Proverbe français",
@@ -722,14 +682,6 @@
  {
   "id": "fr-x590",
   "text": "Toute vérité n'est pas bonne à dire.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
-  "id": "fr-x591",
-  "text": "Trop parler nuit, trop gratter cuit.",
   "author": "Proverbe français",
   "source": "Tradition",
   "category": "proverbs",
@@ -1064,14 +1016,6 @@
   "locale": "fr"
  },
  {
-  "id": "fr-x633",
-  "text": "Maison faite et femme à faire.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
   "id": "fr-x634",
   "text": "Mauvais ouvrier ne trouvera jamais bons outils.",
   "author": "Proverbe français",
@@ -1090,14 +1034,6 @@
  {
   "id": "fr-x636",
   "text": "Nourriture passe nature.",
-  "author": "Proverbe français",
-  "source": "Tradition",
-  "category": "proverbs",
-  "locale": "fr"
- },
- {
-  "id": "fr-x637",
-  "text": "On connaît le véritable ami dans le besoin.",
   "author": "Proverbe français",
   "source": "Tradition",
   "category": "proverbs",

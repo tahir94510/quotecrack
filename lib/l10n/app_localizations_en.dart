@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,12 +14,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return 'Letter $letter, empty';
+    return 'Clue $letter, empty';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return 'Letter $letter, answer $guess';
+    return 'Clue $letter, answer $guess';
   }
 
   @override
@@ -445,39 +446,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get onbStep1Title => 'Every letter is swapped';
-
-  @override
-  String get onbStep1Body =>
-      'In a cryptogram, each letter of the alphabet stands for a different one. E might be K, T might be A, but the swap is consistent everywhere.';
-
-  @override
-  String get onbStep2Title => 'Crack it with patterns';
-
-  @override
-  String get onbStep2Body =>
-      'Short words are footholds: a single letter is usually A or I, and THE is everywhere. Letter frequency is your friend.';
-
-  @override
-  String get onbStep3Title => 'Tap, then type';
-
-  @override
-  String get onbStep3Body =>
-      'Tap any cell to select that cipher letter, then choose its real letter on the keyboard. Identical letters fill in together.';
-
-  @override
-  String get onbNext => 'Next';
-
-  @override
-  String get onbTryOne => 'Try one (30 seconds)';
-
-  @override
-  String get onbSkip => 'Skip';
-
-  @override
-  String get onbDone => 'Done';
-
-  @override
   String get replayTutorial => 'Replay tutorial';
 
   @override
@@ -695,4 +663,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRestartAction => 'Restart';
+
+  @override
+  String levelTitle(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String continueToLevel(int level) {
+    return 'Continue: level $level';
+  }
+
+  @override
+  String chapterLabel(int chapter) {
+    return 'CHAPTER $chapter';
+  }
+
+  @override
+  String get challengeLevel => 'Challenge level';
+
+  @override
+  String get playLevel => 'Play';
+
+  @override
+  String get coachStart =>
+      'The number under each line stands for one letter. Type the missing letters to finish the saying.';
+
+  @override
+  String get coachStartLetters =>
+      'The small letter under each line stands for a different one. Type the missing letters to finish the saying.';
+
+  @override
+  String get coachSame =>
+      'Nice! The same clue is always the same letter, so one guess can fill several gaps.';
+
+  @override
+  String get coachWrong =>
+      'Not that one. Read the rest of the word and try another letter.';
+
+  @override
+  String get coachHint => 'Stuck? The lightbulb opens a letter for you.';
+
+  @override
+  String get solveFlawless => 'No mistakes';
+
+  @override
+  String get startingLettersTitle => 'Starting letters';
+
+  @override
+  String get startingLettersSubtitle =>
+      'Puzzles open with some letters filled in. Expert stays blank.';
+
+  @override
+  String get numberCluesTitle => 'Number clues';
+
+  @override
+  String get numberCluesSubtitle =>
+      'Show numbers instead of letters under the lines';
+
+  @override
+  String get instantCheckTitle => 'Check letters as you type';
+
+  @override
+  String get instantCheckSubtitle => 'Right letters lock, wrong ones turn red';
+
+  @override
+  String get styleNoticeTitle => 'A gentler way to play';
+
+  @override
+  String get styleNoticeBody =>
+      'Puzzles can now open with some letters in place, with number clues and instant checking. Your progress stays as it is, and you can switch back in Settings.';
+
+  @override
+  String get styleNoticeTry => 'Try it';
+
+  @override
+  String get styleNoticeKeep => 'Keep classic';
+
+  @override
+  String get shareQuote => 'Share this quote';
+
+  @override
+  String get journeyDone =>
+      'You solved every level. New ones arrive with updates.';
 }

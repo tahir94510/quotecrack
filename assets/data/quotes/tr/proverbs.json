@@ -1,13 +1,5 @@
 [
   {
-    "id": "tr-001",
-    "text": "Damlaya damlaya göl olur.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-002",
     "text": "Sakla samanı, gelir zamanı.",
     "author": "Türk Atasözü",
@@ -168,14 +160,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-022",
-    "text": "Taşıma su ile değirmen dönmez.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-023",
     "text": "Üzüm üzüme baka baka kararır.",
     "author": "Türk Atasözü",
@@ -208,14 +192,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-027",
-    "text": "Son pişmanlık fayda etmez, vakit geçmeden çalış.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-028",
     "text": "Hayatta en hakiki mürşit ilimdir.",
     "author": "Mustafa Kemal Atatürk",
@@ -235,22 +211,6 @@
     "id": "tr-030",
     "text": "Ya olduğun gibi görün ya göründüğün gibi ol.",
     "author": "Mevlana Celaleddin Rumi",
-    "source": "Atfedilen",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-031",
-    "text": "Sevelim sevilelim, dünya kimseye kalmaz.",
-    "author": "Yunus Emre",
-    "source": "Divan",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-032",
-    "text": "Eline, diline, beline sahip ol.",
-    "author": "Hacı Bektaş Veli",
     "source": "Atfedilen",
     "category": "proverbs",
     "locale": "tr"
@@ -296,22 +256,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-038",
-    "text": "İğneyi kendine, çuvaldızı başkasına batır.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-039",
-    "text": "Ucuz etin yahnisi tatsız olur.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-040",
     "text": "Çok söyleme arsız olur, aç koyma hırsız olur.",
     "author": "Türk Atasözü",
@@ -344,14 +288,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-044",
-    "text": "Ağaç yaprağıyla gürler.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-101",
     "text": "Bir fincan kahvenin kırk yıl hatırı vardır.",
     "author": "Türk Atasözü",
@@ -361,7 +297,7 @@
   },
   {
     "id": "tr-102",
-    "text": "Sakınan göze çöp batar derler.",
+    "text": "Sakınan göze çöp batar.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",
@@ -480,14 +416,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-117",
-    "text": "Su uyur ama düşman uyumaz, tedbirini elden bırakma.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-118",
     "text": "Atı alan Üsküdar'ı geçti.",
     "author": "Türk Atasözü",
@@ -496,16 +424,8 @@
     "locale": "tr"
   },
   {
-    "id": "tr-119",
-    "text": "Damdan düşen, damdan düşenin halinden anlar.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-120",
-    "text": "Mum dibine ışık vermez derler.",
+    "text": "Mum dibine ışık vermez.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",
@@ -554,14 +474,6 @@
   {
     "id": "tr-126",
     "text": "Kork Nisan'ın beşinden, öküzü ayırır eşinden.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-127",
-    "text": "Gönülden gönüle yol vardır.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",
@@ -640,14 +552,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-137",
-    "text": "Damlaya damlaya göl olur, aka aka sel olur derler.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-138",
     "text": "Bana arkadaşını söyle, sana kim olduğunu söyleyeyim.",
     "author": "Türk Atasözü",
@@ -672,14 +576,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-141",
-    "text": "Çıkmadık candan ümit kesilmez.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-142",
     "text": "Gülme komşuna, gelir başına.",
     "author": "Türk Atasözü",
@@ -698,14 +594,6 @@
   {
     "id": "tr-144",
     "text": "Dervişin fikri ne ise zikri de odur.",
-    "author": "Türk Atasözü",
-    "source": "Anonim",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-145",
-    "text": "Sakla samanı, gelir zamanı; bir gün altın değerine biner.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",
@@ -753,7 +641,7 @@
   },
   {
     "id": "tr-151",
-    "text": "Kötü komşu insanı mal sahibi yapar, derler eskiden beri.",
+    "text": "Kötü komşu insanı mal sahibi yapar.",
     "author": "Türk Atasözü",
     "source": "Anonim",
     "category": "proverbs",
@@ -800,14 +688,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-157",
-    "text": "Nerede olursan ol, ne olursan ol, ister kafir ister mecusi ol, yine de gel.",
-    "author": "Mevlana Celaleddin Rumi",
-    "source": "Atfedilen",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
     "id": "tr-158",
     "text": "İlim ilim bilmektir, ilim kendin bilmektir; sen kendini bilmezsen, bu nice okumaktır.",
     "author": "Yunus Emre",
@@ -820,14 +700,6 @@
     "text": "Mademki bu yolun yolcususun, gam çekme; gönlünce yürü, sevgiyle yaşa.",
     "author": "Yunus Emre",
     "source": "Divan",
-    "category": "proverbs",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-160",
-    "text": "Korkma, sönmez bu şafaklarda yüzen al sancak; sönmeden yurdumun üstünde tüten en son ocak.",
-    "author": "Mehmet Akif Ersoy",
-    "source": "İstiklal Marşı",
     "category": "proverbs",
     "locale": "tr"
   }

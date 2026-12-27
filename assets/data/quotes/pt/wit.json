@@ -16,40 +16,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-h003",
-    "text": "A galinha da vizinha põe mais ovos que a minha.",
-    "author": "Provérbio popular",
-    "source": "Sabedoria popular",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
     "id": "pt-h004",
     "text": "Em casa de enforcado não se fala em corda.",
-    "author": "Provérbio popular",
-    "source": "Sabedoria popular",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h005",
-    "text": "Quem cala consente, dizem os atrevidos.",
-    "author": "Provérbio popular",
-    "source": "Sabedoria popular",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h006",
-    "text": "Mais sabe o tolo na sua casa que o sábio na alheia.",
-    "author": "Provérbio popular",
-    "source": "Sabedoria popular",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h007",
-    "text": "Quem brinca com fogo acaba queimado.",
     "author": "Provérbio popular",
     "source": "Sabedoria popular",
     "category": "wit",
@@ -140,14 +108,6 @@
     "text": "Não há nada como o sono para o tempo passar depressa.",
     "author": "Provérbio português",
     "source": "Tradicional",
-    "category": "wit",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-h019",
-    "text": "Casa de ferreiro, espeto de pau, eis a ironia.",
-    "author": "Provérbio popular",
-    "source": "Sabedoria popular",
     "category": "wit",
     "locale": "pt"
   },

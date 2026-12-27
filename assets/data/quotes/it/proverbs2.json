@@ -16,22 +16,6 @@
     "locale": "it"
   },
   {
-    "id": "it-p204",
-    "text": "Chi tace e chi va piano va sano e va lontano nei suoi affari.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p205",
-    "text": "L'acqua cheta rovina i ponti.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-p206",
     "text": "Chi semina raccoglie, e chi non semina nulla aspetta invano.",
     "author": "Proverbio italiano",
@@ -144,40 +128,8 @@
     "locale": "it"
   },
   {
-    "id": "it-p222",
-    "text": "Chi ha il pane non ha i denti, e chi ha i denti non ha il pane.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p223",
-    "text": "Moglie e buoi dei paesi tuoi.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-p224",
     "text": "Chi bella vuole apparire, qualche pena deve soffrire.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p225",
-    "text": "Donna baffuta sempre piaciuta.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p226",
-    "text": "Chi nasce bella nasce maritata.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -194,22 +146,6 @@
   {
     "id": "it-p228",
     "text": "Chi vuol farsi capire da chi non vuol sentire perde solo il suo fiato.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p229",
-    "text": "L'ospite è come il pesce, dopo tre giorni puzza.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p230",
-    "text": "Chi va a letto senza cena tutta la notte si dimena.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -234,14 +170,6 @@
   {
     "id": "it-p233",
     "text": "L'appetito vien mangiando.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p234",
-    "text": "Chi beve birra campa cent'anni, dice scherzando l'allegro avventore.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -288,14 +216,6 @@
     "locale": "it"
   },
   {
-    "id": "it-p243",
-    "text": "Chi troppo si abbassa mostra il sedere.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-p244",
     "text": "Ogni medaglia ha il suo rovescio.",
     "author": "Proverbio italiano",
@@ -320,24 +240,8 @@
     "locale": "it"
   },
   {
-    "id": "it-p248",
-    "text": "La calma è la virtù dei forti, ma la fretta è la rovina degli sciocchi.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-p250",
     "text": "Chi semina odio raccoglie vendetta.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p251",
-    "text": "Occhio per occhio, dente per dente, dice la vecchia legge severa.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -432,14 +336,6 @@
     "locale": "it"
   },
   {
-    "id": "it-p263",
-    "text": "Nella botte piccola c'è il vino buono.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-p264",
     "text": "Chi non ha testa abbia gambe.",
     "author": "Proverbio italiano",
@@ -466,14 +362,6 @@
   {
     "id": "it-p267",
     "text": "A chi vuole non mancano modi.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p270",
-    "text": "Goccia a goccia si scava la pietra.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",
@@ -520,24 +408,8 @@
     "locale": "it"
   },
   {
-    "id": "it-p276",
-    "text": "Anche i muri hanno orecchie, perciò parla con prudenza.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
     "id": "it-p277",
     "text": "La notte porta consiglio.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "proverbs",
-    "locale": "it"
-  },
-  {
-    "id": "it-p279",
-    "text": "Le parole sono femmine e i fatti sono maschi.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "proverbs",

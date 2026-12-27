@@ -88,14 +88,6 @@
   "locale": "de"
  },
  {
-  "id": "de-x511",
-  "text": "Nach Regen kommt Sonnenschein.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x512",
   "text": "Lehrjahre sind keine Herrenjahre.",
   "author": "Deutsches Sprichwort",
@@ -216,14 +208,6 @@
   "locale": "de"
  },
  {
-  "id": "de-x527",
-  "text": "Wer einmal lügt, dem glaubt man nicht, und wenn er auch die Wahrheit spricht.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x528",
   "text": "Wer sich auf andere verlässt, ist verlassen.",
   "author": "Deutsches Sprichwort",
@@ -264,14 +248,6 @@
   "locale": "de"
  },
  {
-  "id": "de-x533",
-  "text": "Ein gebranntes Kind scheut das Feuer.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x534",
   "text": "Ein räudiges Schaf steckt die ganze Herde an.",
   "author": "Deutsches Sprichwort",
@@ -306,14 +282,6 @@
  {
   "id": "de-x538",
   "text": "Hochmut und Stolz wachsen auf einem Holz.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x539",
-  "text": "Geduld und Fleiß bricht alles Eis.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -376,24 +344,8 @@
   "locale": "de"
  },
  {
-  "id": "de-x547",
-  "text": "Der Krug geht so lange zum Wasser, bis er zerbricht.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x548",
   "text": "Der Wolf verliert wohl die Haare, doch nicht die Tücken.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x549",
-  "text": "Wer einen Freund ohne Fehler sucht, bleibt ohne Freund.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -424,24 +376,8 @@
   "locale": "de"
  },
  {
-  "id": "de-x553",
-  "text": "Der Apfel fällt nicht weit vom Stamm, doch manchmal rollt er weiter.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x554",
   "text": "Wenn zwei sich streiten, freut sich der Dritte.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x555",
-  "text": "Ein Spatz in der Hand ist besser als die Taube auf dem Dach.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -466,14 +402,6 @@
  {
   "id": "de-x558",
   "text": "Lügen, die das Herz erfreuen, bleiben dennoch Lügen.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x559",
-  "text": "Lügen haben kurze Beine und Eile hat Weile.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -576,32 +504,8 @@
   "locale": "de"
  },
  {
-  "id": "de-x572",
-  "text": "Wer im Glashaus sitzt, werfe nicht mit Steinen nach anderen.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x573",
   "text": "Der Klügere gibt nach, doch der Dümmere bleibt im Vorteil.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x574",
-  "text": "Was sich liebt, das neckt sich.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x575",
-  "text": "Der Mensch denkt, und Gott lenkt am Ende doch alles.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -640,24 +544,8 @@
   "locale": "de"
  },
  {
-  "id": "de-x580",
-  "text": "Was lange gärt, wird endlich gut.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
   "id": "de-x581",
   "text": "Wer den Teufel zum Freund haben will, zündet ihm ein Licht an.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x582",
-  "text": "Wer sein Kind liebt, der züchtigt es.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -698,14 +586,6 @@
  {
   "id": "de-x587",
   "text": "Der Teufel ist ein Eichhörnchen.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x588",
-  "text": "Besser den Spatz in der Hand als die Taube auf dem Dach.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",
@@ -810,14 +690,6 @@
  {
   "id": "de-x601",
   "text": "Mit Speck fängt man Mäuse, mit Geld die Leute.",
-  "author": "Deutsches Sprichwort",
-  "source": "Überliefert",
-  "category": "proverbs",
-  "locale": "de"
- },
- {
-  "id": "de-x602",
-  "text": "Der Fisch stinkt vom Kopfe her.",
   "author": "Deutsches Sprichwort",
   "source": "Überliefert",
   "category": "proverbs",

@@ -18,9 +18,13 @@ class CipherBoard extends StatefulWidget {
     this.solveWave,
     this.lastLockedPositions = const <int>{},
     this.lastTyped,
+    this.numberClues = false,
   });
 
   final PuzzleSession session;
+
+  /// Print each cipher letter as its number in the alphabet (1 = first letter).
+  final bool numberClues;
   final String? selected;
 
   /// The exact focused cell position in [PuzzleSession.cipherText]. That cell
@@ -93,6 +97,7 @@ class _CipherBoardState extends State<CipherBoard> {
     super.didUpdateWidget(old);
     // A new puzzle: positions no longer mean the same cells, drop stale keys
     // (and every memoized cell/callback built for the old text).
+    if (widget.numberClues != old.numberClues) _cellCache.clear();
     if (widget.session != old.session) {
       _cellKeys.clear();
       _cellCache.clear();
@@ -253,6 +258,9 @@ class _CipherBoardState extends State<CipherBoard> {
                 final cell = LetterCell(
                   key: _cellKeys.putIfAbsent(thisPos, () => GlobalKey()),
                   cipherLetter: ch,
+                  clue: widget.numberClues
+                      ? '${session.alphabet.letters.indexOf(ch) + 1}'
+                      : null,
                   guess: guess,
                   width: cellWidth,
                   state: colorState,
@@ -315,9 +323,16 @@ class _CipherBoardState extends State<CipherBoard> {
     bool boardFull,
   ) {
     final session = widget.session;
+    if (session.given.contains(cipherLetter)) return CellState.given;
     if (session.revealed.contains(cipherLetter)) return CellState.revealed;
     // A locked, fully-correct word: its own confirmed color.
     if (confirmed.contains(cipherLetter)) return CellState.confirmed;
+    // Instant checking judges each letter by itself, conflicts included.
+    if (session.instantCheck) {
+      return session.guesses.containsKey(cipherLetter)
+          ? CellState.error
+          : CellState.normal;
+    }
     // Error checking governs ALL mistake feedback. A same-letter conflict reads
     // red immediately, but ONLY while error checking is on — turning it off
     // returns conflicting cells to normal (and re-enabling restores them). The

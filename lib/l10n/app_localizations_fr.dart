@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,12 +14,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return 'Lettre $letter, vide';
+    return 'Indice $letter, vide';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return 'Lettre $letter, réponse $guess';
+    return 'Indice $letter, réponse $guess';
   }
 
   @override
@@ -450,39 +451,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get onbStep1Title => 'Chaque lettre est remplacée';
-
-  @override
-  String get onbStep1Body =>
-      'Dans un cryptogramme, chaque lettre de l’alphabet en représente une autre. E peut être K, T peut être A, mais la substitution est cohérente partout.';
-
-  @override
-  String get onbStep2Title => 'Déchiffrez par les motifs';
-
-  @override
-  String get onbStep2Body =>
-      'Les mots courts sont des appuis : les lettres fréquentes sont E et A, et LE, LA, ET reviennent partout. La fréquence des lettres est votre alliée.';
-
-  @override
-  String get onbStep3Title => 'Touchez, puis tapez';
-
-  @override
-  String get onbStep3Body =>
-      'Touchez une case pour sélectionner cette lettre chiffrée, puis choisissez sa vraie lettre au clavier. Les lettres identiques se remplissent ensemble.';
-
-  @override
-  String get onbNext => 'Suivant';
-
-  @override
-  String get onbTryOne => 'Essayez-en une (30 secondes)';
-
-  @override
-  String get onbSkip => 'Passer';
-
-  @override
-  String get onbDone => 'Terminé';
-
-  @override
   String get replayTutorial => 'Revoir le tutoriel';
 
   @override
@@ -703,4 +671,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateRestartAction => 'Redémarrer';
+
+  @override
+  String levelTitle(int level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String continueToLevel(int level) {
+    return 'Continuer : niveau $level';
+  }
+
+  @override
+  String chapterLabel(int chapter) {
+    return 'CHAPITRE $chapter';
+  }
+
+  @override
+  String get challengeLevel => 'Niveau défi';
+
+  @override
+  String get playLevel => 'Jouer';
+
+  @override
+  String get coachStart =>
+      'Le nombre sous chaque trait remplace une lettre. Tape les lettres manquantes pour compléter la phrase.';
+
+  @override
+  String get coachStartLetters =>
+      'La petite lettre sous chaque trait en remplace une autre. Tape les lettres manquantes pour compléter la phrase.';
+
+  @override
+  String get coachSame =>
+      'Bien ! Le même indice est toujours la même lettre : une bonne réponse peut remplir plusieurs cases.';
+
+  @override
+  String get coachWrong =>
+      'Ce n\'est pas celle-là. Lis le reste du mot et essaie une autre lettre.';
+
+  @override
+  String get coachHint => 'Bloqué ? L\'ampoule te révèle une lettre.';
+
+  @override
+  String get solveFlawless => 'Sans faute';
+
+  @override
+  String get startingLettersTitle => 'Lettres de départ';
+
+  @override
+  String get startingLettersSubtitle =>
+      'Les énigmes commencent avec quelques lettres. Expert reste vierge.';
+
+  @override
+  String get numberCluesTitle => 'Indices en nombres';
+
+  @override
+  String get numberCluesSubtitle =>
+      'Affiche des nombres au lieu de lettres sous les traits';
+
+  @override
+  String get instantCheckTitle => 'Vérifier en tapant';
+
+  @override
+  String get instantCheckSubtitle =>
+      'Les bonnes se verrouillent, les mauvaises deviennent rouges';
+
+  @override
+  String get styleNoticeTitle => 'Une façon plus douce de jouer';
+
+  @override
+  String get styleNoticeBody =>
+      'Les énigmes peuvent maintenant commencer avec quelques lettres, des indices en nombres et une vérification immédiate. Ta progression ne change pas et tu peux revenir en arrière dans les Réglages.';
+
+  @override
+  String get styleNoticeTry => 'Essayer';
+
+  @override
+  String get styleNoticeKeep => 'Garder le classique';
+
+  @override
+  String get shareQuote => 'Partager cette citation';
+
+  @override
+  String get journeyDone =>
+      'Tu as résolu tous les niveaux. De nouveaux arrivent avec les mises à jour.';
 }

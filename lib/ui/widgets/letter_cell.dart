@@ -8,6 +8,9 @@ enum CellState {
   selected,
   related,
   conflict,
+
+  /// A starter letter: part of the puzzle, locked, in plain ink.
+  given,
   revealed,
   confirmed,
   error,
@@ -15,7 +18,8 @@ enum CellState {
 }
 
 /// One letter slot: player's guess on top, the cipher letter below an
-/// underline — the classic newspaper cryptogram layout.
+/// underline — the classic newspaper cryptogram layout. The clue can also be a
+/// number, which reads as "a code" at a glance instead of as a second word.
 ///
 /// The selected state uses a light fill + accent border + thick underline
 /// (an opaque slab looked heavy and hid the cipher letter on dark themes),
@@ -27,14 +31,19 @@ class LetterCell extends StatelessWidget {
     required this.guess,
     required this.state,
     required this.onTap,
+    String? clue,
     this.focused = false,
     this.related = false,
     this.recent = false,
     this.lastTyped = false,
     this.width = 26,
-  });
+  }) : clue = clue ?? cipherLetter;
 
   final String cipherLetter;
+
+  /// What is printed under the line: the cipher letter itself, or its number
+  /// when the player uses number clues.
+  final String clue;
   final String? guess;
 
   /// The COLOR meaning of the cell (normal/conflict/error/revealed/confirmed/
@@ -98,11 +107,14 @@ class LetterCell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     // A hint-revealed or confirmed-word cell is locked: announce it as
     // non-interactive so a screen reader doesn't invite a tap that does nothing.
-    final locked = state == CellState.revealed || state == CellState.confirmed;
+    final locked =
+        state == CellState.given ||
+        state == CellState.revealed ||
+        state == CellState.confirmed;
     final hasGuess = guess != null && guess!.isNotEmpty;
     final semanticLabel = hasGuess
-        ? l10n.a11yLetterCellFilled(cipherLetter, guess!)
-        : l10n.a11yLetterCellEmpty(cipherLetter);
+        ? l10n.a11yLetterCellFilled(clue, guess!)
+        : l10n.a11yLetterCellEmpty(clue);
 
     return Semantics(
       label: semanticLabel,
@@ -212,7 +224,9 @@ class LetterCell extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 3, bottom: 2),
                   child: Text(
-                    cipherLetter,
+                    clue,
+                    maxLines: 1,
+                    softWrap: false,
                     style: TextStyle(
                       fontSize: width * 0.40,
                       fontWeight: FontWeight.w600,

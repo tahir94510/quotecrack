@@ -9,6 +9,7 @@ class GameStats {
     this.currentStreak = 0,
     this.bestStreak = 0,
     this.lastDailyDate,
+    this.journeyDone,
     Set<String>? solvedIds,
     Map<String, bool>? dailyHistory,
   }) : solvedIds = solvedIds ?? <String>{},
@@ -23,6 +24,7 @@ class GameStats {
     currentStreak: json['currentStreak'] as int? ?? 0,
     bestStreak: json['bestStreak'] as int? ?? 0,
     lastDailyDate: json['lastDailyDate'] as String?,
+    journeyDone: json['journeyDone'] as int?,
     solvedIds: ((json['solvedIds'] as List<dynamic>?) ?? const [])
         .cast<String>()
         .toSet(),
@@ -43,6 +45,11 @@ class GameStats {
   /// Last local date ('yyyy-MM-dd') a daily puzzle was solved.
   String? lastDailyDate;
 
+  /// Journey levels completed. Null until the first solve on a build that has
+  /// the journey: a returning player then starts from everything they had
+  /// already solved instead of being sent back to level 1.
+  int? journeyDone;
+
   /// Every quote id ever solved (drives pack progress).
   final Set<String> solvedIds;
 
@@ -58,6 +65,7 @@ class GameStats {
     'currentStreak': currentStreak,
     'bestStreak': bestStreak,
     'lastDailyDate': lastDailyDate,
+    if (journeyDone != null) 'journeyDone': journeyDone,
     'solvedIds': solvedIds.toList(),
     'dailyHistory': dailyHistory,
   };

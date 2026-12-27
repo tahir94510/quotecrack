@@ -118,21 +118,5 @@
     "source": "Le Misanthrope",
     "category": "literature",
     "locale": "fr"
-  },
-  {
-    "id": "fr-l017",
-    "text": "Toutes les grandes personnes ont d'abord été des enfants, mais peu d'entre elles s'en souviennent.",
-    "author": "Antoine de Saint-Exupéry",
-    "source": "Le Petit Prince",
-    "category": "literature",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-l018",
-    "text": "Tu deviens responsable pour toujours de ce que tu as apprivoisé.",
-    "author": "Antoine de Saint-Exupéry",
-    "source": "Le Petit Prince",
-    "category": "literature",
-    "locale": "fr"
   }
 ]

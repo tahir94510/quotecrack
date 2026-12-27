@@ -40,14 +40,6 @@
     "locale": "es"
   },
   {
-    "id": "es-l206",
-    "text": "Por una mirada, un mundo; por una sonrisa, un cielo; por un beso, yo no sé qué te diera por un beso.",
-    "author": "Gustavo Adolfo Bécquer",
-    "source": "Rimas",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
     "id": "es-l208",
     "text": "Yo sé un himno gigante y extraño que anuncia en la noche del alma una aurora.",
     "author": "Gustavo Adolfo Bécquer",
@@ -156,14 +148,6 @@
     "text": "Mientras por competir con tu cabello, oro bruñido al sol relumbra en vano.",
     "author": "Luis de Góngora",
     "source": "Soneto",
-    "category": "literature",
-    "locale": "es"
-  },
-  {
-    "id": "es-l222",
-    "text": "Serán ceniza, mas tendrá sentido; polvo serán, mas polvo enamorado.",
-    "author": "Francisco de Quevedo",
-    "source": "Amor constante más allá de la muerte",
     "category": "literature",
     "locale": "es"
   },

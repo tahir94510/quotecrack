@@ -12,6 +12,10 @@ class AppSettings {
     this.highContrastMode = false,
     this.batterySaver = false,
     this.errorChecking = true,
+    this.startingLetters = true,
+    this.numberClues = true,
+    this.instantCheck = true,
+    this.styleNoticeDone = false,
     this.showTimer = true,
     this.haptics = true,
     this.hapticIntensity = 1.0,
@@ -31,6 +35,12 @@ class AppSettings {
     this.newContentNoticedAtMs = 0,
   }) : newContentSinceVersion = newContentSinceVersion ?? seenContentVersion;
 
+  /// The three play-style switches arrived in 2.16. A new player gets the
+  /// friendlier defaults; someone who already finished the old tutorial keeps
+  /// the board exactly as they know it until they choose otherwise.
+  static bool _isReturningPlayer(Map<String, dynamic> json) =>
+      json['onboardingDone'] as bool? ?? false;
+
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
     themeMode:
         AppThemeMode.values.asNameMap()[json['themeMode']] ??
@@ -41,6 +51,13 @@ class AppSettings {
     highContrastMode: json['highContrastMode'] as bool? ?? false,
     batterySaver: json['batterySaver'] as bool? ?? false,
     errorChecking: json['errorChecking'] as bool? ?? true,
+    startingLetters:
+        json['startingLetters'] as bool? ?? !_isReturningPlayer(json),
+    numberClues: json['numberClues'] as bool? ?? !_isReturningPlayer(json),
+    instantCheck: json['instantCheck'] as bool? ?? !_isReturningPlayer(json),
+    // Only a returning player has anything to be told about.
+    styleNoticeDone:
+        json['styleNoticeDone'] as bool? ?? !_isReturningPlayer(json),
     showTimer: json['showTimer'] as bool? ?? true,
     haptics: json['haptics'] as bool? ?? true,
     hapticIntensity: (json['hapticIntensity'] as num?)?.toDouble() ?? 1.0,
@@ -87,6 +104,20 @@ class AppSettings {
 
   /// When on, a confirmed-wrong guess is tinted after the puzzle is full.
   bool errorChecking;
+
+  /// Puzzles open with some letters already in place (Expert stays blank).
+  bool startingLetters;
+
+  /// Clues under the lines are numbers (1 = A) instead of cipher letters.
+  bool numberClues;
+
+  /// Every letter is judged as it is typed: right ones lock, wrong ones turn
+  /// red. Supersedes [errorChecking] while on.
+  bool instantCheck;
+
+  /// The one-time card on Home that offers returning players the three
+  /// switches above has been answered.
+  bool styleNoticeDone;
   bool showTimer;
   bool haptics;
 
@@ -157,6 +188,10 @@ class AppSettings {
     'highContrastMode': highContrastMode,
     'batterySaver': batterySaver,
     'errorChecking': errorChecking,
+    'startingLetters': startingLetters,
+    'numberClues': numberClues,
+    'instantCheck': instantCheck,
+    'styleNoticeDone': styleNoticeDone,
     'showTimer': showTimer,
     'haptics': haptics,
     'hapticIntensity': hapticIntensity,

@@ -1,13 +1,5 @@
 [
   {
-    "id": "es-w001",
-    "text": "Yo soy yo y mi circunstancia, y si no la salvo a ella no me salvo yo.",
-    "author": "José Ortega y Gasset",
-    "source": "Meditaciones del Quijote",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
     "id": "es-w002",
     "text": "Procuremos más ser padres de nuestro porvenir que hijos de nuestro pasado.",
     "author": "Miguel de Unamuno",
@@ -28,14 +20,6 @@
     "text": "Hoy es siempre todavía, toda la vida es ahora.",
     "author": "Antonio Machado",
     "source": "Proverbios y cantares",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w005",
-    "text": "La libertad es uno de los más preciosos dones que a los hombres dieron los cielos.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote de la Mancha",
     "category": "wisdom",
     "locale": "es"
   },
@@ -140,14 +124,6 @@
     "text": "Que toda la vida humana es representación, y la vida es sueño.",
     "author": "Pedro Calderón de la Barca",
     "source": "La vida es sueño",
-    "category": "wisdom",
-    "locale": "es"
-  },
-  {
-    "id": "es-w019",
-    "text": "La rutina es la costumbre de no pensar.",
-    "author": "Jacinto Benavente",
-    "source": "Pensamientos",
     "category": "wisdom",
     "locale": "es"
   },

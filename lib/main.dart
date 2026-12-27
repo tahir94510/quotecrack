@@ -7,8 +7,10 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
 import 'app.dart';
+import 'config/app_config.dart';
 import 'engine/quote_repository.dart';
 import 'l10n/app_localizations.dart';
+
 // InstallStatus for the update download indicator; the platform channels are
 // guarded in UpdateService, so the import is compile-safe on every target.
 import 'package:in_app_update/in_app_update.dart' show InstallStatus;
@@ -193,10 +195,28 @@ Future<void> _start() async {
     } catch (e) {
       debugPrint('Purchases init failed (continuing): $e');
     }
-    try {
-      await ads.initialize(premium: economy.premium);
-    } catch (e) {
-      debugPrint('Ads init failed (continuing): $e');
+    // The ad SDK, and with it the consent form where the law requires one,
+    // waits until the player has finished a couple of puzzles: a legal dialog
+    // over the very first puzzle is the worst possible welcome. No ad is ever
+    // requested before consent is resolved, whenever this runs.
+    Future<void> startAds() async {
+      try {
+        await ads.initialize(premium: economy.premium);
+      } catch (e) {
+        debugPrint('Ads init failed (continuing): $e');
+      }
+    }
+
+    if (economy.completedCount >= AppConfig.adsInitAfterSolves) {
+      await startAds();
+    } else {
+      late final VoidCallback onEconomy;
+      onEconomy = () {
+        if (economy.completedCount < AppConfig.adsInitAfterSolves) return;
+        economy.removeListener(onEconomy);
+        unawaited(startAds());
+      };
+      economy.addListener(onEconomy);
     }
     // Offer a Play in-app update if one is available (no-op off Play / on web).
     // The flexible download runs silently in the background; once it is staged

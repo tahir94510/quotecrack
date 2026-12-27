@@ -24,7 +24,46 @@ abstract final class AppConfig {
   /// AdMob first served; that fallback path has been removed.)
   static const bool grantHintsWithoutAd = false;
 
+  // --- Starter letters & journey (engine/starter_letters.dart) ---
+  /// Share of distinct letters filled in up front when a quote is opened from
+  /// a pack, keyed by difficulty name. Expert stays the classic blank board.
+  static const Map<String, double> packGivenShare = {
+    'beginner': 0.45,
+    'casual': 0.35,
+    'skilled': 0.25,
+    'expert': 0,
+  };
+
+  /// The daily always opens with at least this share, whatever its difficulty:
+  /// it is one shared puzzle for newcomers and veterans.
+  static const double dailyMinGivenShare = 0.30;
+
+  /// Largest share of distinct letters an ordinary journey level leaves open.
+  static const double journeyMaxMissing = 0.62;
+
+  /// First level that can be a tougher "challenge" level (then every 5th).
+  static const int challengeFrom = 15;
+
+  /// Levels shown as one chapter on the progress strip.
+  static const int levelsPerChapter = 10;
+
+  /// A solve whose board opened with more than this share of its letters given
+  /// never sets a personal best time: it would beat a real one unfairly.
+  static const double bestTimeMaxGivenShare = 0.40;
+
   // --- Interstitial pacing ---
+  /// No interstitial before this many lifetime solves: the first session is
+  /// for falling in love with the game, not for ads.
+  static const int interstitialMinSolves = 6;
+
+  /// The home banner stays away for the same reason until this many solves.
+  static const int homeBannerMinSolves = 3;
+
+  /// The ad SDK (and, where the law requires it, its consent form) starts only
+  /// after this many lifetime solves, so the form never covers the very first
+  /// puzzle. Ads are never requested before consent is resolved either way.
+  static const int adsInitAfterSolves = 2;
+
   /// Show an interstitial after every N completed puzzles...
   static const int interstitialEveryNSolves = 3;
 
@@ -61,7 +100,7 @@ abstract final class AppConfig {
   /// Shown in Settings. Kept in lockstep with the versionName in pubspec.yaml
   /// (version_parity_test.dart fails the build if the two ever drift), so the
   /// Settings screen can never advertise a stale version after a release.
-  static const String appVersion = '2.15.0';
+  static const String appVersion = '2.16.0';
 
   /// Monotonic content revision. Bump by 1 whenever a batch of new packs or
   /// achievements ships; items tagged above the previously-noticed revision

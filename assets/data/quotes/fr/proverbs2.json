@@ -64,14 +64,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-p216",
-    "text": "La parole est d'argent, mais le silence est d'or.",
-    "author": "Proverbe français",
-    "source": "Tradition",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
     "id": "fr-p217",
     "text": "Les absents ont toujours tort.",
     "author": "Proverbe français",
@@ -194,14 +186,6 @@
   {
     "id": "fr-p233",
     "text": "Le besoin fait la vieille trotter.",
-    "author": "Proverbe français",
-    "source": "Tradition",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-p234",
-    "text": "Petit poisson deviendra grand pourvu que Dieu lui prête vie.",
     "author": "Proverbe français",
     "source": "Tradition",
     "category": "proverbs",
@@ -464,14 +448,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-p271",
-    "text": "On ne saurait faire boire un âne qui n'a pas soif.",
-    "author": "Proverbe français",
-    "source": "Tradition",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
     "id": "fr-p272",
     "text": "Qui peut le plus peut le moins.",
     "author": "Proverbe français",
@@ -546,14 +522,6 @@
   {
     "id": "fr-p282",
     "text": "Qui vole un œuf vole un bœuf.",
-    "author": "Proverbe français",
-    "source": "Tradition",
-    "category": "proverbs",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-p283",
-    "text": "Il faut savoir donner un œuf pour avoir un bœuf.",
     "author": "Proverbe français",
     "source": "Tradition",
     "category": "proverbs",

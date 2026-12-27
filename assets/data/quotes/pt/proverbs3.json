@@ -1,13 +1,5 @@
 [
  {
-  "id": "pt-x500",
-  "text": "Nem tudo o que reluz é ouro.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x501",
   "text": "Não se faz omeleta sem partir ovos.",
   "author": "Provérbio popular",
@@ -48,48 +40,8 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x506",
-  "text": "Quem tem telhado de vidro não atira pedras ao do vizinho.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x507",
-  "text": "Quem conta um conto acrescenta um ponto.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x508",
-  "text": "De boas intenções está o inferno cheio.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x509",
-  "text": "Mais depressa se apanha um mentiroso que um coxo.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x510",
   "text": "Quem se mete em camisas de onze varas mal se sai.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x511",
-  "text": "O comer e o coçar tudo está no começar.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",
@@ -114,14 +66,6 @@
  {
   "id": "pt-x514",
   "text": "Quem semeia trigo colhe pão.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x515",
-  "text": "Quem espera por bota de defunto morre descalço.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",
@@ -184,22 +128,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x523",
-  "text": "Quem brinca com o fogo queima-se.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x524",
-  "text": "A roupa suja lava-se em casa.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x525",
   "text": "Mais vale só do que mal acompanhado.",
   "author": "Provérbio popular",
@@ -218,14 +146,6 @@
  {
   "id": "pt-x527",
   "text": "A árvore conhece-se pelos frutos.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x528",
-  "text": "Quem cedo madruga Deus o ajuda.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",
@@ -264,14 +184,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x533",
-  "text": "Quem vê caras não vê corações.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x534",
   "text": "Casamento e mortalha no céu se talha.",
   "author": "Provérbio popular",
@@ -304,14 +216,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x538",
-  "text": "A vingança é um prato que se serve frio.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x539",
   "text": "Antes que cases olha o que fazes.",
   "author": "Provérbio popular",
@@ -322,14 +226,6 @@
  {
   "id": "pt-x540",
   "text": "Quem tem medo compra um cão.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x541",
-  "text": "Quem nasceu para a forca não morre afogado.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",
@@ -424,70 +320,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x553",
-  "text": "Mais vale um pássaro na mão que dois a voar.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x554",
-  "text": "Gato escaldado de água fria tem medo.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x555",
-  "text": "Em casa onde não há pão todos ralham e ninguém tem razão.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x556",
-  "text": "Diz-me com quem andas e dir-te-ei quem és.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x557",
-  "text": "Quem o feio ama bonito lhe parece.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x558",
-  "text": "Não deixes para amanhã o que podes fazer hoje.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x559",
-  "text": "Quem tem unhas é que toca guitarra.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x560",
-  "text": "Mais vale um gosto na vida que três vinténs na algibeira.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x561",
   "text": "Quem muito fala pouco acerta.",
   "author": "Provérbio popular",
@@ -552,22 +384,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x569",
-  "text": "Quem espera por sapatos de defunto morre descalço.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x570",
-  "text": "Vale mais um amigo na praça que dinheiro na arca.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x571",
   "text": "Quem rio passa molha os pés.",
   "author": "Provérbio popular",
@@ -578,14 +394,6 @@
  {
   "id": "pt-x572",
   "text": "Mau é o pão que falta na mesa.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x573",
-  "text": "Quem nasce torto tarde ou nunca se endireita.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",
@@ -626,14 +434,6 @@
  {
   "id": "pt-x578",
   "text": "Cada qual com a sua cada qual.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x579",
-  "text": "Quem semeia trigo apanha pão.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",
@@ -880,14 +680,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x610",
-  "text": "Quem semeia em terra alheia perde o trabalho e a semente.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x611",
   "text": "A esperança alimenta mas não sustenta.",
   "author": "Provérbio popular",
@@ -936,14 +728,6 @@
   "locale": "pt"
  },
  {
-  "id": "pt-x617",
-  "text": "Quem não tem competência não se estabeleça.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
   "id": "pt-x618",
   "text": "Quem cala não diz nada mas tudo escuta.",
   "author": "Provérbio popular",
@@ -962,14 +746,6 @@
  {
   "id": "pt-x620",
   "text": "Quem mente uma vez não merece crédito.",
-  "author": "Provérbio popular",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "pt"
- },
- {
-  "id": "pt-x621",
-  "text": "A noite a todos os gatos faz pardos.",
   "author": "Provérbio popular",
   "source": "Tradicional",
   "category": "proverbs",

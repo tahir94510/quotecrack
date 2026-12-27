@@ -104,14 +104,6 @@
     "locale": "fr"
   },
   {
-    "id": "fr-w015",
-    "text": "Pour qu'on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir.",
-    "author": "Montesquieu",
-    "source": "De l'esprit des lois",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
     "id": "fr-w016",
     "text": "Il faut pleurer les hommes à leur naissance, et non pas à leur mort.",
     "author": "Montesquieu",
@@ -122,14 +114,6 @@
   {
     "id": "fr-w017",
     "text": "L'homme est né libre, et partout il est dans les fers.",
-    "author": "Jean-Jacques Rousseau",
-    "source": "Du contrat social",
-    "category": "wisdom",
-    "locale": "fr"
-  },
-  {
-    "id": "fr-w018",
-    "text": "Renoncer à sa liberté, c'est renoncer à sa qualité d'homme, aux droits de l'humanité, même à ses devoirs.",
     "author": "Jean-Jacques Rousseau",
     "source": "Du contrat social",
     "category": "wisdom",

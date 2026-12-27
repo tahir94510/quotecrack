@@ -24,14 +24,6 @@
   "locale": "tr"
  },
  {
-  "id": "tr-x503",
-  "text": "Gözden uzak olan gönülden de uzak olur.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
   "id": "tr-x504",
   "text": "Her şeyin yenisi, dostun eskisi makbuldür.",
   "author": "Türk Atasözü",
@@ -50,14 +42,6 @@
  {
   "id": "tr-x506",
   "text": "Boş torba ile at tutulmaz.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
-  "id": "tr-x507",
-  "text": "Çürük iple kuyuya inilmez.",
   "author": "Türk Atasözü",
   "source": "Anonim",
   "category": "proverbs",
@@ -144,14 +128,6 @@
   "locale": "tr"
  },
  {
-  "id": "tr-x518",
-  "text": "Bakarsan bağ olur, bakmazsan dağ olur.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
   "id": "tr-x519",
   "text": "Bir gönül yaptım deyince bin sevap kazanırsın.",
   "author": "Türk Atasözü",
@@ -186,14 +162,6 @@
  {
   "id": "tr-x523",
   "text": "Kabahat samur kürk olsa kimse üstüne almaz.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
-  "id": "tr-x524",
-  "text": "Kaz gelecek yerden tavuk esirgenmez.",
   "author": "Türk Atasözü",
   "source": "Anonim",
   "category": "proverbs",
@@ -536,14 +504,6 @@
   "locale": "tr"
  },
  {
-  "id": "tr-x567",
-  "text": "Eşeğe altın semer vursalar yine eşektir.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
   "id": "tr-x568",
   "text": "Evdeki hesap çarşıya uymaz.",
   "author": "Türk Atasözü",
@@ -578,14 +538,6 @@
  {
   "id": "tr-x572",
   "text": "Gözü tanede olan kuşun ayağı tuzaktan kurtulmaz.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
-  "id": "tr-x573",
-  "text": "Güzele bakmak sevaptır.",
   "author": "Türk Atasözü",
   "source": "Anonim",
   "category": "proverbs",
@@ -680,14 +632,6 @@
   "locale": "tr"
  },
  {
-  "id": "tr-x585",
-  "text": "Kızını dövmeyen dizini döver.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
   "id": "tr-x586",
   "text": "Köpeğin duası kabul olsa gökten kemik yağar.",
   "author": "Türk Atasözü",
@@ -762,14 +706,6 @@
  {
   "id": "tr-x595",
   "text": "Sinek küçüktür ama mide bulandırır.",
-  "author": "Türk Atasözü",
-  "source": "Anonim",
-  "category": "proverbs",
-  "locale": "tr"
- },
- {
-  "id": "tr-x596",
-  "text": "Tatlı söz yılanı deliğinden çıkarır.",
   "author": "Türk Atasözü",
   "source": "Anonim",
   "category": "proverbs",

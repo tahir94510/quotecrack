@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "aboutThisQuote": "About this quote",
-  "a11yLetterCellEmpty": "Letter {letter}, empty",
+  "a11yLetterCellEmpty": "Clue {letter}, empty",
   "@a11yLetterCellEmpty": {
     "placeholders": {
       "letter": {
@@ -9,7 +9,7 @@
       }
     }
   },
-  "a11yLetterCellFilled": "Letter {letter}, answer {guess}",
+  "a11yLetterCellFilled": "Clue {letter}, answer {guess}",
   "@a11yLetterCellFilled": {
     "placeholders": {
       "letter": {
@@ -238,16 +238,6 @@
       }
     }
   },
-  "onbStep1Title": "Every letter is swapped",
-  "onbStep1Body": "In a cryptogram, each letter of the alphabet stands for a different one. E might be K, T might be A, but the swap is consistent everywhere.",
-  "onbStep2Title": "Crack it with patterns",
-  "onbStep2Body": "Short words are footholds: a single letter is usually A or I, and THE is everywhere. Letter frequency is your friend.",
-  "onbStep3Title": "Tap, then type",
-  "onbStep3Body": "Tap any cell to select that cipher letter, then choose its real letter on the keyboard. Identical letters fill in together.",
-  "onbNext": "Next",
-  "onbTryOne": "Try one (30 seconds)",
-  "onbSkip": "Skip",
-  "onbDone": "Done",
   "replayTutorial": "Replay tutorial",
   "notificationDailyTitle": "Your daily cryptogram is ready",
   "notificationDailyBody": "A fresh quote is waiting to be decoded. Keep your streak alive!",
@@ -385,5 +375,49 @@
   "updateRestartAction": "Restart",
   "@updateRestartAction": {
     "description": "SnackBar action that installs the downloaded update and restarts the app."
-  }
+  },
+  "levelTitle": "Level {level}",
+  "@levelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "continueToLevel": "Continue: level {level}",
+  "@continueToLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "chapterLabel": "CHAPTER {chapter}",
+  "@chapterLabel": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeLevel": "Challenge level",
+  "playLevel": "Play",
+  "coachStart": "The number under each line stands for one letter. Type the missing letters to finish the saying.",
+  "coachStartLetters": "The small letter under each line stands for a different one. Type the missing letters to finish the saying.",
+  "coachSame": "Nice! The same clue is always the same letter, so one guess can fill several gaps.",
+  "coachWrong": "Not that one. Read the rest of the word and try another letter.",
+  "coachHint": "Stuck? The lightbulb opens a letter for you.",
+  "solveFlawless": "No mistakes",
+  "startingLettersTitle": "Starting letters",
+  "startingLettersSubtitle": "Puzzles open with some letters filled in. Expert stays blank.",
+  "numberCluesTitle": "Number clues",
+  "numberCluesSubtitle": "Show numbers instead of letters under the lines",
+  "instantCheckTitle": "Check letters as you type",
+  "instantCheckSubtitle": "Right letters lock, wrong ones turn red",
+  "styleNoticeTitle": "A gentler way to play",
+  "styleNoticeBody": "Puzzles can now open with some letters in place, with number clues and instant checking. Your progress stays as it is, and you can switch back in Settings.",
+  "styleNoticeTry": "Try it",
+  "styleNoticeKeep": "Keep classic",
+  "shareQuote": "Share this quote",
+  "journeyDone": "You solved every level. New ones arrive with updates."
 }

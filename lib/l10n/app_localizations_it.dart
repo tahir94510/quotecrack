@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,12 +14,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return 'Lettera $letter, vuota';
+    return 'Indizio $letter, vuoto';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return 'Lettera $letter, risposta $guess';
+    return 'Indizio $letter, risposta $guess';
   }
 
   @override
@@ -452,39 +453,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get onbStep1Title => 'Ogni lettera è sostituita';
-
-  @override
-  String get onbStep1Body =>
-      'In un crittogramma ogni lettera dell’alfabeto ne rappresenta un’altra. La E può essere K, la T può essere A, ma la sostituzione è coerente ovunque.';
-
-  @override
-  String get onbStep2Title => 'Risolvilo con gli schemi';
-
-  @override
-  String get onbStep2Body =>
-      'Le parole corte sono appigli: le lettere più frequenti sono E e A, e parole come IL, LA, E sono ovunque. La frequenza delle lettere è tua amica.';
-
-  @override
-  String get onbStep3Title => 'Tocca, poi scrivi';
-
-  @override
-  String get onbStep3Body =>
-      'Tocca una casella per selezionare quella lettera cifrata, poi scegli la sua lettera reale sulla tastiera. Le lettere identiche si riempiono insieme.';
-
-  @override
-  String get onbNext => 'Avanti';
-
-  @override
-  String get onbTryOne => 'Provane uno (30 secondi)';
-
-  @override
-  String get onbSkip => 'Salta';
-
-  @override
-  String get onbDone => 'Fatto';
-
-  @override
   String get replayTutorial => 'Rivedi il tutorial';
 
   @override
@@ -704,4 +672,88 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get updateRestartAction => 'Riavvia';
+
+  @override
+  String levelTitle(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String continueToLevel(int level) {
+    return 'Continua: livello $level';
+  }
+
+  @override
+  String chapterLabel(int chapter) {
+    return 'CAPITOLO $chapter';
+  }
+
+  @override
+  String get challengeLevel => 'Livello sfida';
+
+  @override
+  String get playLevel => 'Gioca';
+
+  @override
+  String get coachStart =>
+      'Il numero sotto ogni trattino sta per una lettera. Scrivi le lettere mancanti per completare la frase.';
+
+  @override
+  String get coachStartLetters =>
+      'La letterina sotto ogni trattino sta per un\'altra lettera. Scrivi le lettere mancanti per completare la frase.';
+
+  @override
+  String get coachSame =>
+      'Bene! Lo stesso indizio è sempre la stessa lettera, quindi una risposta può riempire più caselle.';
+
+  @override
+  String get coachWrong =>
+      'Non è quella. Leggi il resto della parola e prova un’altra lettera.';
+
+  @override
+  String get coachHint => 'Sei bloccato? La lampadina ti svela una lettera.';
+
+  @override
+  String get solveFlawless => 'Senza errori';
+
+  @override
+  String get startingLettersTitle => 'Lettere iniziali';
+
+  @override
+  String get startingLettersSubtitle =>
+      'I puzzle iniziano con alcune lettere. Esperto resta vuoto.';
+
+  @override
+  String get numberCluesTitle => 'Indizi numerici';
+
+  @override
+  String get numberCluesSubtitle =>
+      'Mostra numeri invece di lettere sotto i trattini';
+
+  @override
+  String get instantCheckTitle => 'Controlla mentre scrivi';
+
+  @override
+  String get instantCheckSubtitle =>
+      'Quelle giuste si bloccano, quelle sbagliate diventano rosse';
+
+  @override
+  String get styleNoticeTitle => 'Un modo più morbido di giocare';
+
+  @override
+  String get styleNoticeBody =>
+      'Ora i puzzle possono iniziare con alcune lettere, indizi numerici e controllo immediato. I tuoi progressi restano e puoi tornare indietro nelle Impostazioni.';
+
+  @override
+  String get styleNoticeTry => 'Prova';
+
+  @override
+  String get styleNoticeKeep => 'Resta sul classico';
+
+  @override
+  String get shareQuote => 'Condividi la citazione';
+
+  @override
+  String get journeyDone =>
+      'Hai risolto tutti i livelli. Altri arriveranno con gli aggiornamenti.';
 }

@@ -140,16 +140,31 @@ class ProgressController extends ChangeNotifier {
   bool isSolved(String quoteId) =>
       _byLocale.values.any((g) => g.solvedIds.contains(quoteId));
 
+  /// The journey level the player is on in [locale] (1-based).
+  int levelFor(String locale) {
+    final s = _bucket(locale);
+    return (s.journeyDone ?? s.totalSolved) + 1;
+  }
+
   /// Records a completed puzzle into [locale]'s profile and returns
-  /// achievements newly unlocked by it (for celebration UI).
+  /// achievements newly unlocked by it (for celebration UI). [isLevel] moves
+  /// the journey forward; [countsForBestTime] is false for a board that opened
+  /// with many letters already filled in.
   Future<List<Achievement>> recordSolve({
     required String quoteId,
     required Duration solveTime,
     required int hintsUsed,
     required bool isDaily,
     String locale = 'en',
+    bool isLevel = false,
+    bool countsForBestTime = true,
   }) async {
     final stats = _bucket(locale);
+    // Fix the starting point before this solve is counted (see journeyDone).
+    stats.journeyDone ??= stats.totalSolved;
+    if (isLevel && !stats.solvedIds.contains(quoteId)) {
+      stats.journeyDone = stats.journeyDone! + 1;
+    }
     final firstTimeSolve = stats.solvedIds.add(quoteId);
     // Cumulative lifetime stats only count a quote's FIRST solve. Replaying an
     // already-solved puzzle is practice: it must not inflate the hint total or
@@ -164,7 +179,8 @@ class ProgressController extends ChangeNotifier {
       // stat. Replaying an already-solved puzzle is practice ("Try again") and
       // must never rewrite a personal record — or any stat.
       final seconds = solveTime.inSeconds;
-      if (seconds > 0 &&
+      if (countsForBestTime &&
+          seconds > 0 &&
           (stats.bestTimeSeconds == null || seconds < stats.bestTimeSeconds!)) {
         stats.bestTimeSeconds = seconds;
       }

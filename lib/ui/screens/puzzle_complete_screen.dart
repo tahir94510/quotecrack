@@ -17,15 +17,16 @@ import '../../state/economy_controller.dart';
 import '../../state/game_controller.dart';
 import '../../state/progress_controller.dart';
 import '../../state/settings_controller.dart';
+import '../puzzle_launcher.dart';
 import '../theme/app_themes.dart';
 import '../theme/palette.dart';
 import '../widgets/achievement_tile.dart';
 import '../widgets/banner_ad_slot.dart';
+import '../widgets/chapter_strip.dart';
 import '../widgets/confetti_burst.dart';
 import '../widgets/scale_safe.dart';
 import '../widgets/stat_chip.dart';
 import 'home_screen.dart';
-import 'puzzle_screen.dart';
 
 /// Post-solve celebration: full quote with attribution, solve stats, share
 /// (for the daily), and the next-puzzle flow. This screen is where the
@@ -60,7 +61,6 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
     final game = context.read<GameController>();
     final progress = context.read<ProgressController>();
     final economy = context.read<EconomyController>();
-    final ads = context.read<AdsService>();
     final session = game.session;
     if (session == null) return;
 
@@ -77,6 +77,9 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
       // Record into the puzzle's own language so each language keeps its own
       // solves, streak and pack progress.
       locale: session.quote.locale,
+      isLevel: game.level != null,
+      // A board that opened mostly filled in can't set a speed record.
+      countsForBestTime: session.givenShare <= AppConfig.bestTimeMaxGivenShare,
     );
 
     // Capture the streak AFTER recording so the chip shows the post-solve value
@@ -92,13 +95,34 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
 
     if (firstSolve) {
       economy.onPuzzleCompleted();
-      // Gentle monetization: interstitial only every Nth solve + cooldown,
-      // and the review prompt exactly once after the Nth lifetime solve.
-      await ads.maybeShowInterstitial(completedCount: economy.completedCount);
+      // The interstitial (every Nth solve, with a cooldown) waits until the
+      // player has read the quote and moves on; see [_leave]. It never covers
+      // the result itself. The review prompt fires once, after the Nth solve.
+      _interstitialDue = economy.completedCount;
       await ReviewService().maybeRequestReview(
         totalSolved: progress.aggregate.totalSolved,
       );
     }
+  }
+
+  /// Lifetime solve count to check the interstitial cadence against when the
+  /// player leaves; null for replays, which never lead to an ad.
+  int? _interstitialDue;
+  bool _leaving = false;
+
+  /// Every way off this screen goes through here: at most one interstitial,
+  /// at the natural break after the score screen, then [go].
+  Future<void> _leave(VoidCallback go) async {
+    if (_leaving) return;
+    _leaving = true;
+    final due = _interstitialDue;
+    _interstitialDue = null;
+    if (due != null) {
+      await context.read<AdsService>().maybeShowInterstitial(
+        completedCount: due,
+      );
+    }
+    if (mounted) go();
   }
 
   /// Returns to Home with ONE clean transition from any flow (normal play,
@@ -157,10 +181,14 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
           appBar: AppBar(
             leading: IconButton(
               icon: const Icon(Icons.close),
-              onPressed: _goHome,
+              onPressed: () => _leave(_goHome),
             ),
             title: Text(
-              game.isDaily ? l10n.completeDailyTitle : l10n.completeTitle,
+              game.isDaily
+                  ? l10n.completeDailyTitle
+                  : game.level != null
+                  ? l10n.levelTitle(game.level!)
+                  : l10n.completeTitle,
             ),
           ),
           body: SafeArea(
@@ -269,6 +297,13 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
                                       icon: Icons.timer_outlined,
                                       label: '$minutes:$seconds',
                                     ),
+                                    if (session.instantCheck &&
+                                        game.mistakes == 0 &&
+                                        game.hintsUsed == 0)
+                                      StatChip(
+                                        icon: Icons.star_outline_rounded,
+                                        label: l10n.solveFlawless,
+                                      ),
                                     StatChip(
                                       icon: Icons.lightbulb_outline,
                                       label: l10n.solveHints(game.hintsUsed),
@@ -285,6 +320,23 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
                                   ],
                                 ),
                               ),
+                              if (game.level != null) ...[
+                                const SizedBox(height: 22),
+                                _StaggeredEntrance(
+                                  index: 4,
+                                  child: ChapterStrip(
+                                    level: game.level! + 1,
+                                    doneColor: scheme.primary,
+                                    idleColor: Color.alphaBlend(
+                                      scheme.onSurface.withValues(alpha: .16),
+                                      scheme.surface,
+                                    ),
+                                    lineColor: scheme.onSurface.withValues(
+                                      alpha: .14,
+                                    ),
+                                  ),
+                                ),
+                              ],
                               if (_newAchievements.isNotEmpty) ...[
                                 const SizedBox(height: 16),
                                 Text(
@@ -333,47 +385,43 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (game.isDaily)
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: FilledButton.icon(
-                                      onPressed: () => _shareDaily(context),
-                                      icon: const Icon(Icons.share_outlined),
-                                      label: Text(l10n.shareResult),
-                                    ),
-                                  )
-                                else if (_nextInPack(repo, game) != null)
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: FilledButton.icon(
-                                      onPressed: () {
-                                        final next = _nextInPack(repo, game)!;
-                                        game.start(
-                                          next,
-                                          daily: false,
-                                          packId: game.originPackId,
-                                          alreadySolved: progress.isSolved(
-                                            next.id,
-                                          ),
-                                        );
-                                        Navigator.of(context).pushReplacement(
-                                          MaterialPageRoute(
-                                            builder: (_) =>
-                                                const PuzzleScreen(),
-                                          ),
-                                        );
-                                      },
-                                      icon: const Icon(Icons.arrow_forward),
-                                      label: Text(l10n.nextPuzzle),
-                                    ),
-                                  ),
+                                _PrimaryAction(
+                                  nextInPack: _nextInPack(repo, game),
+                                  packId: game.originPackId,
+                                  onLeave: _leave,
+                                ),
                                 const SizedBox(height: 10),
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: OutlinedButton(
-                                    onPressed: _goHome,
-                                    child: Text(l10n.backToMenu),
-                                  ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: OutlinedButton.icon(
+                                        onPressed: () => game.isDaily
+                                            ? _shareDaily(context)
+                                            : _shareQuote(quote),
+                                        icon: const Icon(
+                                          Icons.share_outlined,
+                                          size: 20,
+                                        ),
+                                        label: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            game.isDaily
+                                                ? l10n.shareResult
+                                                : l10n.shareQuote,
+                                            maxLines: 1,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    OutlinedButton(
+                                      onPressed: () => _leave(_goHome),
+                                      child: Icon(
+                                        Icons.home_outlined,
+                                        semanticLabel: l10n.backToMenu,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -397,6 +445,13 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  void _shareQuote(Quote quote) {
+    const ShareService().share(
+      '\u{201C}${quote.text}\u{201D}\n\u{2014} ${quote.author}\n\n'
+      '${AppConfig.appName}: ${AppConfig.listingUrl}',
     );
   }
 
@@ -437,6 +492,60 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
       }
     }
     return null;
+  }
+}
+
+/// The one big button always leads to another puzzle: the next one in the pack
+/// the player came from, otherwise their current level. "Back to menu" used to
+/// be the only way on from the first puzzle and the daily.
+class _PrimaryAction extends StatelessWidget {
+  const _PrimaryAction({
+    required this.nextInPack,
+    required this.packId,
+    required this.onLeave,
+  });
+
+  final Quote? nextInPack;
+  final String? packId;
+  final void Function(VoidCallback go) onLeave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // watch: the level number moves on a frame after entry, once the solve
+    // has been recorded.
+    final progress = context.watch<ProgressController>();
+    final locale = Localizations.localeOf(context).languageCode;
+    final next = nextInPack;
+    if (next == null &&
+        PuzzleLauncher.nextLevelQuote(
+              context.read<QuoteRepository>(),
+              progress,
+              locale,
+            ) ==
+            null) {
+      return const SizedBox.shrink(); // every level solved
+    }
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton.icon(
+        onPressed: () => onLeave(() {
+          if (next != null) {
+            PuzzleLauncher.open(context, next, packId: packId, replace: true);
+          } else {
+            PuzzleLauncher.openNextLevel(context, replace: true);
+          }
+        }),
+        icon: const Icon(Icons.arrow_forward),
+        label: Text(
+          next != null
+              ? l10n.nextPuzzle
+              : l10n.continueToLevel(progress.levelFor(locale)),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    );
   }
 }
 

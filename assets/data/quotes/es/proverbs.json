@@ -24,14 +24,6 @@
     "locale": "es"
   },
   {
-    "id": "es-004",
-    "text": "El que mucho abarca, poco aprieta.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-005",
     "text": "A caballo regalado no le mires el diente.",
     "author": "Refrán español",
@@ -144,34 +136,10 @@
     "locale": "es"
   },
   {
-    "id": "es-019",
-    "text": "El que ríe el último ríe mejor.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-020",
     "text": "Perro que ladra no muerde.",
     "author": "Refrán español",
     "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-021",
-    "text": "Más vale prevenir que lamentar.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-022",
-    "text": "La libertad es uno de los más preciados dones.",
-    "author": "Miguel de Cervantes",
-    "source": "Don Quijote",
     "category": "proverbs",
     "locale": "es"
   },
@@ -312,14 +280,6 @@
     "locale": "es"
   },
   {
-    "id": "es-040",
-    "text": "Quien evita la ocasión, evita el peligro.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-041",
     "text": "Más vale solo que mal acompañado.",
     "author": "Refrán español",
@@ -344,54 +304,6 @@
     "locale": "es"
   },
   {
-    "id": "es-044",
-    "text": "El que algo quiere, algo le ha de costar.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-101",
-    "text": "Quien bien te quiere te hará llorar, y quien mal te quiere te hará reír.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-102",
-    "text": "Cuando una puerta se cierra, ciento se abren, dice el refrán, y bien dicho está.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-103",
-    "text": "A río revuelto, ganancia de pescadores, que en la confusión todos pescan algo.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-104",
-    "text": "No es oro todo lo que reluce, ni harina todo lo que blanquea en el costal.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-105",
-    "text": "Cada palo aguante su vela, y cada cual cargue con la culpa que le toca en la vida.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-106",
     "text": "El que quiera peces que se moje el culo, que sin esfuerzo nada bueno se consigue.",
     "author": "Refrán español",
@@ -400,40 +312,8 @@
     "locale": "es"
   },
   {
-    "id": "es-107",
-    "text": "Cuando seas padre comerás huevos, que cada cosa tiene su tiempo y su momento.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-108",
     "text": "No se ganó Zamora en una hora, ni Roma se construyó en un solo día de trabajo.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-109",
-    "text": "Quien tiene boca se equivoca, y el que tiene lengua a Roma llega preguntando.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-110",
-    "text": "A quien Dios se la dé, San Pedro se la bendiga, que nadie ponga reparos a la suerte ajena.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-111",
-    "text": "Quien quiera celeste que le cueste, que las cosas buenas no caen del cielo.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -456,64 +336,8 @@
     "locale": "es"
   },
   {
-    "id": "es-114",
-    "text": "El hábito no hace al monje, ni la sotana al sacerdote, que las apariencias engañan al ojo descuidado.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-115",
-    "text": "Dios aprieta pero no ahoga, y al final siempre llega alguna luz tras la tormenta.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-116",
-    "text": "Cuentas claras y el chocolate espeso conservan la amistad y la buena vecindad.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-117",
-    "text": "Más vale tarde que nunca, pero nunca es tarde si la dicha es buena cuando por fin llega a la puerta.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-118",
-    "text": "No por mucho correr se llega antes, que la prisa es mala consejera siempre.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-119",
     "text": "Quien no llora no mama, y quien no pide nunca recibe lo que necesita para vivir con holgura.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-120",
-    "text": "Tanto va el cántaro a la fuente que al final se rompe sin remedio alguno.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-121",
-    "text": "Quien canta sus males espanta, y el que llora a solas solo aumenta la pena que carga en el pecho.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -536,32 +360,8 @@
     "locale": "es"
   },
   {
-    "id": "es-124",
-    "text": "Quien mucho habla, mucho yerra, y el silencio pocas veces trae arrepentimiento.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-125",
     "text": "Lo que no mata engorda, y de los sustos y tropiezos también se aprende mucho a lo largo de la vida.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-126",
-    "text": "Genio y figura hasta la sepultura, que nadie cambia su natural por mucho que pasen los años.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-127",
-    "text": "Quien parte y reparte se queda con la mejor parte, y al final del reparto deja al otro lo peor.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -602,14 +402,6 @@
   {
     "id": "es-132",
     "text": "Al pan, pan, y al vino, vino, sin rodeos.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-133",
-    "text": "El que no se arriesga no gana.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -680,24 +472,8 @@
     "locale": "es"
   },
   {
-    "id": "es-142",
-    "text": "Cada oveja con su pareja, y cada cual con los suyos.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-143",
     "text": "Quien roba a un ladrón tiene cien años de perdón.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-144",
-    "text": "Barriga llena, corazón contento, dice el refranero.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -728,22 +504,6 @@
     "locale": "es"
   },
   {
-    "id": "es-148",
-    "text": "Quien fue a la villa perdió su silla y a otra fila.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-149",
-    "text": "Más ven cuatro ojos que dos en cualquier asunto.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-150",
     "text": "Borra con el codo lo que escribe con la mano.",
     "author": "Refrán español",
@@ -754,14 +514,6 @@
   {
     "id": "es-151",
     "text": "En casa de herrero, cuchillo de palo.",
-    "author": "Refrán español",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-152",
-    "text": "Quien mal anda, mal acaba, dicen los viejos.",
     "author": "Refrán español",
     "source": "Tradicional",
     "category": "proverbs",
@@ -800,26 +552,10 @@
     "locale": "es"
   },
   {
-    "id": "es-157",
-    "text": "Hoy es siempre todavía, y toda la vida es ahora; y ahora, ahora es el momento.",
-    "author": "Antonio Machado",
-    "source": "Proverbios y cantares",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
     "id": "es-158",
     "text": "Las cosas de palacio van despacio, y la prudencia nunca tuvo prisa.",
     "author": "Refrán español",
     "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "es"
-  },
-  {
-    "id": "es-159",
-    "text": "Lo bueno, si breve, dos veces bueno, y aun lo malo, si poco, no tan malo.",
-    "author": "Baltasar Gracián",
-    "source": "Oráculo manual",
     "category": "proverbs",
     "locale": "es"
   },

@@ -24,14 +24,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w205",
-    "text": "Para ser grande, sê inteiro. Põe quanto és no mínimo que fazes.",
-    "author": "Ricardo Reis",
-    "source": "Odes de Ricardo Reis",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w206",
     "text": "Quando dois brigam um é mais culpado.",
     "author": "Sabedoria popular",
@@ -184,24 +176,8 @@
     "locale": "pt"
   },
   {
-    "id": "pt-w225",
-    "text": "Casa sem mulher é corpo sem alma.",
-    "author": "Sabedoria popular",
-    "source": "Sabedoria popular",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
     "id": "pt-w226",
     "text": "Para quem sabe ler, um pingo é letra.",
-    "author": "Sabedoria popular",
-    "source": "Sabedoria popular",
-    "category": "wisdom",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-w227",
-    "text": "Quem tudo quer tudo perde no fim das contas.",
     "author": "Sabedoria popular",
     "source": "Sabedoria popular",
     "category": "wisdom",

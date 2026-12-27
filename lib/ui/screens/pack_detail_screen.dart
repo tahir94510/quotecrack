@@ -6,8 +6,8 @@ import '../../engine/quote_repository.dart';
 import '../../models/pack.dart';
 import '../../state/game_controller.dart';
 import '../../state/progress_controller.dart';
+import '../puzzle_launcher.dart';
 import '../theme/palette.dart';
-import 'puzzle_screen.dart';
 
 class PackDetailScreen extends StatelessWidget {
   const PackDetailScreen({super.key, required this.pack});
@@ -61,15 +61,7 @@ class PackDetailScreen extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(14),
                 onTap: () {
-                  context.read<GameController>().start(
-                    quote,
-                    daily: false,
-                    packId: pack.id,
-                    alreadySolved: solved,
-                  );
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const PuzzleScreen()),
-                  );
+                  PuzzleLauncher.open(context, quote, packId: pack.id);
                 },
                 child: Center(
                   child: solved

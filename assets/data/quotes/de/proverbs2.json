@@ -1,13 +1,5 @@
 [
   {
-    "id": "de-p201",
-    "text": "Der Ehrliche ist immer der Dumme, sagt der Volksmund.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p202",
     "text": "Wo Rauch ist, da ist auch Feuer.",
     "author": "Deutsches Sprichwort",
@@ -34,14 +26,6 @@
   {
     "id": "de-p206",
     "text": "Der Teufel scheißt immer auf den größten Haufen.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
-    "id": "de-p207",
-    "text": "Wer nicht hören will, der muss eben fühlen.",
     "author": "Deutsches Sprichwort",
     "source": "Volksmund",
     "category": "proverbs",
@@ -88,14 +72,6 @@
     "locale": "de"
   },
   {
-    "id": "de-p214",
-    "text": "Der Apfel fällt nicht weit vom Birnbaum, scherzt man bisweilen.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p215",
     "text": "Gebranntes Kind scheut das Feuer.",
     "author": "Deutsches Sprichwort",
@@ -128,22 +104,6 @@
     "locale": "de"
   },
   {
-    "id": "de-p219",
-    "text": "Hochmut kommt vor dem Fall, das lehrt die Erfahrung.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
-    "id": "de-p221",
-    "text": "Wer das Feuer haben will, muss den Rauch ertragen.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p222",
     "text": "Steter Tropfen höhlt den Stein.",
     "author": "Deutsches Sprichwort",
@@ -154,14 +114,6 @@
   {
     "id": "de-p223",
     "text": "Wie man sich bettet, so liegt man.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
-    "id": "de-p226",
-    "text": "Auf Regen folgt Sonnenschein.",
     "author": "Deutsches Sprichwort",
     "source": "Volksmund",
     "category": "proverbs",
@@ -201,7 +153,7 @@
   },
   {
     "id": "de-p232",
-    "text": "Wer wagt, gewinnt, sagt der Volksmund.",
+    "text": "Wer wagt, gewinnt.",
     "author": "Deutsches Sprichwort",
     "source": "Volksmund",
     "category": "proverbs",
@@ -209,7 +161,7 @@
   },
   {
     "id": "de-p233",
-    "text": "Liebe macht blind, das weiß ein jeder.",
+    "text": "Liebe macht blind.",
     "author": "Deutsches Sprichwort",
     "source": "Volksmund",
     "category": "proverbs",
@@ -376,22 +328,6 @@
     "locale": "de"
   },
   {
-    "id": "de-p258",
-    "text": "Wo gehobelt wird, fallen eben Späne.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
-    "id": "de-p259",
-    "text": "Lügen haben kurze Beine, doch sie laufen schnell.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p260",
     "text": "Geduld und Spucke fangen eine Mucke.",
     "author": "Deutsches Sprichwort",
@@ -416,14 +352,6 @@
     "locale": "de"
   },
   {
-    "id": "de-p264",
-    "text": "Jeder kehre vor seiner eigenen Tür.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p265",
     "text": "Wer zwei Hasen jagt, fängt keinen.",
     "author": "Deutsches Sprichwort",
@@ -442,14 +370,6 @@
   {
     "id": "de-p267",
     "text": "Selbst ist der Mann, und selbst ist die Frau.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
-    "id": "de-p268",
-    "text": "Wer den Wind sät, der erntet den Sturm.",
     "author": "Deutsches Sprichwort",
     "source": "Volksmund",
     "category": "proverbs",
@@ -520,14 +440,6 @@
     "locale": "de"
   },
   {
-    "id": "de-p277",
-    "text": "Gut Ding will Weile haben, das weiß ein jeder Handwerker.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p278",
     "text": "Wer den Pfennig spart, der hat am Ende den Taler.",
     "author": "Deutsches Sprichwort",
@@ -576,14 +488,6 @@
     "locale": "de"
   },
   {
-    "id": "de-p284",
-    "text": "Geteilte Freude ist doppelte Freude.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
     "id": "de-p285",
     "text": "Wer den Berg ersteigen will, fängt unten an.",
     "author": "Deutsches Sprichwort",
@@ -602,14 +506,6 @@
   {
     "id": "de-p287",
     "text": "Wer sich entschuldigt, der klagt sich an.",
-    "author": "Deutsches Sprichwort",
-    "source": "Volksmund",
-    "category": "proverbs",
-    "locale": "de"
-  },
-  {
-    "id": "de-p288",
-    "text": "Ein guter Nachbar ist mehr wert als ein ferner Freund.",
     "author": "Deutsches Sprichwort",
     "source": "Volksmund",
     "category": "proverbs",

@@ -8,14 +8,6 @@
     "locale": "pt"
   },
   {
-    "id": "pt-x007",
-    "text": "Mais vale um pássaro na mão do que dois a voar.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-x203",
     "text": "A linguagem dos olhos é a mais difícil de fingir.",
     "author": "Machado de Assis",
@@ -24,27 +16,11 @@
     "locale": "pt"
   },
   {
-    "id": "pt-x204",
-    "text": "Quem desdenha quer comprar.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
     "id": "pt-x206",
     "text": "O seguro morreu de velho.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-x300",
-    "text": "O valor das coisas não está no tempo que elas duram, mas na intensidade com que acontecem.",
-    "author": "Fernando Pessoa",
-    "source": "Livro do Desassossego",
-    "category": "literature",
     "locale": "pt"
   },
   {
@@ -82,14 +58,6 @@
   {
     "id": "pt-x309",
     "text": "Filho de peixe sabe nadar.",
-    "author": "Provérbio português",
-    "source": "Tradicional",
-    "category": "proverbs",
-    "locale": "pt"
-  },
-  {
-    "id": "pt-x311",
-    "text": "A pressa é a inimiga da perfeição.",
     "author": "Provérbio português",
     "source": "Tradicional",
     "category": "proverbs",

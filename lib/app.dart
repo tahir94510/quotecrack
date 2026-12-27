@@ -7,8 +7,8 @@ import 'l10n/app_localizations.dart';
 import 'services/haptics_service.dart';
 import 'services/music_service.dart';
 import 'state/settings_controller.dart';
+import 'ui/screens/first_run_screen.dart';
 import 'ui/screens/home_screen.dart';
-import 'ui/screens/onboarding_screen.dart';
 import 'ui/theme/app_themes.dart';
 import 'ui/widgets/haptic_route_observer.dart';
 
@@ -112,7 +112,7 @@ class _QuotecrackAppState extends State<QuotecrackApp> {
       },
       home: settings.onboardingDone
           ? const HomeScreen()
-          : const OnboardingScreen(),
+          : const FirstRunScreen(),
     );
   }
 }

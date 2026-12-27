@@ -39,9 +39,8 @@ class BannerAdSlot extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(
               top: BorderSide(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.08),
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.08),
               ),
             ),
           ),

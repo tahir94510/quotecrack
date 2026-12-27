@@ -104,14 +104,6 @@
     "locale": "tr"
   },
   {
-    "id": "tr-w214",
-    "text": "Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir.",
-    "author": "Mustafa Kemal Atatürk",
-    "source": "Söylev ve Demeçler",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
     "id": "tr-w215",
     "text": "Hak verilmez alınır; herkes kendi hakkını bilmeli ve onu korumayı öğrenmelidir.",
     "author": "Mehmet Akif Ersoy",
@@ -204,38 +196,6 @@
     "text": "Bir cemiyetin değeri, kadına verdiği değerle anlaşılır.",
     "author": "Cenap Şahabettin",
     "source": "Tiryaki Sözleri",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w227",
-    "text": "Bütün kıymetler insanın içindedir; dışarıda aradığımız her şeyin aslı gönlümüzde gizlidir.",
-    "author": "Ahmet Hamdi Tanpınar",
-    "source": "Huzur",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w228",
-    "text": "Geçmiş, ne kadar uzaklaşırsak uzaklaşalım, bizi bırakmayan tek hakikattir.",
-    "author": "Ahmet Hamdi Tanpınar",
-    "source": "Beş Şehir",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w229",
-    "text": "Bir medeniyet, kendi içinde sürekli yenilenmeyi bilmedikçe ölmeye mahkumdur.",
-    "author": "Ahmet Hamdi Tanpınar",
-    "source": "Beş Şehir",
-    "category": "wisdom",
-    "locale": "tr"
-  },
-  {
-    "id": "tr-w230",
-    "text": "İnsanı insan yapan, hatıralarıyla kurduğu o görünmez köprüdür.",
-    "author": "Ahmet Hamdi Tanpınar",
-    "source": "Huzur",
     "category": "wisdom",
     "locale": "tr"
   },

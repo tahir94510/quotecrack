@@ -13,7 +13,16 @@ import '../../state/game_controller.dart';
 
 /// Hint button + token count + (mobile, non-premium) "watch ad for +3".
 class HintBar extends StatelessWidget {
-  const HintBar({super.key, this.hintNudge = 0, this.rewardedNudge = 0});
+  const HintBar({
+    super.key,
+    this.hintNudge = 0,
+    this.rewardedNudge = 0,
+    this.simple = false,
+  });
+
+  /// First level: only the single-letter hint, so there is one obvious way to
+  /// get help instead of three buttons with prices.
+  final bool simple;
 
   /// Idle-nudge triggers from the puzzle screen: when one of these changes, the
   /// matching button plays a gentle "try me" pulse (see [_NudgePulse]). They are
@@ -48,16 +57,17 @@ class HintBar extends StatelessWidget {
                 child: const _RevealHintButton(),
               ),
             ),
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: constraints.maxWidth),
-              child: const _RevealWordButton(),
-            ),
+            if (!simple)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+                child: const _RevealWordButton(),
+              ),
             // Shown on mobile for non-premium players. The button greys itself
             // out until a rewarded ad is actually loaded (see
             // _RewardedHintButton), so a reward is never granted without
             // watching one — and an offline player simply sees a disabled
             // button, never a free hint.
-            if (!economy.premium && ads.supported)
+            if (!simple && !economy.premium && ads.supported)
               _NudgePulse(
                 trigger: rewardedNudge,
                 child: const _RewardedHintButton(),

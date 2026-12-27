@@ -16,14 +16,6 @@
     "locale": "it"
   },
   {
-    "id": "it-h003",
-    "text": "Così come una giornata bene spesa dà lieto dormire, così una vita bene usata dà lieto morire.",
-    "author": "Leonardo da Vinci",
-    "source": "Codice Trivulziano",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
     "id": "it-h004",
     "text": "Cosa giusta è imparare a morire prima ancora di imparare a vivere.",
     "author": "Leonardo da Vinci",
@@ -56,30 +48,6 @@
     "locale": "it"
   },
   {
-    "id": "it-h009",
-    "text": "Il pesce puzza sempre dalla testa.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h010",
-    "text": "Chi nasce asino non può morire cavallo.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h011",
-    "text": "Chi mangia solo si strozza solo.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
     "id": "it-h012",
     "text": "A pagar e a morir c'è sempre tempo.",
     "author": "Proverbio italiano",
@@ -106,14 +74,6 @@
   {
     "id": "it-h015",
     "text": "Chi nasce tondo non muore quadrato, per quanto provi.",
-    "author": "Proverbio italiano",
-    "source": "Tradizione",
-    "category": "wit",
-    "locale": "it"
-  },
-  {
-    "id": "it-h016",
-    "text": "Chi dorme con i cani si sveglia con le pulci.",
     "author": "Proverbio italiano",
     "source": "Tradizione",
     "category": "wit",

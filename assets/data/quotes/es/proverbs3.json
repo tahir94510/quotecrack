@@ -24,32 +24,8 @@
   "locale": "es"
  },
  {
-  "id": "es-x503",
-  "text": "Quien quiera celeste, que le cueste.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x504",
-  "text": "Obras son amores, que no buenas razones.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x505",
   "text": "El que no se arriesga, no pasa la mar.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x506",
-  "text": "El que no arriesga, no gana.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -272,24 +248,8 @@
   "locale": "es"
  },
  {
-  "id": "es-x534",
-  "text": "Más vale prevenir que curar, dijo el sabio.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x535",
   "text": "Caras vemos, corazones no sabemos.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x536",
-  "text": "No hay mal que cien años dure, ni cuerpo que lo resista.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -416,22 +376,6 @@
   "locale": "es"
  },
  {
-  "id": "es-x552",
-  "text": "Al mal tiempo, buena cara y mejor talante.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x553",
-  "text": "Quien bien te quiere te hará llorar.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x554",
   "text": "Donde hay patrón no manda marinero.",
   "author": "Refrán español",
@@ -442,14 +386,6 @@
  {
   "id": "es-x555",
   "text": "No hay peor ciego que el que no quiere ver.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x556",
-  "text": "Quien tiene boca se equivoca.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -488,14 +424,6 @@
   "locale": "es"
  },
  {
-  "id": "es-x561",
-  "text": "Cuando una puerta se cierra, otra se abre.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x562",
   "text": "No se puede repicar y andar en la procesión.",
   "author": "Refrán español",
@@ -528,22 +456,6 @@
   "locale": "es"
  },
  {
-  "id": "es-x566",
-  "text": "Quien parte y reparte se queda con la mejor parte.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x567",
-  "text": "El que se fue a Sevilla perdió su silla.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x568",
   "text": "Quien mucho habla mucho yerra.",
   "author": "Refrán español",
@@ -552,56 +464,8 @@
   "locale": "es"
  },
  {
-  "id": "es-x569",
-  "text": "Más vale buena fama que dorada cama.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x570",
   "text": "El movimiento se demuestra andando.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x571",
-  "text": "No dejes camino viejo por sendero nuevo.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x572",
-  "text": "Quien tiene un amigo tiene un tesoro.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x573",
-  "text": "Quien fue a la villa perdió su silla.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x574",
-  "text": "Más vale doblarse que quebrarse.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x575",
-  "text": "No se ganó Zamora en una hora.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -626,38 +490,6 @@
  {
   "id": "es-x578",
   "text": "Cuanto más viejo, más pellejo.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x579",
-  "text": "El que parte y comparte se lleva la mejor parte.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x580",
-  "text": "Quien mucho abarca poco aprieta y nada sujeta.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x581",
-  "text": "Cuando hay hambre no hay pan duro.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x582",
-  "text": "El ojo del amo engorda el caballo.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -720,14 +552,6 @@
   "locale": "es"
  },
  {
-  "id": "es-x590",
-  "text": "El que tiene padrino se bautiza.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x591",
   "text": "No firmes carta que no leas ni bebas agua que no veas.",
   "author": "Refrán español",
@@ -770,14 +594,6 @@
  {
   "id": "es-x596",
   "text": "Quien hace un cesto hace ciento.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x597",
-  "text": "No hay bien ni mal que cien años dure.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -864,14 +680,6 @@
   "locale": "es"
  },
  {
-  "id": "es-x608",
-  "text": "El que tiene hambre con pan sueña.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
   "id": "es-x609",
   "text": "Más vale vergüenza en cara que mancilla en corazón.",
   "author": "Refrán español",
@@ -890,14 +698,6 @@
  {
   "id": "es-x611",
   "text": "De casta le viene al galgo el ser rabilargo.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x612",
-  "text": "El que canta sus males espanta.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",
@@ -946,14 +746,6 @@
  {
   "id": "es-x618",
   "text": "Más vale un por si acaso que un quién pensara.",
-  "author": "Refrán español",
-  "source": "Tradicional",
-  "category": "proverbs",
-  "locale": "es"
- },
- {
-  "id": "es-x619",
-  "text": "Quien tiene arte va por todas partes.",
   "author": "Refrán español",
   "source": "Tradicional",
   "category": "proverbs",

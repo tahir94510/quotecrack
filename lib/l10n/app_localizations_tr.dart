@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,12 +14,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return '$letter harfi, boş';
+    return '$letter ipucu, boş';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return '$letter harfi, cevap $guess';
+    return '$letter ipucu, cevap $guess';
   }
 
   @override
@@ -449,39 +450,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get onbStep1Title => 'Her harf yer değiştirir';
-
-  @override
-  String get onbStep1Body =>
-      'Bir kriptogramda alfabedeki her harf, başka bir harfin yerine geçer. E aslında K olabilir, T aslında A olabilir; ama bu değişim metnin her yerinde tutarlıdır.';
-
-  @override
-  String get onbStep2Title => 'Örüntülerle çöz';
-
-  @override
-  String get onbStep2Body =>
-      'Kısa kelimeler dayanak noktandır: en sık harfler genelde A ve E’dir, VE ile BİR her yerde geçer. Harf sıklığı en büyük yardımcın.';
-
-  @override
-  String get onbStep3Title => 'Dokun, sonra yaz';
-
-  @override
-  String get onbStep3Body =>
-      'Bir şifre harfini seçmek için herhangi bir kutucuğa dokun, sonra klavyeden gerçek harfini seç. Aynı harfler birlikte dolar.';
-
-  @override
-  String get onbNext => 'İleri';
-
-  @override
-  String get onbTryOne => 'Bir tane dene (30 saniye)';
-
-  @override
-  String get onbSkip => 'Atla';
-
-  @override
-  String get onbDone => 'Bitti';
-
-  @override
   String get replayTutorial => 'Eğitimi tekrar oynat';
 
   @override
@@ -698,4 +666,88 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get updateRestartAction => 'Yeniden başlat';
+
+  @override
+  String levelTitle(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String continueToLevel(int level) {
+    return 'Devam: seviye $level';
+  }
+
+  @override
+  String chapterLabel(int chapter) {
+    return 'BÖLÜM $chapter';
+  }
+
+  @override
+  String get challengeLevel => 'Zorlu seviye';
+
+  @override
+  String get playLevel => 'Oyna';
+
+  @override
+  String get coachStart =>
+      'Her çizginin altındaki sayı bir harfin yerini tutar. Eksik harfleri yaz, sözü tamamla.';
+
+  @override
+  String get coachStartLetters =>
+      'Her çizginin altındaki küçük harf, başka bir harfin yerini tutar. Eksik harfleri yaz, sözü tamamla.';
+
+  @override
+  String get coachSame =>
+      'Güzel! Aynı ipucu hep aynı harftir, yani tek tahmin birkaç boşluğu doldurabilir.';
+
+  @override
+  String get coachWrong =>
+      'Bu değil. Kelimenin kalanını oku ve başka bir harf dene.';
+
+  @override
+  String get coachHint => 'Takıldın mı? Ampul senin için bir harf açar.';
+
+  @override
+  String get solveFlawless => 'Hatasız';
+
+  @override
+  String get startingLettersTitle => 'Başlangıç harfleri';
+
+  @override
+  String get startingLettersSubtitle =>
+      'Bulmacalar bazı harfleri açık başlar. Uzman paketi boş kalır.';
+
+  @override
+  String get numberCluesTitle => 'Sayılı ipuçları';
+
+  @override
+  String get numberCluesSubtitle =>
+      'Çizgilerin altında harf yerine sayı göster';
+
+  @override
+  String get instantCheckTitle => 'Harfleri yazarken denetle';
+
+  @override
+  String get instantCheckSubtitle =>
+      'Doğru harfler kilitlenir, yanlışlar kırmızı olur';
+
+  @override
+  String get styleNoticeTitle => 'Oynamanın daha rahat yolu';
+
+  @override
+  String get styleNoticeBody =>
+      'Bulmacalar artık bazı harfler açık, sayılı ipuçları ve anında denetimle başlayabiliyor. İlerlemen aynen kalır, Ayarlar’dan geri dönebilirsin.';
+
+  @override
+  String get styleNoticeTry => 'Dene';
+
+  @override
+  String get styleNoticeKeep => 'Klasik kalsın';
+
+  @override
+  String get shareQuote => 'Bu sözü paylaş';
+
+  @override
+  String get journeyDone =>
+      'Tüm seviyeleri çözdün. Yenileri güncellemelerle gelecek.';
 }
