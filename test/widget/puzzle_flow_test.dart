@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quotecrack/config/app_config.dart';
 import 'package:quotecrack/ui/screens/puzzle_complete_screen.dart';
 import 'package:quotecrack/ui/screens/puzzle_screen.dart';
+import 'package:quotecrack/ui/widgets/hint_sheet.dart';
 import 'package:quotecrack/ui/widgets/puzzle_keyboard.dart';
 
 import '../fakes/test_harness.dart';
@@ -45,7 +47,11 @@ void main() {
     expect(h.progress.stats.totalSolved, 1);
     expect(h.economy.completedCount, 1);
 
-    // The interstitial decision was delegated with the right counter.
+    // Nothing may cover the finished quote; the interstitial decision is only
+    // delegated, with the right counter, once the player moves on.
+    expect(h.ads.interstitialRequests, isEmpty);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
     expect(h.ads.interstitialRequests, [1]);
 
     h.game.stopTimer();
@@ -82,7 +88,6 @@ void main() {
     await tester.pumpAndSettle();
     final tokensAfterFirst = h.economy.tokens;
     expect(h.economy.completedCount, 1);
-    expect(h.ads.interstitialRequests, hasLength(1));
 
     // Replay the same puzzle: stats, tokens, and ads must not move.
     // (Reset the widget tree first — otherwise the Navigator keeps showing
@@ -97,7 +102,9 @@ void main() {
     expect(h.progress.stats.totalSolved, 1);
     expect(h.economy.tokens, tokensAfterFirst);
     expect(h.economy.completedCount, 1);
-    expect(h.ads.interstitialRequests, hasLength(1));
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(h.ads.interstitialRequests, isEmpty);
 
     h.game.stopTimer();
   });
@@ -144,7 +151,7 @@ void main() {
     await tester.pump();
 
     final tokensBefore = h.economy.tokens;
-    await tester.tap(find.textContaining('Reveal letter'));
+    await tester.tap(find.byKey(const ValueKey('hint-letter')));
     await tester.pump();
 
     expect(h.economy.tokens, tokensBefore - 1);
@@ -156,8 +163,9 @@ void main() {
     h.game.stopTimer();
   });
 
-  testWidgets('at zero tokens the hint button shows (0), disables, and the '
-      'rewarded +3 stays available', (tester) async {
+  testWidgets('out of hints: the letter button explains instead of dying', (
+    tester,
+  ) async {
     final h = await Harness.create();
     while (h.economy.tokens > 0) {
       h.economy.spendHintToken();
@@ -167,20 +175,13 @@ void main() {
     await tester.pumpWidget(h.app(const PuzzleScreen()));
     await tester.pump();
 
-    final label = find.text('Reveal letter (0)');
-    expect(label, findsOneWidget);
-    final button = tester.widget<OutlinedButton>(
-      find.ancestor(of: label, matching: find.byType(OutlinedButton)).first,
-    );
-    expect(button.enabled, isFalse);
+    await tester.tap(find.byKey(const ValueKey('hint-letter')));
+    await tester.pumpAndSettle();
 
-    // Tapping the dead button must not reveal anything for free.
-    await tester.tap(label, warnIfMissed: false);
-    await tester.pump();
+    // Nothing opened for free, and the way out is on screen.
     expect(h.game.hintsUsed, 0);
-
-    // The way out is the rewarded ad, which stays visible.
-    expect(find.text('+3'), findsOneWidget);
+    expect(find.byType(HintSheet), findsOneWidget);
+    expect(find.text('Watch a video for +3'), findsOneWidget);
 
     h.game.stopTimer();
   });
@@ -198,7 +199,7 @@ void main() {
     expect(h.game.wordHintCost, 3);
     final tokensBefore = h.economy.tokens;
 
-    await tester.tap(find.textContaining('Reveal word'));
+    await tester.tap(find.byKey(const ValueKey('hint-word')));
     await tester.pump();
 
     expect(h.economy.tokens, tokensBefore - 3);
@@ -208,7 +209,7 @@ void main() {
     h.game.stopTimer();
   });
 
-  testWidgets('word reveal disables when the player cannot afford it', (
+  testWidgets('word reveal never opens letters the player cannot afford', (
     tester,
   ) async {
     final h = await Harness.create();
@@ -221,17 +222,11 @@ void main() {
     await tester.pumpWidget(h.app(const PuzzleScreen()));
     await tester.pump();
 
-    final label = find.textContaining('Reveal word');
-    final button = tester.widget<OutlinedButton>(
-      find.ancestor(of: label, matching: find.byType(OutlinedButton)).first,
-    );
-    expect(button.enabled, isFalse);
-
-    // A dead tap must neither reveal nor charge.
-    await tester.tap(label, warnIfMissed: false);
-    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('hint-word')));
+    await tester.pumpAndSettle();
     expect(h.game.hintsUsed, 0);
     expect(h.economy.tokens, 2);
+    expect(find.byType(HintSheet), findsOneWidget);
 
     h.game.stopTimer();
   });
@@ -261,7 +256,7 @@ void main() {
       h.economy.spendHintToken();
       expect(h.economy.tokens, 0);
 
-      await tester.tap(find.textContaining('Reveal letter'));
+      await tester.tap(find.byKey(const ValueKey('hint-letter')));
       await tester.pump();
 
       // The tap-time re-check must have bailed before any mutation.
@@ -274,38 +269,31 @@ void main() {
     },
   );
 
-  testWidgets('rewarded +3 greys out when no ad is available (offline), and '
-      'grants nothing when tapped', (tester) async {
+  testWidgets('offline the video button says so and grants nothing', (
+    tester,
+  ) async {
     final h = await Harness.create();
-    // Offline / no fill: no rewarded ad is loaded.
-    h.ads.rewardedAvailableNotifier.value = false;
+    h.ads.rewardedAvailableNotifier.value = false; // no ad could load
     h.game.start(shortQuote, daily: false);
 
     await tester.pumpWidget(h.app(const PuzzleScreen()));
     await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('hint-more')));
+    await tester.pumpAndSettle();
 
-    // The button is still shown, but disabled — never a free hint offline.
-    final label = find.text('+3');
-    expect(label, findsOneWidget);
-    OutlinedButton rewardedButton() => tester.widget<OutlinedButton>(
-      find.ancestor(of: label, matching: find.byType(OutlinedButton)).first,
-    );
-    expect(rewardedButton().enabled, isFalse);
-
-    final tokensBefore = h.economy.tokens;
-    await tester.tap(label, warnIfMissed: false);
+    final before = h.economy.tokens;
+    await tester.tap(find.text('No video is ready right now'));
     await tester.pump();
-    expect(h.ads.rewardedShown, 0); // no ad shown
-    expect(h.economy.tokens, tokensBefore); // no tokens granted
+    expect(h.ads.rewardedShown, 0);
+    expect(h.economy.tokens, before);
 
-    // Once an ad loads, the button enables and a watch grants the reward.
+    // Once an ad loads, the same button turns live.
     h.ads.rewardedAvailableNotifier.value = true;
     await tester.pump();
-    expect(rewardedButton().enabled, isTrue);
-    await tester.tap(label);
+    await tester.tap(find.text('Watch a video for +3'));
     await tester.pump();
     expect(h.ads.rewardedShown, 1);
-    expect(h.economy.tokens, tokensBefore + 3);
+    expect(h.economy.tokens, before + AppConfig.tokensPerRewardedAd);
 
     h.game.stopTimer();
   });

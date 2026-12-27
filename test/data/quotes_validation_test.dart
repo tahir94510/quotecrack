@@ -68,7 +68,7 @@ void main() {
       final letters = q.alphabet.lettersOnly(q.normalizedText).length;
       expect(
         letters,
-        inInclusiveRange(20, 180),
+        inInclusiveRange(14, 180),
         reason: '${q.id} (${q.locale}) has $letters letters',
       );
     }

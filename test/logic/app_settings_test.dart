@@ -121,8 +121,8 @@ void main() {
 
     await controller.setLanguage('tr');
     await controller.setReminder(enabled: true);
-    expect(notifications.scheduledTitle, 'Günlük şifren hazır');
-    expect(notifications.scheduledBody, contains('Serini canlı tut'));
+    expect(notifications.scheduledTitle, 'Günün bulmacası hazır');
+    expect(notifications.scheduledBody, contains('bir güzel söz'));
 
     await controller.setLanguage('en');
     await controller.setReminder(enabled: true);

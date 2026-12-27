@@ -168,6 +168,8 @@ void main() {
     h.game.stopTimer();
     Navigator.of(t.element(find.byType(PuzzleScreen))).pop();
     await settle(t);
+    NavigatorState nav() =>
+        t.state<NavigatorState>(find.byType(Navigator).first);
     for (final (icon, name) in [
       (Icons.grid_view_rounded, '13-packs'),
       (Icons.insights_outlined, '14-stats'),
@@ -175,8 +177,11 @@ void main() {
       (Icons.settings_outlined, '16-settings'),
       (Icons.workspace_premium_outlined, '17-premium'),
     ]) {
+      // Back to the top first: the list only builds what is near the view.
+      await t.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+      await settle(t);
       await t.scrollUntilVisible(
-        find.byIcon(icon).first,
+        find.byIcon(icon),
         120,
         scrollable: find.byType(Scrollable).first,
       );
@@ -187,10 +192,10 @@ void main() {
         await t.tap(find.byType(BookCover).first);
         await settle(t);
         await snap(t, '13b-pack');
-        await t.pageBack();
+        nav().pop();
         await settle(t);
       }
-      await t.pageBack();
+      nav().pop();
       await settle(t);
     }
   });

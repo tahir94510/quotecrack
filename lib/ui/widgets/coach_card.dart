@@ -19,8 +19,9 @@ class CoachCard extends StatelessWidget {
     if (level == null || level > 2 || game.completed || game.reviewingSolved) {
       return false;
     }
-    // Level 2 only introduces the hint button, before the first move.
-    return level == 1 || !_hasPlayed(game);
+    // Level 2 only introduces the helpers. The card stays for the whole level,
+    // so the board never jumps under the player's finger.
+    return true;
   }
 
   static bool _hasPlayed(GameController game) {

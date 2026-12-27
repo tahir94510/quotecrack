@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -37,6 +39,7 @@ class LetterCell extends StatelessWidget {
     this.recent = false,
     this.lastTyped = false,
     this.width = 26,
+    this.order = 0,
   }) : clue = clue ?? cipherLetter;
 
   final String cipherLetter;
@@ -70,6 +73,10 @@ class LetterCell extends StatelessWidget {
   final bool lastTyped;
   final VoidCallback? onTap;
   final double width;
+
+  /// Position on the board; staggers the bounce so copies of a letter light up
+  /// one after the other instead of all at once.
+  final int order;
 
   @override
   Widget build(BuildContext context) {
@@ -185,14 +192,25 @@ class LetterCell extends StatelessWidget {
                       switchInCurve: Curves.easeOutBack,
                       transitionBuilder: (child, animation) =>
                           ScaleTransition(scale: animation, child: child),
-                      child: Text(
-                        guess ?? '',
+                      child: _Hop(
                         key: ValueKey(guess),
-                        style: TextStyle(
-                          fontSize: width * 0.62,
-                          fontWeight: FontWeight.w700,
-                          color: guessColor,
-                          height: 1,
+                        hop: state == CellState.solved
+                            ? _HopKind.solve
+                            : recent
+                            ? _HopKind.lock
+                            : null,
+                        delay: state == CellState.solved
+                            ? 0
+                            : (order % 16) * 22,
+                        height: width * 0.3,
+                        child: Text(
+                          guess ?? '',
+                          style: TextStyle(
+                            fontSize: width * 0.62,
+                            fontWeight: FontWeight.w700,
+                            color: guessColor,
+                            height: 1,
+                          ),
                         ),
                       ),
                     ),
@@ -240,6 +258,82 @@ class LetterCell extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+enum _HopKind { lock, solve }
+
+/// Lets a letter hop once when it locks and once more in the solve wave, like
+/// type being pressed into place. Nothing moves when the system asks for less
+/// motion, and the hop never changes the layout.
+class _Hop extends StatefulWidget {
+  const _Hop({
+    super.key,
+    required this.hop,
+    required this.delay,
+    required this.height,
+    required this.child,
+  });
+
+  final _HopKind? hop;
+  final int delay;
+  final double height;
+  final Widget child;
+
+  @override
+  State<_Hop> createState() => _HopState();
+}
+
+class _HopState extends State<_Hop> with SingleTickerProviderStateMixin {
+  AnimationController? _c;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_c == null && widget.hop == _HopKind.lock) _start();
+  }
+
+  @override
+  void didUpdateWidget(_Hop old) {
+    super.didUpdateWidget(old);
+    if (widget.hop != null && widget.hop != old.hop) _start();
+  }
+
+  void _start() {
+    if (MediaQuery.of(context).disableAnimations) return;
+    const move = 380;
+    final total = move + widget.delay;
+    final c = _c ??= AnimationController(vsync: this);
+    c.duration = Duration(milliseconds: total);
+    c.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _c?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _c;
+    if (c == null) return widget.child;
+    return AnimatedBuilder(
+      animation: c,
+      child: widget.child,
+      builder: (context, child) {
+        final total = c.duration!.inMilliseconds;
+        final t = ((c.value * total - widget.delay) / 380).clamp(0.0, 1.0);
+        // Up fast, down soft, with one small second bounce.
+        final y = t < .6
+            ? math.sin(t / .6 * math.pi)
+            : .22 * math.sin((t - .6) / .4 * math.pi);
+        return Transform.translate(
+          offset: Offset(0, -widget.height * y),
+          child: child,
+        );
+      },
     );
   }
 }

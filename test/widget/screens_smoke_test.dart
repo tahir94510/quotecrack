@@ -7,7 +7,7 @@ import 'package:quotecrack/models/app_settings.dart';
 import 'package:quotecrack/models/quote.dart';
 import 'package:quotecrack/ui/screens/achievements_screen.dart';
 import 'package:quotecrack/ui/screens/home_screen.dart';
-import 'package:quotecrack/ui/screens/onboarding_screen.dart';
+import 'package:quotecrack/ui/screens/first_run_screen.dart';
 import 'package:quotecrack/ui/screens/pack_detail_screen.dart';
 import 'package:quotecrack/ui/screens/packs_screen.dart';
 import 'package:quotecrack/ui/screens/paywall_screen.dart';
@@ -46,11 +46,11 @@ void main() {
     await tester.pump();
 
     expect(find.text('Quotecrack'), findsOneWidget);
-    expect(find.text('DAILY PUZZLE'), findsOneWidget);
-    expect(find.text('Puzzle packs'), findsOneWidget);
+    expect(find.text('Level 1'), findsOneWidget);
 
     // Menu tiles below the fold exist once scrolled into view (lazy list).
-    for (final title in ['Statistics', 'Achievements', 'Go Premium']) {
+    // Premium is not mentioned to someone who has not finished a puzzle yet.
+    for (final title in ['Puzzle\npacks', 'Statistics', 'Achievements']) {
       await tester.scrollUntilVisible(find.text(title), 150);
       expect(find.text(title), findsOneWidget);
     }
@@ -58,8 +58,10 @@ void main() {
     // Scroll back up to reach the daily card's button again.
     await tester.drag(find.byType(ListView), const Offset(0, 800));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Play').last);
+    await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Play now'));
+    await tester.tap(find.text('Play').last);
     await tester.pumpAndSettle();
     expect(find.byType(PuzzleScreen), findsOneWidget);
     expect(h.game.isDaily, isTrue);
@@ -82,15 +84,15 @@ void main() {
     await tester.pump();
 
     for (final title in [
-      'Beginner',
-      'Casual',
-      'Skilled',
-      'Expert',
       'Proverbs',
       'Wisdom',
       'Wit',
       'Literature',
       'Classics',
+      'Beginner',
+      'Casual',
+      'Skilled',
+      'Expert',
     ]) {
       await tester.scrollUntilVisible(find.text(title), 150);
       expect(find.text(title), findsOneWidget, reason: 'pack "$title" missing');
@@ -100,7 +102,7 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, 2000));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Beginner'));
+    await tester.tap(find.text('Proverbs'));
     await tester.pumpAndSettle();
     expect(find.byType(PackDetailScreen), findsOneWidget);
 
@@ -108,7 +110,7 @@ void main() {
     await tester.tap(find.text('1').first);
     await tester.pumpAndSettle();
     expect(find.byType(PuzzleScreen), findsOneWidget);
-    expect(h.game.originPackId, 'beginner');
+    expect(h.game.originPackId, 'proverbs');
 
     h.game.stopTimer();
   });
@@ -153,12 +155,12 @@ void main() {
     expect(find.text('Daily activity'), findsOneWidget);
     // First run: the friendly empty-state banner shows so the all-zero
     // grid never reads as broken.
-    expect(find.textContaining('start your stats'), findsOneWidget);
+    expect(find.textContaining('your story starts here'), findsOneWidget);
 
     await tester.pumpWidget(h.app(const AchievementsScreen()));
     await tester.pump();
     expect(find.textContaining('Achievements (0/'), findsOneWidget);
-    expect(find.text('First Crack'), findsOneWidget);
+    expect(find.text('First crack'), findsOneWidget);
   });
 
   testWidgets('stats empty-state banner disappears after the first solve', (
@@ -173,7 +175,7 @@ void main() {
     );
     await tester.pumpWidget(h.app(const StatsScreen()));
     await tester.pump();
-    expect(find.textContaining('start your stats'), findsNothing);
+    expect(find.textContaining('your story starts here'), findsNothing);
     expect(find.text('Puzzles solved'), findsOneWidget);
   });
 
@@ -202,6 +204,17 @@ void main() {
 
     // The labelled theme grid made Appearance taller, so the gameplay
     // toggles start below the 600dp test viewport — scroll to each first.
+    // "Error checking" belongs to the classic mode: it only appears once
+    // instant checking is off.
+    expect(find.text('Error checking'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Check letters as you type'),
+      150,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Check letters as you type'));
+    await tester.pumpAndSettle();
+    expect(settings.instantCheck, isFalse);
     await tester.scrollUntilVisible(find.text('Error checking'), 150);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Error checking'));
@@ -268,6 +281,8 @@ void main() {
     await tester.pump();
 
     await tester.scrollUntilVisible(find.text('Remind me daily'), 200);
+    await tester.ensureVisible(find.text('Remind me daily'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Remind me daily'));
     await tester.pumpAndSettle();
 
@@ -288,43 +303,26 @@ void main() {
     expect(h.notifications.openSettingsCalls, 1);
   });
 
-  testWidgets('onboarding walks through and starts the tutorial puzzle', (
+  testWidgets('first run plays the tutorial quote and leads on to level 2', (
     tester,
   ) async {
     final h = await Harness.create(quotes: realQuotes);
-    await tester.pumpWidget(h.app(const OnboardingScreen()));
-    await tester.pump();
-
-    expect(find.text('Every letter is swapped'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Next'));
+    await tester.pumpWidget(h.app(const FirstRunScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Try one (30 seconds)'));
-    await tester.pumpAndSettle();
-
-    expect(h.settings.settings.onboardingDone, isTrue);
-    expect(find.byType(PuzzleScreen), findsOneWidget);
     expect(h.game.session!.quote.id, 'tutorial-en');
+    final s = h.game.session!;
+    for (final c in s.cipherLetters.difference(s.given).toList()) {
+      h.game.selectIndex(s.cipherText.indexOf(c));
+      h.game.enterGuess(s.cipher.decryptLetter(c));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Continue: level 2'), findsOneWidget);
 
-    // Home was placed under the puzzle (no animated flash): backing out of
-    // the tutorial lands on it, not on a dead end.
+    await tester.tap(find.text('Continue: level 2'));
+    await tester.pumpAndSettle();
+    expect(h.game.level, 2);
+    expect(find.byType(PuzzleScreen), findsOneWidget);
     h.game.stopTimer();
-    await tester.tap(find.byIcon(Icons.arrow_back));
-    await tester.pumpAndSettle();
-    expect(find.byType(HomeScreen), findsOneWidget);
-  });
-
-  testWidgets('onboarding skip lands on home', (tester) async {
-    final h = await Harness.create(quotes: realQuotes);
-    await tester.pumpWidget(h.app(const OnboardingScreen()));
-    await tester.pump();
-
-    await tester.tap(find.text('Skip'));
-    await tester.pumpAndSettle();
-
-    expect(h.settings.settings.onboardingDone, isTrue);
-    expect(find.byType(HomeScreen), findsOneWidget);
   });
 }

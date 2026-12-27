@@ -13,12 +13,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String a11yLetterCellEmpty(String letter) {
-    return 'Hinweis $letter, leer';
+    return 'Zeichen $letter, leer';
   }
 
   @override
   String a11yLetterCellFilled(String letter, String guess) {
-    return 'Hinweis $letter, Antwort $guess';
+    return 'Zeichen $letter, Antwort $guess';
   }
 
   @override
@@ -106,8 +106,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get showTimerTitle => 'Timer anzeigen';
 
   @override
-  String get showTimerSubtitle =>
-      'Für ein ganz entspanntes Erlebnis ausschalten';
+  String get showTimerSubtitle => 'Ausgeschaltet zählt niemand mit';
 
   @override
   String get hapticsTitle => 'Haptisches Feedback';
@@ -119,7 +118,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get soundEffectsTitle => 'Soundeffekte';
 
   @override
-  String get soundEffectsSubtitle => 'Sanfte Tastentöne und feine Klänge';
+  String get soundEffectsSubtitle => 'Töne von einem echten Flügel';
 
   @override
   String get effectsVolume => 'Effektlautstärke';
@@ -128,7 +127,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get musicTitle => 'Musik';
 
   @override
-  String get musicSubtitle => 'Ruhige Hintergrundmusik beim Spielen';
+  String get musicSubtitle => 'Bach, Schubert und Pachelbel, ganz leise';
 
   @override
   String get musicVolume => 'Musiklautstärke';
@@ -158,7 +157,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goPremiumSubtitle =>
-      'Keine Werbung, unbegrenzte Hinweise, Bonus-Pakete';
+      'Keine Werbung, unbegrenzte Tipps, Bonus-Pakete';
 
   @override
   String get restorePurchases => 'Käufe wiederherstellen';
@@ -192,11 +191,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeDailyLabel => 'TÄGLICHES RÄTSEL';
 
   @override
-  String get homeDailySolved => 'Gelöst! Komm morgen für ein neues wieder.';
+  String get homeDailySolved =>
+      'Für heute geschafft. Morgen gibt es ein neues.';
 
   @override
   String homeDailyAwaits(String author) {
-    return 'Ein Geheimtext von $author wartet auf dich.';
+    return 'Heute: ein Satz von $author';
   }
 
   @override
@@ -241,7 +241,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goPremiumSubtitleHome =>
-      'Werbefrei · unbegrenzte Hinweise · Bonus-Pakete';
+      'Werbefrei · unbegrenzte Tipps · Bonus-Pakete';
 
   @override
   String get musicToggleTooltip => 'Musik an/aus';
@@ -253,7 +253,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallTitle => 'Quotecrack Premium';
 
   @override
-  String get paywallHeadline => 'Löse ohne Grenzen';
+  String get paywallHeadline => 'Die ganze Bibliothek, ohne Unterbrechung';
 
   @override
   String get paywallSubhead => 'Einmal kaufen. Für immer deins. Kein Abo.';
@@ -263,21 +263,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallNoAdsBody =>
-      'Alle Banner und Vollbild-Anzeigen verschwinden';
+      'Nicht zwischen Leveln, nicht auf der Startseite, nirgends';
 
   @override
-  String get paywallHintsTitle => 'Unbegrenzte Hinweise';
+  String get paywallHintsTitle => 'Unbegrenzte Tipps';
 
   @override
   String get paywallHintsBody =>
-      'Deck einen Buchstaben oder ein ganzes Wort auf, wann immer du feststeckst';
+      'Deck jederzeit einen Buchstaben oder ein ganzes Wort auf';
 
   @override
-  String get paywallPacksTitle => 'Exklusive Bonus-Pakete';
+  String get paywallPacksTitle => 'Zwei weitere Bücher';
 
   @override
   String get paywallPacksBody =>
-      'Ein exklusives Klassiker-Paket mit zeitlosen Stimmen, und mehr ist unterwegs';
+      'Klassiker und Herz & Mut, nur in diesem Regal';
 
   @override
   String get paywallSupportTitle => 'Unterstütze das Spiel';
@@ -307,7 +307,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumUnlockedBody =>
-      'Keine Werbung mehr und unbegrenzte Hinweise. Danke, dass du Quotecrack unterstützt!';
+      'Keine Werbung mehr und unbegrenzte Tipps. Danke, dass du Quotecrack unterstützt!';
 
   @override
   String get premiumContinue => 'Losspielen';
@@ -330,9 +330,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Hinweise',
-      one: '1 Hinweis',
-      zero: 'Keine Hinweise',
+      other: '$count Tipps',
+      one: '1 Tipp',
+      zero: 'Ohne Tipp',
     );
     return '$_temp0';
   }
@@ -373,7 +373,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reminderNudgeBody =>
-      'Ein sanfter Hinweis pro Tag, damit dir das morgige Rätsel nie entgeht. Die Uhrzeit kannst du in den Einstellungen ändern.';
+      'Eine ruhige Erinnerung am Tag, zu deiner Uhrzeit. Abschalten geht jederzeit.';
 
   @override
   String get reminderNudgeNo => 'Jetzt nicht';
@@ -383,14 +383,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get packsDifficultyHint =>
-      'Überraschend, aber wahr: Kürzere Zitate sind die schwersten. Weniger Buchstaben bedeuten weniger Anhaltspunkte.';
+      'Schwer sind die kurzen: Weniger Buchstaben geben weniger Halt.';
 
   @override
-  String get packsSectionThemed => 'Themen';
+  String get packsSectionThemed => 'Sammlungen';
 
   @override
   String get statsFirstRun =>
-      'Löse das heutige Rätsel, um deine Statistik und Serie zu starten.';
+      'Löse das heutige Rätsel, dann beginnt hier deine Geschichte.';
 
   @override
   String get statPuzzlesSolved => 'Gelöste Rätsel';
@@ -405,7 +405,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statFastestSolve => 'Schnellste Lösung';
 
   @override
-  String get statNoHintSolves => 'Ohne Hinweise';
+  String get statNoHintSolves => 'Ohne Tipp';
 
   @override
   String get statDailiesSolved => 'Gelöste Tagesrätsel';
@@ -419,7 +419,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get puzzleAlreadySolved => 'Das hast du schon geknackt.';
+  String get puzzleAlreadySolved => 'Das hast du schon gelöst.';
 
   @override
   String get showSolution => 'Lösung anzeigen';
@@ -451,11 +451,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get replayTutorial => 'Tutorial wiederholen';
 
   @override
-  String get notificationDailyTitle => 'Dein Tagesrätsel ist bereit';
+  String get notificationDailyTitle => 'Das Tagesrätsel ist da';
 
   @override
-  String get notificationDailyBody =>
-      'Ein neues Zitat wartet darauf, entschlüsselt zu werden. Halte deine Serie am Leben!';
+  String get notificationDailyBody => 'Zwei ruhige Minuten und ein guter Satz.';
 
   @override
   String shareSolvedIn(String time) {
@@ -466,69 +465,67 @@ class AppLocalizationsDe extends AppLocalizations {
   String get packTitleBeginner => 'Anfänger';
 
   @override
-  String get packTaglineBeginner => 'Lange Zitate, sanfte Chiffren';
+  String get packTaglineBeginner => 'Lange Zitate, viele Anhaltspunkte';
 
   @override
   String get packTitleCasual => 'Locker';
 
   @override
-  String get packTaglineCasual => 'Eine angenehme Herausforderung';
+  String get packTaglineCasual => 'Zum Nachdenken, nicht zum Verzweifeln';
 
   @override
   String get packTitleSkilled => 'Geübt';
 
   @override
-  String get packTaglineSkilled => 'Für geübte Entschlüssler';
+  String get packTaglineSkilled => 'Weniger Buchstaben, bessere Ideen';
 
   @override
   String get packTitleExpert => 'Experte';
 
   @override
-  String get packTaglineExpert => 'Kurz, scharf, gnadenlos';
+  String get packTaglineExpert => 'Ein leeres Blatt und sonst nichts';
 
   @override
   String get packTitleShortSweet => 'Kurz & Knackig';
 
   @override
-  String get packTaglineShortSweet =>
-      'Kleine Zitate für einen schnellen Erfolg';
+  String get packTaglineShortSweet => 'Ein Zitat, bis der Kaffee durch ist';
 
   @override
   String get packTitleProverbs => 'Sprichwörter';
 
   @override
-  String get packTaglineProverbs => 'Volksweisheit aus aller Welt';
+  String get packTaglineProverbs => 'Weisheiten, die von Mund zu Mund gehen';
 
   @override
   String get packTitleWisdom => 'Weisheit';
 
   @override
-  String get packTaglineWisdom => 'Denker und Staatsmänner';
+  String get packTaglineWisdom => 'Menschen, die weiter dachten';
 
   @override
   String get packTitleLiterature => 'Literatur';
 
   @override
-  String get packTaglineLiterature => 'Zeilen aus großen Büchern';
+  String get packTaglineLiterature => 'Zeilen, die man zweimal liest';
 
   @override
   String get packTitleWit => 'Witz';
 
   @override
-  String get packTaglineWit => 'Scharfzüngig und schlagfertig';
+  String get packTaglineWit => 'Spitze Zungen, schnelle Antworten';
 
   @override
   String get packTitleClassics => 'Klassiker';
 
   @override
-  String get packTaglineClassics => 'Zeitlose Stimmen, handverlesen';
+  String get packTaglineClassics => 'Stimmen, die man kennen sollte';
 
   @override
   String get packTitleInspire => 'Herz & Mut';
 
   @override
-  String get packTaglineInspire =>
-      'Sprichwörter über Liebe, Freundschaft und Ausdauer';
+  String get packTaglineInspire => 'Für Liebe, Freundschaft und schwere Tage';
 
   @override
   String get achDescFirst => 'Löse dein erstes Kryptogramm';
@@ -545,7 +542,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String achDescNoHints(int count) {
-    return 'Löse $count Rätsel ohne Hinweise';
+    return 'Löse $count Rätsel ohne Tipp';
   }
 
   @override
@@ -559,22 +556,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get achTitleFirstSolve => 'Erster Knacker';
+  String get achTitleFirstSolve => 'Der erste Code';
 
   @override
-  String get achTitleSolve10 => 'Entschlüssler-Lehrling';
+  String get achTitleSolve10 => 'Lehrling';
 
   @override
   String get achTitleSolve25 => 'Codeknacker';
 
   @override
-  String get achTitleSolve50 => 'Chiffren-Spürhund';
+  String get achTitleSolve50 => 'Spürnase';
 
   @override
   String get achTitleSolve100 => 'Zenturio';
 
   @override
-  String get achTitleSolve250 => 'Meister-Kryptologe';
+  String get achTitleSolve250 => 'Meister';
 
   @override
   String get achTitleSolve500 => 'Großmeister';
@@ -586,16 +583,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get achTitleStreak7 => 'Eine ganze Woche';
 
   @override
-  String get achTitleStreak14 => 'Zwei Wochen Fokus';
+  String get achTitleStreak14 => 'Zwei Wochen am Stück';
 
   @override
-  String get achTitleStreak30 => 'Monatliche Hingabe';
+  String get achTitleStreak30 => 'Einen Monat lang';
 
   @override
   String get achTitleStreak100 => 'Unzerbrechlich';
 
   @override
-  String get achTitleStreak365 => 'Ganzjahres-Entschlüssler';
+  String get achTitleStreak365 => 'Ein ganzes Jahr';
 
   @override
   String get achTitleNoHints10 => 'Purist';
@@ -607,7 +604,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get achTitleNoHints50 => 'Eiserner Wille';
 
   @override
-  String get achTitleNoHints100 => 'Geist ohne Hilfe';
+  String get achTitleNoHints100 => 'Hundert aus eigener Kraft';
 
   @override
   String get achTitleSpeed30 => 'Im Handumdrehen';
@@ -638,12 +635,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get badgeNew => 'NEU';
 
   @override
-  String get updateDownloadingBody =>
-      'Update wird im Hintergrund heruntergeladen …';
+  String get updateDownloadingBody => 'Update wird im Hintergrund geladen…';
 
   @override
   String get updateReadyBody =>
-      'Update heruntergeladen – starte Quotecrack neu, um es anzuwenden.';
+      'Update geladen. Starte Quotecrack neu, um es zu verwenden.';
 
   @override
   String get updateRestartAction => 'Neu starten';
@@ -671,23 +667,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get coachStart =>
-      'Die Zahl unter jedem Strich steht für einen Buchstaben. Tippe die fehlenden Buchstaben ein und vervollständige den Spruch.';
+      'Jede Zahl steht für einen Buchstaben. Ergänze die fehlenden.';
 
   @override
   String get coachStartLetters =>
-      'Der kleine Buchstabe unter jedem Strich steht für einen anderen. Tippe die fehlenden Buchstaben ein und vervollständige den Spruch.';
+      'Jeder kleine Buchstabe steht für einen anderen. Ergänze die fehlenden.';
 
   @override
   String get coachSame =>
-      'Gut! Derselbe Hinweis ist immer derselbe Buchstabe, ein Treffer kann also mehrere Lücken füllen.';
+      'Gut! Ein richtiger Buchstabe füllt alle passenden Lücken auf einmal.';
 
   @override
   String get coachWrong =>
-      'Der ist es nicht. Lies den Rest des Wortes und probiere einen anderen Buchstaben.';
+      'Der passt nicht. Lies das ganze Wort und probier einen anderen.';
 
   @override
   String get coachHint =>
-      'Kommst du nicht weiter? Die Glühbirne deckt einen Buchstaben auf.';
+      'Hängst du fest? „Wo?“ zeigt dir gratis ein leichtes Wort, die Glühbirne deckt einen Buchstaben auf.';
 
   @override
   String get solveFlawless => 'Fehlerfrei';
@@ -700,11 +696,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Rätsel beginnen mit einigen Buchstaben. Experte bleibt leer.';
 
   @override
-  String get numberCluesTitle => 'Zahlen als Hinweise';
+  String get numberCluesTitle => 'Zahlen unter den Strichen';
 
   @override
-  String get numberCluesSubtitle =>
-      'Zahlen statt Buchstaben unter den Strichen zeigen';
+  String get numberCluesSubtitle => 'Aus: Buchstaben, wie in der Zeitung';
 
   @override
   String get instantCheckTitle => 'Beim Tippen prüfen';
@@ -717,7 +712,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get styleNoticeBody =>
-      'Rätsel können jetzt mit einigen Buchstaben, Zahlenhinweisen und sofortiger Prüfung beginnen. Dein Fortschritt bleibt, und in den Einstellungen kannst du zurückwechseln.';
+      'Rätsel können jetzt mit ein paar Buchstaben, Zahlen unter den Strichen und sofortiger Prüfung starten. Dein Fortschritt bleibt, und in den Einstellungen geht es zurück zum Klassiker.';
 
   @override
   String get styleNoticeTry => 'Ausprobieren';

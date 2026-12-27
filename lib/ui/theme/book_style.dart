@@ -68,7 +68,7 @@ class BookStyle {
       Color(0xFF1E6A73),
       Color(0xFF134A51),
       _bone,
-      Ornament.quotes,
+      Ornament.motley,
     ),
     'literature': BookStyle(
       Color(0xFF1F4A3F),
@@ -118,7 +118,7 @@ enum Ornament {
   petals,
   kilim,
   stars,
-  quotes,
+  motley,
   fleuron,
   laurel,
   hearts,
@@ -338,16 +338,27 @@ class BookCoverPainter extends CustomPainter {
         star(const Offset(-.08, -.04), .24);
         star(const Offset(.24, .22), .09);
         c.drawCircle(const Offset(.22, -.24), .022, p);
-      case Ornament.quotes:
-        for (final dx in [-.15, .13]) {
-          c.drawPath(
-            Path()
-              ..addOval(Rect.fromCircle(center: Offset(dx, .08), radius: .1))
-              ..moveTo(dx - .1, .08)
-              ..quadraticBezierTo(dx - .12, -.14, dx + .08, -.22),
-            p,
-          );
-        }
+      case Ornament.motley:
+        // Harlequin lattice with a bell at every crossing.
+        c.drawPath(
+          Path()
+            ..moveTo(0, -.46)
+            ..lineTo(.25, 0)
+            ..lineTo(0, .46)
+            ..lineTo(-.25, 0)
+            ..close(),
+          p,
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(0, -.24)
+            ..lineTo(.13, 0)
+            ..lineTo(0, .24)
+            ..lineTo(-.13, 0)
+            ..close(),
+          p,
+        );
+        c.drawCircle(const Offset(.5, 0), .06, p);
       case Ornament.fleuron:
         for (final s in [1.0, -1.0]) {
           c.drawPath(

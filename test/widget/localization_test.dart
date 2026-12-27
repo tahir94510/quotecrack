@@ -58,11 +58,12 @@ void main() {
       h.app(const HomeScreen(), locale: const Locale('tr')),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Seviye 1'), findsOneWidget); // Level 1
 
-    expect(find.text('Hemen oyna'), findsOneWidget); // Play now
-    expect(find.text('Bulmaca paketleri'), findsOneWidget); // Puzzle packs
+    await tester.scrollUntilVisible(find.text('İstatistikler'), 150);
+    expect(find.text('Bulmaca\npaketleri'), findsOneWidget); // Puzzle packs
     expect(find.text('İstatistikler'), findsOneWidget); // Statistics
-    expect(find.text('Play now'), findsNothing);
+    expect(find.text('Level 1'), findsNothing);
   });
 
   testWidgets('Achievements render localized names/descriptions in Turkish', (
@@ -74,7 +75,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('İlk Kırış'), findsOneWidget); // First Crack
+    expect(find.text('İlk şifre'), findsOneWidget); // First Crack
     expect(find.text('İlk kriptogramını çöz'), findsOneWidget); // description
     expect(find.text('First Crack'), findsNothing);
   });

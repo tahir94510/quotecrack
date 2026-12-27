@@ -288,7 +288,7 @@ abstract class AppLocalizations {
   /// No description provided for @showTimerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Turn off for a fully zen experience'**
+  /// **'Turn it off and nobody is counting'**
   String get showTimerSubtitle;
 
   /// No description provided for @hapticsTitle.
@@ -312,7 +312,7 @@ abstract class AppLocalizations {
   /// No description provided for @soundEffectsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Soft key taps and gentle chimes'**
+  /// **'Notes from a real piano'**
   String get soundEffectsSubtitle;
 
   /// No description provided for @effectsVolume.
@@ -330,7 +330,7 @@ abstract class AppLocalizations {
   /// No description provided for @musicSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Calm ambient loop while you play'**
+  /// **'Bach, Schubert and Pachelbel, played softly'**
   String get musicSubtitle;
 
   /// No description provided for @musicVolume.
@@ -450,13 +450,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailySolved.
   ///
   /// In en, this message translates to:
-  /// **'Solved! Come back tomorrow for a new one.'**
+  /// **'Done for today. A new one opens tomorrow.'**
   String get homeDailySolved;
 
   /// No description provided for @homeDailyAwaits.
   ///
   /// In en, this message translates to:
-  /// **'A cipher by {author} awaits.'**
+  /// **'Today: a line by {author}'**
   String homeDailyAwaits(String author);
 
   /// Shown as a snackbar when the player presses the system back button once on the home screen; a second press within ~2s exits the app.
@@ -558,7 +558,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Solve without limits'**
+  /// **'The whole library, no interruptions'**
   String get paywallHeadline;
 
   /// No description provided for @paywallSubhead.
@@ -576,7 +576,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallNoAdsBody.
   ///
   /// In en, this message translates to:
-  /// **'Every banner and full-screen ad, gone'**
+  /// **'Not between levels, not on Home, not anywhere'**
   String get paywallNoAdsBody;
 
   /// No description provided for @paywallHintsTitle.
@@ -588,19 +588,19 @@ abstract class AppLocalizations {
   /// No description provided for @paywallHintsBody.
   ///
   /// In en, this message translates to:
-  /// **'Reveal a letter or a whole word whenever you\'re stuck'**
+  /// **'Open a letter or a whole word whenever you like'**
   String get paywallHintsBody;
 
   /// No description provided for @paywallPacksTitle.
   ///
   /// In en, this message translates to:
-  /// **'Exclusive bonus packs'**
+  /// **'Two extra books'**
   String get paywallPacksTitle;
 
   /// No description provided for @paywallPacksBody.
   ///
   /// In en, this message translates to:
-  /// **'An exclusive Classics pack of timeless voices, with more on the way'**
+  /// **'Classics and Heart & Courage, only on this shelf'**
   String get paywallPacksBody;
 
   /// No description provided for @paywallSupportTitle.
@@ -732,7 +732,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderNudgeBody.
   ///
   /// In en, this message translates to:
-  /// **'One gentle nudge a day, so tomorrow\'s puzzle never slips by. You can change the time in Settings.'**
+  /// **'One quiet reminder a day, at a time you choose. You can turn it off whenever you like.'**
   String get reminderNudgeBody;
 
   /// No description provided for @reminderNudgeNo.
@@ -750,19 +750,19 @@ abstract class AppLocalizations {
   /// No description provided for @packsDifficultyHint.
   ///
   /// In en, this message translates to:
-  /// **'Counterintuitive but true: shorter quotes are the hardest. Fewer letters mean fewer clues to work from.'**
+  /// **'Short quotes are the hard ones: fewer letters give you less to go on.'**
   String get packsDifficultyHint;
 
   /// No description provided for @packsSectionThemed.
   ///
   /// In en, this message translates to:
-  /// **'Themed'**
+  /// **'Collections'**
   String get packsSectionThemed;
 
   /// No description provided for @statsFirstRun.
   ///
   /// In en, this message translates to:
-  /// **'Crack today\'s cipher to start your stats and streak.'**
+  /// **'Solve today’s puzzle and your story starts here.'**
   String get statsFirstRun;
 
   /// No description provided for @statPuzzlesSolved.
@@ -816,7 +816,7 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleAlreadySolved.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve already cracked this one.'**
+  /// **'You solved this one before.'**
   String get puzzleAlreadySolved;
 
   /// No description provided for @showSolution.
@@ -876,13 +876,13 @@ abstract class AppLocalizations {
   /// No description provided for @notificationDailyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your daily cryptogram is ready'**
+  /// **'Today’s puzzle is out'**
   String get notificationDailyTitle;
 
   /// No description provided for @notificationDailyBody.
   ///
   /// In en, this message translates to:
-  /// **'A fresh quote is waiting to be decoded. Keep your streak alive!'**
+  /// **'Two quiet minutes and one good sentence.'**
   String get notificationDailyBody;
 
   /// No description provided for @shareSolvedIn.
@@ -900,7 +900,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineBeginner.
   ///
   /// In en, this message translates to:
-  /// **'Long quotes, gentle ciphers'**
+  /// **'Long quotes, plenty to go on'**
   String get packTaglineBeginner;
 
   /// No description provided for @packTitleCasual.
@@ -912,7 +912,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineCasual.
   ///
   /// In en, this message translates to:
-  /// **'A comfortable challenge'**
+  /// **'Enough to think, not to sweat'**
   String get packTaglineCasual;
 
   /// No description provided for @packTitleSkilled.
@@ -924,7 +924,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineSkilled.
   ///
   /// In en, this message translates to:
-  /// **'For practiced decoders'**
+  /// **'Fewer letters, better guesses'**
   String get packTaglineSkilled;
 
   /// No description provided for @packTitleExpert.
@@ -936,7 +936,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineExpert.
   ///
   /// In en, this message translates to:
-  /// **'Short, sharp, unforgiving'**
+  /// **'A blank page and nothing else'**
   String get packTaglineExpert;
 
   /// No description provided for @packTitleShortSweet.
@@ -948,7 +948,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineShortSweet.
   ///
   /// In en, this message translates to:
-  /// **'Bite-size quotes for a quick win'**
+  /// **'One quote before the kettle boils'**
   String get packTaglineShortSweet;
 
   /// No description provided for @packTitleProverbs.
@@ -960,7 +960,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineProverbs.
   ///
   /// In en, this message translates to:
-  /// **'Folk wisdom of the world'**
+  /// **'Sayings handed down for generations'**
   String get packTaglineProverbs;
 
   /// No description provided for @packTitleWisdom.
@@ -972,7 +972,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineWisdom.
   ///
   /// In en, this message translates to:
-  /// **'Thinkers and statesmen'**
+  /// **'Thinkers who saw it coming'**
   String get packTaglineWisdom;
 
   /// No description provided for @packTitleLiterature.
@@ -984,7 +984,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineLiterature.
   ///
   /// In en, this message translates to:
-  /// **'Lines from great books'**
+  /// **'Lines worth reading twice'**
   String get packTaglineLiterature;
 
   /// No description provided for @packTitleWit.
@@ -996,7 +996,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineWit.
   ///
   /// In en, this message translates to:
-  /// **'Sharp tongues and clever quips'**
+  /// **'Sharp tongues, quick answers'**
   String get packTaglineWit;
 
   /// No description provided for @packTitleClassics.
@@ -1008,7 +1008,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineClassics.
   ///
   /// In en, this message translates to:
-  /// **'Timeless voices, hand-picked'**
+  /// **'The voices everyone should meet once'**
   String get packTaglineClassics;
 
   /// No description provided for @packTitleInspire.
@@ -1020,7 +1020,7 @@ abstract class AppLocalizations {
   /// No description provided for @packTaglineInspire.
   ///
   /// In en, this message translates to:
-  /// **'Proverbs of love, friendship and grit'**
+  /// **'For love, friendship and hard days'**
   String get packTaglineInspire;
 
   /// No description provided for @achDescFirst.
@@ -1062,7 +1062,7 @@ abstract class AppLocalizations {
   /// No description provided for @achTitleFirstSolve.
   ///
   /// In en, this message translates to:
-  /// **'First Crack'**
+  /// **'First crack'**
   String get achTitleFirstSolve;
 
   /// No description provided for @achTitleSolve10.
@@ -1224,7 +1224,7 @@ abstract class AppLocalizations {
   /// SnackBar shown when a flexible in-app update has been downloaded and is ready to install (installing restarts the app).
   ///
   /// In en, this message translates to:
-  /// **'Update downloaded — restart Quotecrack to apply it.'**
+  /// **'Update downloaded. Restart Quotecrack to apply it.'**
   String get updateReadyBody;
 
   /// SnackBar action that installs the downloaded update and restarts the app.
@@ -1266,31 +1266,31 @@ abstract class AppLocalizations {
   /// No description provided for @coachStart.
   ///
   /// In en, this message translates to:
-  /// **'The number under each line stands for one letter. Type the missing letters to finish the saying.'**
+  /// **'Each number stands for one letter. Fill in the missing ones.'**
   String get coachStart;
 
   /// No description provided for @coachStartLetters.
   ///
   /// In en, this message translates to:
-  /// **'The small letter under each line stands for a different one. Type the missing letters to finish the saying.'**
+  /// **'Each small letter stands for a different one. Fill in the missing ones.'**
   String get coachStartLetters;
 
   /// No description provided for @coachSame.
   ///
   /// In en, this message translates to:
-  /// **'Nice! The same clue is always the same letter, so one guess can fill several gaps.'**
+  /// **'Nice! A right letter fills every matching gap at once.'**
   String get coachSame;
 
   /// No description provided for @coachWrong.
   ///
   /// In en, this message translates to:
-  /// **'Not that one. Read the rest of the word and try another letter.'**
+  /// **'Not that one. Read the whole word and try another.'**
   String get coachWrong;
 
   /// No description provided for @coachHint.
   ///
   /// In en, this message translates to:
-  /// **'Stuck? The lightbulb opens a letter for you.'**
+  /// **'Stuck? “Where?” shows an easy word for free. The bulb opens a letter.'**
   String get coachHint;
 
   /// No description provided for @solveFlawless.
@@ -1314,13 +1314,13 @@ abstract class AppLocalizations {
   /// No description provided for @numberCluesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Number clues'**
+  /// **'Numbers under the lines'**
   String get numberCluesTitle;
 
   /// No description provided for @numberCluesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Show numbers instead of letters under the lines'**
+  /// **'Off: letters, as in newspapers'**
   String get numberCluesSubtitle;
 
   /// No description provided for @instantCheckTitle.
@@ -1344,7 +1344,7 @@ abstract class AppLocalizations {
   /// No description provided for @styleNoticeBody.
   ///
   /// In en, this message translates to:
-  /// **'Puzzles can now open with some letters in place, with number clues and instant checking. Your progress stays as it is, and you can switch back in Settings.'**
+  /// **'Puzzles can now open with a few letters in place, numbers under the lines and an instant check. Your progress stays, and Settings brings the classic way back.'**
   String get styleNoticeBody;
 
   /// No description provided for @styleNoticeTry.

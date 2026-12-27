@@ -2,8 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quotecrack/models/pack.dart';
 import 'package:quotecrack/ui/theme/app_themes.dart';
+import 'package:quotecrack/ui/theme/book_style.dart';
 import 'package:quotecrack/ui/theme/palette.dart';
+import 'package:quotecrack/ui/widgets/hero_colors.dart';
+import 'package:quotecrack/ui/widgets/quote_card.dart';
 
 /// Locks the color system's contrast so a future palette tweak can never
 /// quietly drop readable text below WCAG. Ratios are computed from the actual
@@ -165,4 +169,26 @@ void main() {
       }
     }
   }
+
+  test('every binding keeps its foil and the level card readable', () {
+    for (final pack in Pack.catalog) {
+      final b = BookStyle.forPack(pack.id);
+      for (final cloth in [b.cloth, b.deep]) {
+        for (final (what, ink) in [
+          ('foil', b.foil),
+          ('ink', HeroColors.ink),
+          ('soft ink', HeroColors.inkSoft),
+          ('gold', HeroColors.gold),
+        ]) {
+          expect(
+            ratio(ink, cloth),
+            greaterThanOrEqualTo(what == 'soft ink' || what == 'gold' ? 3 : 4),
+            reason: '${pack.id}: $what on $cloth',
+          );
+        }
+      }
+      expect(ratio(QuoteCard.ink, QuoteCard.paper), greaterThan(7));
+      expect(ratio(QuoteCard.inkSoft, QuoteCard.paper), greaterThan(4.5));
+    }
+  });
 }

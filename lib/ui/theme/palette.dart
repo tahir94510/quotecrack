@@ -161,7 +161,7 @@ class GamePalette extends ThemeExtension<GamePalette> {
           keyBg: const Color(0xFFFFFDF8),
           keyUsedBg: const Color(0xFFEFE3C6),
           keyText: const Color(0xFF211E1A),
-          keyUsedText: const Color(0xFF7C7263),
+          keyUsedText: const Color(0xFF5F5540),
           keyDisabledText: const Color(0xFF6B6150),
           keyLockedBg: const Color(0xFFF0ECE2),
           success: colorblind
@@ -202,7 +202,7 @@ class GamePalette extends ThemeExtension<GamePalette> {
     keyBg: const Color(0xFFFFFDF8),
     keyUsedBg: const Color(0xFFEFE3C6),
     keyText: const Color(0xFF211E1A),
-    keyUsedText: const Color(0xFF6F6659),
+    keyUsedText: const Color(0xFF5F5540),
     keyDisabledText: const Color(0xFF645A4B),
     keyLockedBg: const Color(0xFFF0ECE2),
     success: colorblind ? const Color(0xFF005687) : const Color(0xFF42583A),
@@ -252,7 +252,7 @@ class GamePalette extends ThemeExtension<GamePalette> {
           keyBg: const Color(0xFF2A332F),
           keyUsedBg: const Color(0xFF3A3423),
           keyText: const Color(0xFFF2EDE2),
-          keyUsedText: const Color(0xFF807969),
+          keyUsedText: const Color(0xFFC9BD9C),
           keyDisabledText: const Color(0xFF8E8473),
           keyLockedBg: const Color(0xFF171D1A),
           success: colorblind
@@ -281,9 +281,9 @@ class GamePalette extends ThemeExtension<GamePalette> {
     boardCellRevealedBg:
         (colorblind ? const Color(0xFFB26694) : const Color(0xFFD9B25A))
             .withValues(alpha: .24),
-    boardUnderline: const Color(0xFF696254), // >= 3:1 UI-component floor
+    boardUnderline: const Color(0xFF6F6859), // >= 3:1 UI-component floor
     guessText: const Color(0xFFF2EDE2),
-    cipherText: const Color(0xFFB1A99B), // small text -> full AAA
+    cipherText: const Color(0xFFB9B1A2), // small text -> full AAA
     conflict: colorblind ? const Color(0xFFE69F00) : const Color(0xFFDE9886),
     error: colorblind ? const Color(0xFFE69F00) : const Color(0xFFDE9886),
     revealed: colorblind
@@ -293,12 +293,12 @@ class GamePalette extends ThemeExtension<GamePalette> {
     keyBg: const Color(0xFF2A332F),
     keyUsedBg: const Color(0xFF3A3423),
     keyText: const Color(0xFFF2EDE2),
-    keyUsedText: const Color(0xFF87806F),
+    keyUsedText: const Color(0xFFC9BD9C),
     keyDisabledText: const Color(0xFF9B9283),
     keyLockedBg: const Color(0xFF171D1A),
     success: colorblind ? const Color(0xFF56B4E9) : const Color(0xFF9CB58A),
     streakFlame: const Color(0xFFE0A84A),
-    textSecondary: const Color(0xFFB0A998),
+    textSecondary: const Color(0xFFB8B2A2),
     textFaint: const Color(0xFF8F8A7B),
   );
 
@@ -347,7 +347,7 @@ class GamePalette extends ThemeExtension<GamePalette> {
           keyBg: const Color(0xFFFBF3E4),
           keyUsedBg: const Color(0xFFEBD6AC),
           keyText: const Color(0xFF3A2E1C),
-          keyUsedText: const Color(0xFF7E6A4B),
+          keyUsedText: const Color(0xFF5F4E2E),
           keyDisabledText: const Color(0xFF6F5C3E),
           keyLockedBg: const Color(0xFFEFE4D0),
           // Greens deepened so both variants clear AA on sepia (normal 4.85, cb 6.33).
@@ -387,7 +387,7 @@ class GamePalette extends ThemeExtension<GamePalette> {
     keyBg: const Color(0xFFFBF3E4),
     keyUsedBg: const Color(0xFFEBD6AC),
     keyText: const Color(0xFF3A2E1C),
-    keyUsedText: const Color(0xFF6E5D41),
+    keyUsedText: const Color(0xFF5F4E2E),
     keyDisabledText: const Color(0xFF625137),
     keyLockedBg: const Color(0xFFEFE4D0),
     success: colorblind ? const Color(0xFF00517F) : const Color(0xFF3D5334),

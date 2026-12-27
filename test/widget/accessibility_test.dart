@@ -23,13 +23,16 @@ void main() {
 
     // Every editable cell is a labeled control: cipher letter + "empty"
     // (English template). One combined label per cell, not two stray glyphs.
-    expect(find.bySemanticsLabel(RegExp(r'Letter [A-Z], empty')), findsWidgets);
+    expect(
+      find.bySemanticsLabel(RegExp(r'Clue ([A-Z]|\d+), empty')),
+      findsWidgets,
+    );
 
     // Typing a guess flips the announcement to include the answer.
     h.game.enterGuess('A');
     await tester.pump();
     expect(
-      find.bySemanticsLabel(RegExp(r'Letter [A-Z], answer A')),
+      find.bySemanticsLabel(RegExp(r'Clue ([A-Z]|\d+), answer A')),
       findsWidgets,
     );
 

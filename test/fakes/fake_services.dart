@@ -195,6 +195,9 @@ class FakeSoundService extends SoundService {
   void tap() => _record('tap');
 
   @override
+  void note(int step) => _record('note$step');
+
+  @override
   void hint() => _record('hint');
 
   @override

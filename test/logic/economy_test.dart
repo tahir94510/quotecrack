@@ -65,12 +65,34 @@ void main() {
       expect(economy.tokens, before);
     });
 
-    test('solving earns tokens and advances the counter', () async {
+    test('a clean solve earns a hint, a helped one only counts', () async {
       final (economy, _, _) = await _setup();
       final before = economy.tokens;
-      economy.onPuzzleCompleted();
-      expect(economy.tokens, before + AppConfig.tokensPerSolve);
-      expect(economy.completedCount, 1);
+      expect(economy.onPuzzleCompleted(), AppConfig.tokensPerCleanSolve);
+      expect(economy.tokens, before + AppConfig.tokensPerCleanSolve);
+      expect(economy.onPuzzleCompleted(clean: false), 0);
+      expect(economy.tokens, before + AppConfig.tokensPerCleanSolve);
+      expect(economy.completedCount, 2);
+    });
+
+    test('the daily and a finished chapter pay on top', () async {
+      final (economy, _, _) = await _setup();
+      final before = economy.tokens;
+      expect(
+        economy.onPuzzleCompleted(clean: false, daily: true),
+        AppConfig.tokensPerDaily,
+      );
+      expect(
+        economy.onPuzzleCompleted(chapterDone: true),
+        AppConfig.tokensPerCleanSolve + AppConfig.tokensPerChapter,
+      );
+      expect(
+        economy.tokens,
+        before +
+            AppConfig.tokensPerDaily +
+            AppConfig.tokensPerCleanSolve +
+            AppConfig.tokensPerChapter,
+      );
     });
 
     test('rewarded ad grants exactly the configured amount', () async {
@@ -139,10 +161,11 @@ void main() {
     const policy = InterstitialPolicy();
     final now = DateTime(2026, 6, 11, 12);
 
-    test('fires only on every Nth completion', () {
+    test('waits out the first solves, then fires on every Nth', () {
       final n = AppConfig.interstitialEveryNSolves;
-      for (var count = 1; count <= n * 3; count++) {
-        final expected = count % n == 0;
+      for (var count = 1; count <= n * 6; count++) {
+        final expected =
+            count >= AppConfig.interstitialMinSolves && count % n == 0;
         expect(
           policy.shouldShow(completedCount: count, lastShownAt: null, now: now),
           expected,
@@ -152,7 +175,7 @@ void main() {
     });
 
     test('respects the cooldown window', () {
-      final n = AppConfig.interstitialEveryNSolves;
+      final n = AppConfig.interstitialMinSolves;
       final justNow = now.subtract(const Duration(seconds: 10));
       expect(
         policy.shouldShow(completedCount: n, lastShownAt: justNow, now: now),

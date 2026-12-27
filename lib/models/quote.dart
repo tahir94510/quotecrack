@@ -29,6 +29,14 @@ class Quote {
 
   final String id;
   final String text;
+
+  /// The text in the quotation marks its language prints with.
+  String get quoted => switch (locale) {
+    'de' => '\u{201E}$text\u{201C}',
+    'fr' => '\u{00AB}\u{00A0}$text\u{00A0}\u{00BB}',
+    'es' || 'it' => '\u{00AB}$text\u{00BB}',
+    _ => '\u{201C}$text\u{201D}',
+  };
   final String author;
   final String source;
   final String category;

@@ -43,6 +43,19 @@ Future<void> main() async {
 Future<void> _start() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Credits the sound recordings and fonts ask for, on the licenses page.
+  LicenseRegistry.addLicense(() async* {
+    for (final (name, file) in const [
+      ('Salamander Grand Piano', 'assets/audio/CREDITS.txt'),
+      ('Inter', 'assets/fonts/OFL-Inter.txt'),
+      ('Lora', 'assets/fonts/OFL-Lora.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks([
+        name,
+      ], await rootBundle.loadString(file));
+    }
+  });
+
   // Phones lock to portrait (the board + custom on-screen keyboard are designed
   // for a tall layout; landscape would squeeze the board). Large screens
   // (tablets, foldables: >= 600dp smallest width) are left FREE to rotate and

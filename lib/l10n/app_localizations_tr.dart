@@ -105,10 +105,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get showTimerTitle => 'Süreyi göster';
 
   @override
-  String get showTimerSubtitle => 'Tamamen sakin bir deneyim için kapat';
+  String get showTimerSubtitle => 'Kapatırsan kimse süre tutmaz';
 
   @override
-  String get hapticsTitle => 'Dokunsal geri bildirim';
+  String get hapticsTitle => 'Titreşimli geri bildirim';
 
   @override
   String get vibrationStrength => 'Titreşim gücü';
@@ -117,7 +117,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get soundEffectsTitle => 'Ses efektleri';
 
   @override
-  String get soundEffectsSubtitle => 'Yumuşak tuş sesleri ve nazik tınılar';
+  String get soundEffectsSubtitle => 'Gerçek bir piyanodan notalar';
 
   @override
   String get effectsVolume => 'Efekt ses düzeyi';
@@ -126,7 +126,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get musicTitle => 'Müzik';
 
   @override
-  String get musicSubtitle => 'Oynarken sakin bir ortam müziği';
+  String get musicSubtitle => 'Bach, Schubert ve Pachelbel, usulca';
 
   @override
   String get musicVolume => 'Müzik ses düzeyi';
@@ -185,17 +185,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupErrorBody =>
-      'Lütfen uygulamayı tamamen kapatıp yeniden açın. Sorun sürerse, yeniden yüklemek çözecektir.';
+      'Uygulamayı tamamen kapatıp yeniden aç. Sorun sürerse yeniden yüklemek çözer.';
 
   @override
   String get homeDailyLabel => 'GÜNLÜK BULMACA';
 
   @override
-  String get homeDailySolved => 'Çözüldü! Yarın yenisi için tekrar uğra.';
+  String get homeDailySolved => 'Bugünlük tamam. Yarın yenisi burada.';
 
   @override
   String homeDailyAwaits(String author) {
-    return '$author imzalı bir şifre seni bekliyor.';
+    return 'Bugün: $author imzalı bir söz';
   }
 
   @override
@@ -252,7 +252,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallTitle => 'Quotecrack Premium';
 
   @override
-  String get paywallHeadline => 'Sınırsız çöz';
+  String get paywallHeadline => 'Bütün kitaplık, kesintisiz';
 
   @override
   String get paywallSubhead =>
@@ -262,28 +262,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallNoAdsTitle => 'Hiç reklam yok';
 
   @override
-  String get paywallNoAdsBody => 'Tüm banner ve tam ekran reklamlar kalkar';
+  String get paywallNoAdsBody =>
+      'Seviye arasında da ana ekranda da hiçbir yerde';
 
   @override
   String get paywallHintsTitle => 'Sınırsız ipucu';
 
   @override
   String get paywallHintsBody =>
-      'Takıldığında istediğin an bir harf ya da tüm kelimeyi aç';
+      'İstediğin an bir harf ya da bütün kelimeyi aç';
 
   @override
-  String get paywallPacksTitle => 'Özel bonus paketler';
+  String get paywallPacksTitle => 'İki ek kitap';
 
   @override
   String get paywallPacksBody =>
-      'Zamansız seslerden oluşan özel bir Klasikler paketi; dahası yolda';
+      'Klasikler ile Yürek ve Cesaret, yalnız bu rafta';
 
   @override
   String get paywallSupportTitle => 'Oyuna destek ol';
 
   @override
   String get paywallSupportBody =>
-      'Tek bir alım Quotecrack’in büyümesine yardım eder';
+      'Tek bir alım Quotecrack’in büyümesine destek olur';
 
   @override
   String get paywallActive => 'Premium etkin. Keyfini çıkar!';
@@ -314,11 +315,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumContinue => 'Oynamaya başla';
 
   @override
-  String get purchaseFailed =>
-      'Satın alma tamamlanamadı. Lütfen tekrar deneyin.';
+  String get purchaseFailed => 'Satın alma tamamlanamadı. Lütfen tekrar dene.';
 
   @override
-  String get purchaseRestoring => 'Satın alımınız geri yükleniyor…';
+  String get purchaseRestoring => 'Satın alımın geri yükleniyor…';
 
   @override
   String get completeDailyTitle => 'Günlük çözüldü!';
@@ -374,7 +374,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reminderNudgeBody =>
-      'Günde bir nazik hatırlatma, böylece yarının bulmacası asla kaçmaz. Saati Ayarlar’dan değiştirebilirsin.';
+      'Günde tek, sakin bir hatırlatma. Saatini sen seçersin, istediğin an kapatırsın.';
 
   @override
   String get reminderNudgeNo => 'Şimdi değil';
@@ -384,14 +384,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get packsDifficultyHint =>
-      'Sezgiye aykırı ama gerçek: kısa sözler en zorudur. Daha az harf, üzerinde çalışacağın daha az ipucu demektir.';
+      'Zor olan kısa sözlerdir: harf azaldıkça tutunacak dal da azalır.';
 
   @override
-  String get packsSectionThemed => 'Temalı';
+  String get packsSectionThemed => 'Koleksiyonlar';
 
   @override
   String get statsFirstRun =>
-      'İstatistiklerini ve serini başlatmak için bugünün şifresini çöz.';
+      'Bugünün bulmacasını çöz, hikâyen burada başlasın.';
 
   @override
   String get statPuzzlesSolved => 'Çözülen bulmaca';
@@ -420,13 +420,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get puzzleAlreadySolved => 'Bunu zaten çözdün.';
+  String get puzzleAlreadySolved => 'Bunu daha önce çözdün.';
 
   @override
   String get showSolution => 'Çözümü göster';
 
   @override
-  String get backToPuzzle => 'Denememe dön';
+  String get backToPuzzle => 'Kendi çözümüme dön';
 
   @override
   String get actionPrev => 'Önceki harf';
@@ -449,14 +449,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get replayTutorial => 'Eğitimi tekrar oynat';
+  String get replayTutorial => 'Anlatımı yeniden oyna';
 
   @override
-  String get notificationDailyTitle => 'Günlük şifren hazır';
+  String get notificationDailyTitle => 'Günün bulmacası hazır';
 
   @override
-  String get notificationDailyBody =>
-      'Çözülmeyi bekleyen taze bir söz var. Serini canlı tut!';
+  String get notificationDailyBody => 'İki sakin dakika, bir güzel söz.';
 
   @override
   String shareSolvedIn(String time) {
@@ -467,67 +466,67 @@ class AppLocalizationsTr extends AppLocalizations {
   String get packTitleBeginner => 'Başlangıç';
 
   @override
-  String get packTaglineBeginner => 'Uzun sözler, yumuşak şifreler';
+  String get packTaglineBeginner => 'Uzun sözler, bol ipucu';
 
   @override
   String get packTitleCasual => 'Rahat';
 
   @override
-  String get packTaglineCasual => 'Keyifli bir meydan okuma';
+  String get packTaglineCasual => 'Düşündürür ama yormaz';
 
   @override
-  String get packTitleSkilled => 'Usta';
+  String get packTitleSkilled => 'Deneyimli';
 
   @override
-  String get packTaglineSkilled => 'Deneyimli çözücüler için';
+  String get packTaglineSkilled => 'Az harf, iyi tahmin';
 
   @override
   String get packTitleExpert => 'Uzman';
 
   @override
-  String get packTaglineExpert => 'Kısa, keskin, affetmez';
+  String get packTaglineExpert => 'Bomboş bir sayfa, başka hiçbir şey';
 
   @override
   String get packTitleShortSweet => 'Kısa ve Öz';
 
   @override
-  String get packTaglineShortSweet => 'Hızlı bir zafer için minik sözler';
+  String get packTaglineShortSweet => 'Çay demlenene kadar bir söz';
 
   @override
   String get packTitleProverbs => 'Atasözleri';
 
   @override
-  String get packTaglineProverbs => 'Dünyanın halk bilgeliği';
+  String get packTaglineProverbs => 'Dilden dile dolaşan sözler';
 
   @override
   String get packTitleWisdom => 'Bilgelik';
 
   @override
-  String get packTaglineWisdom => 'Düşünürler ve devlet adamları';
+  String get packTaglineWisdom => 'Çağının ilerisini görenler';
 
   @override
   String get packTitleLiterature => 'Edebiyat';
 
   @override
-  String get packTaglineLiterature => 'Büyük kitaplardan satırlar';
+  String get packTaglineLiterature => 'İki kez okunmaya değer satırlar';
 
   @override
   String get packTitleWit => 'Nükte';
 
   @override
-  String get packTaglineWit => 'Keskin diller, zekice espriler';
+  String get packTaglineWit => 'Sivri diller, hazır cevaplar';
 
   @override
   String get packTitleClassics => 'Klasikler';
 
   @override
-  String get packTaglineClassics => 'Zamansız sesler, özenle seçildi';
+  String get packTaglineClassics => 'Herkesin bir kez tanışması gereken sesler';
 
   @override
-  String get packTitleInspire => 'Yürek & Cesaret';
+  String get packTitleInspire => 'Yürek ve Cesaret';
 
   @override
-  String get packTaglineInspire => 'Sevgi, dostluk ve azim atasözleri';
+  String get packTaglineInspire => 'Sevgi, dostluk ve zor günler için';
 
   @override
   String get achDescFirst => 'İlk kriptogramını çöz';
@@ -558,76 +557,76 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get achTitleFirstSolve => 'İlk Kırış';
+  String get achTitleFirstSolve => 'İlk şifre';
 
   @override
-  String get achTitleSolve10 => 'Çırak Çözücü';
+  String get achTitleSolve10 => 'Çırak';
 
   @override
-  String get achTitleSolve25 => 'Şifre Kırıcı';
+  String get achTitleSolve25 => 'Kalfa';
 
   @override
-  String get achTitleSolve50 => 'Şifre Dedektifi';
+  String get achTitleSolve50 => 'Şifre dedektifi';
 
   @override
-  String get achTitleSolve100 => 'Yüzbaşı';
+  String get achTitleSolve100 => 'Yüzler Kulübü';
 
   @override
-  String get achTitleSolve250 => 'Usta Kriptolog';
+  String get achTitleSolve250 => 'Usta';
 
   @override
-  String get achTitleSolve500 => 'Büyük Usta';
+  String get achTitleSolve500 => 'Büyük usta';
 
   @override
-  String get achTitleStreak3 => 'Isınıyor';
+  String get achTitleStreak3 => 'Isınma turu';
 
   @override
-  String get achTitleStreak7 => 'Tam Bir Hafta';
+  String get achTitleStreak7 => 'Tam bir hafta';
 
   @override
-  String get achTitleStreak14 => 'İki Hafta İstikrar';
+  String get achTitleStreak14 => 'İki hafta aralıksız';
 
   @override
-  String get achTitleStreak30 => 'Aylık Adanmışlık';
+  String get achTitleStreak30 => 'Bir ay boyunca';
 
   @override
-  String get achTitleStreak100 => 'Kırılmaz';
+  String get achTitleStreak100 => 'Seri bozulmaz';
 
   @override
-  String get achTitleStreak365 => 'Yıl Boyu Çözücü';
+  String get achTitleStreak365 => 'Bütün bir yıl';
 
   @override
-  String get achTitleNoHints10 => 'Saf Çözücü';
+  String get achTitleNoHints10 => 'Kendi başına';
 
   @override
-  String get achTitleNoHints25 => 'Kendine Yeten';
+  String get achTitleNoHints25 => 'Kimseye sormadan';
 
   @override
-  String get achTitleNoHints50 => 'Demir İrade';
+  String get achTitleNoHints50 => 'Demir irade';
 
   @override
-  String get achTitleNoHints100 => 'Yardımsız Zihin';
+  String get achTitleNoHints100 => 'Tek başına yüz';
 
   @override
-  String get achTitleSpeed30 => 'Göz Açıp Kapayana Dek';
+  String get achTitleSpeed30 => 'Göz açıp kapayana dek';
 
   @override
-  String get achTitleSpeed60 => 'Şimşek Hızı';
+  String get achTitleSpeed60 => 'Şimşek gibi';
 
   @override
-  String get achTitleSpeed120 => 'Hızlı Düşünür';
+  String get achTitleSpeed120 => 'Hızlı düşünen';
 
   @override
-  String get achTitleDaily10 => 'Günlük Ritüel';
+  String get achTitleDaily10 => 'Günlük alışkanlık';
 
   @override
-  String get achTitleDaily25 => 'Sadık Çözücü';
+  String get achTitleDaily25 => 'Sadık dost';
 
   @override
-  String get achTitleDaily50 => 'Sabah Kahvesi';
+  String get achTitleDaily50 => 'Sabah kahvesi';
 
   @override
-  String get achTitleDaily100 => 'Yüz Sabah';
+  String get achTitleDaily100 => 'Yüz sabah';
 
   @override
   String get adNoVideo => 'Şu anda video yok. Lütfen birazdan tekrar dene.';
@@ -640,7 +639,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get updateReadyBody =>
-      'Güncelleme indirildi — uygulamak için Quotecrack\'i yeniden başlat.';
+      'Güncelleme indi. Uygulamak için Quotecrack’i yeniden başlat.';
 
   @override
   String get updateRestartAction => 'Yeniden başlat';
@@ -661,29 +660,30 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get challengeLevel => 'Zorlu seviye';
+  String get challengeLevel => 'Çetin seviye';
 
   @override
   String get playLevel => 'Oyna';
 
   @override
   String get coachStart =>
-      'Her çizginin altındaki sayı bir harfin yerini tutar. Eksik harfleri yaz, sözü tamamla.';
+      'Her sayı bir harfin yerini tutuyor. Eksikleri tamamla.';
 
   @override
   String get coachStartLetters =>
-      'Her çizginin altındaki küçük harf, başka bir harfin yerini tutar. Eksik harfleri yaz, sözü tamamla.';
+      'Her küçük harf başka bir harfin yerini tutuyor. Eksikleri tamamla.';
 
   @override
   String get coachSame =>
-      'Güzel! Aynı ipucu hep aynı harftir, yani tek tahmin birkaç boşluğu doldurabilir.';
+      'Güzel! Doğru harf, geçtiği bütün boşlukları birden doldurur.';
 
   @override
   String get coachWrong =>
-      'Bu değil. Kelimenin kalanını oku ve başka bir harf dene.';
+      'Bu değil. Kelimenin tamamını okuyup başka bir harf dene.';
 
   @override
-  String get coachHint => 'Takıldın mı? Ampul senin için bir harf açar.';
+  String get coachHint =>
+      'Takıldın mı? “Nereye?” kolay bir kelimeyi ücretsiz gösterir, ampul bir harf açar.';
 
   @override
   String get solveFlawless => 'Hatasız';
@@ -696,11 +696,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bulmacalar bazı harfleri açık başlar. Uzman paketi boş kalır.';
 
   @override
-  String get numberCluesTitle => 'Sayılı ipuçları';
+  String get numberCluesTitle => 'Çizgilerin altında sayılar';
 
   @override
-  String get numberCluesSubtitle =>
-      'Çizgilerin altında harf yerine sayı göster';
+  String get numberCluesSubtitle => 'Kapalıyken gazetelerdeki gibi harf';
 
   @override
   String get instantCheckTitle => 'Harfleri yazarken denetle';
@@ -710,11 +709,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Doğru harfler kilitlenir, yanlışlar kırmızı olur';
 
   @override
-  String get styleNoticeTitle => 'Oynamanın daha rahat yolu';
+  String get styleNoticeTitle => 'Daha rahat bir oynanış';
 
   @override
   String get styleNoticeBody =>
-      'Bulmacalar artık bazı harfler açık, sayılı ipuçları ve anında denetimle başlayabiliyor. İlerlemen aynen kalır, Ayarlar’dan geri dönebilirsin.';
+      'Bulmacalar artık birkaç harf açık, çizgilerin altında sayılar ve anında denetimle başlayabiliyor. İlerlemen aynen kalır, klasik hale Ayarlar’dan dönebilirsin.';
 
   @override
   String get styleNoticeTry => 'Dene';

@@ -22,7 +22,12 @@ abstract final class PuzzleLauncher {
     ProgressController progress,
     String locale,
   ) {
+    // The tutorial is for the first step only: someone who already solved
+    // other puzzles (an older version had no levels) starts right after it.
+    final newcomer = progress.levelFor(locale) == 1;
+    final tutorial = Journey.tutorialQuoteFor(locale).id;
     for (final q in repo.journeyFor(locale)) {
+      if (!newcomer && q.id == tutorial) continue;
       if (!progress.isSolved(q.id)) return q;
     }
     return null;

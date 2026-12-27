@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:share_plus/share_plus.dart';
 
 /// Sends the daily result share text. The text itself is composed by
@@ -18,6 +20,20 @@ class ShareService {
     return '${d.inMinutes}:$s';
   }
 
-  Future<void> share(String text) =>
-      SharePlus.instance.share(ShareParams(text: text));
+  /// Opens the system share sheet with [text] and, when given, a picture.
+  Future<void> share(String text, {Uint8List? png}) => SharePlus.instance.share(
+    ShareParams(
+      text: text,
+      files: png == null
+          ? null
+          : [
+              XFile.fromData(
+                png,
+                mimeType: 'image/png',
+                name: 'quotecrack.png',
+              ),
+            ],
+      fileNameOverrides: png == null ? null : const ['quotecrack.png'],
+    ),
+  );
 }

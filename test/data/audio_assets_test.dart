@@ -69,7 +69,7 @@ void main() {
     // A cue that starts/ends at a non-zero sample CLICKS when it (re)triggers,
     // and a peak at full scale hard-clips when cues overlap — both read as
     // the "crackle" the SoLoud migration eliminated. The generator applies
-    // raised-cosine edge fades to true zero (tool/generate_sounds.py); this
+    // raised-cosine edge fades to true zero (tool/generate_audio.py); this
     // locks that property so a regenerated asset can never sneak a click back.
     for (final name in effects) {
       final bytes = File('assets/audio/$name').readAsBytesSync();
@@ -119,16 +119,16 @@ void main() {
   });
 
   test('the music playlist stays within its total size budget', () {
-    // Six ~72-88s 44.1kHz STEREO OGG/Vorbis beds (~0.2MB each). The whole set
-    // must stay well under 2MB — a jump past it means someone shipped WAV again
-    // or bloated the bitrate, which Play flags as a large download.
+    // Six 80-146s 44.1kHz STEREO OGG/Vorbis piano pieces. A real instrument
+    // needs more bits than the old synth pads did, but the set must stay under
+    // 5MB: past that someone shipped WAV or bloated the bitrate.
     var total = 0;
     for (final name in musicTracks) {
       final length = File('assets/audio/$name').lengthSync();
       expect(length, greaterThan(40 * 1024), reason: '$name is too small');
-      expect(length, lessThan(600 * 1024), reason: '$name is too big');
+      expect(length, lessThan(1024 * 1024), reason: '$name is too big');
       total += length;
     }
-    expect(total, lessThan(2 * 1024 * 1024), reason: 'playlist too large');
+    expect(total, lessThan(5 * 1024 * 1024), reason: 'playlist too large');
   });
 }

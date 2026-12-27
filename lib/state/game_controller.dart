@@ -937,6 +937,7 @@ class GameController extends ChangeNotifier {
   /// wins a tie, because it gives more context) and returns how many letters it
   /// still needs. Asking again right away offers the next best word. Returns 0
   /// when there is nothing left to point at.
+  int? _lastSpot;
   int spotNextWord() {
     final s = _session;
     if (s == null || _completed || _reviewingSolved) return 0;
@@ -971,9 +972,13 @@ class GameController extends ChangeNotifier {
       final byLength = b.length.compareTo(a.length);
       return byLength != 0 ? byLength : a.index.compareTo(b.index);
     });
-    final last = words.indexWhere((w) => w.start == _selectedIndex);
+    // Only a repeated press on the word it just pointed at moves on; otherwise
+    // the best word comes first, wherever the cursor happens to be.
+    final last = _selectedIndex == _lastSpot
+        ? words.indexWhere((w) => w.start == _selectedIndex)
+        : -1;
     final pick = words[(last + 1) % words.length];
-    _selectedIndex = pick.start;
+    _selectedIndex = _lastSpot = pick.start;
     notifyListeners();
     return pick.missing;
   }

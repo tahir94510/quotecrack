@@ -1,0 +1,7 @@
+All sounds and music in Quotecrack are played on the Salamander Grand Piano V3,
+recorded by Alexander Holm, licensed under Creative Commons Attribution 3.0
+(https://creativecommons.org/licenses/by/3.0/). The recordings were edited,
+mixed and arranged for this game by tool/generate_audio.py.
+
+The music itself is in the public domain: J. S. Bach, J. Pachelbel, F. Schubert
+and the traditional tune "Greensleeves".

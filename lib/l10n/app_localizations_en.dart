@@ -105,7 +105,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showTimerTitle => 'Show timer';
 
   @override
-  String get showTimerSubtitle => 'Turn off for a fully zen experience';
+  String get showTimerSubtitle => 'Turn it off and nobody is counting';
 
   @override
   String get hapticsTitle => 'Haptic feedback';
@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soundEffectsTitle => 'Sound effects';
 
   @override
-  String get soundEffectsSubtitle => 'Soft key taps and gentle chimes';
+  String get soundEffectsSubtitle => 'Notes from a real piano';
 
   @override
   String get effectsVolume => 'Effects volume';
@@ -126,7 +126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get musicTitle => 'Music';
 
   @override
-  String get musicSubtitle => 'Calm ambient loop while you play';
+  String get musicSubtitle => 'Bach, Schubert and Pachelbel, played softly';
 
   @override
   String get musicVolume => 'Music volume';
@@ -189,11 +189,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailyLabel => 'DAILY PUZZLE';
 
   @override
-  String get homeDailySolved => 'Solved! Come back tomorrow for a new one.';
+  String get homeDailySolved => 'Done for today. A new one opens tomorrow.';
 
   @override
   String homeDailyAwaits(String author) {
-    return 'A cipher by $author awaits.';
+    return 'Today: a line by $author';
   }
 
   @override
@@ -250,7 +250,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallTitle => 'Quotecrack Premium';
 
   @override
-  String get paywallHeadline => 'Solve without limits';
+  String get paywallHeadline => 'The whole library, no interruptions';
 
   @override
   String get paywallSubhead => 'One purchase. Yours forever. No subscription.';
@@ -259,21 +259,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallNoAdsTitle => 'No ads, ever';
 
   @override
-  String get paywallNoAdsBody => 'Every banner and full-screen ad, gone';
+  String get paywallNoAdsBody =>
+      'Not between levels, not on Home, not anywhere';
 
   @override
   String get paywallHintsTitle => 'Unlimited hints';
 
   @override
   String get paywallHintsBody =>
-      'Reveal a letter or a whole word whenever you\'re stuck';
+      'Open a letter or a whole word whenever you like';
 
   @override
-  String get paywallPacksTitle => 'Exclusive bonus packs';
+  String get paywallPacksTitle => 'Two extra books';
 
   @override
   String get paywallPacksBody =>
-      'An exclusive Classics pack of timeless voices, with more on the way';
+      'Classics and Heart & Courage, only on this shelf';
 
   @override
   String get paywallSupportTitle => 'Support the game';
@@ -370,7 +371,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderNudgeBody =>
-      'One gentle nudge a day, so tomorrow\'s puzzle never slips by. You can change the time in Settings.';
+      'One quiet reminder a day, at a time you choose. You can turn it off whenever you like.';
 
   @override
   String get reminderNudgeNo => 'Not now';
@@ -380,14 +381,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packsDifficultyHint =>
-      'Counterintuitive but true: shorter quotes are the hardest. Fewer letters mean fewer clues to work from.';
+      'Short quotes are the hard ones: fewer letters give you less to go on.';
 
   @override
-  String get packsSectionThemed => 'Themed';
+  String get packsSectionThemed => 'Collections';
 
   @override
   String get statsFirstRun =>
-      'Crack today\'s cipher to start your stats and streak.';
+      'Solve today’s puzzle and your story starts here.';
 
   @override
   String get statPuzzlesSolved => 'Puzzles solved';
@@ -416,7 +417,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get puzzleAlreadySolved => 'You\'ve already cracked this one.';
+  String get puzzleAlreadySolved => 'You solved this one before.';
 
   @override
   String get showSolution => 'Show solution';
@@ -448,11 +449,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replayTutorial => 'Replay tutorial';
 
   @override
-  String get notificationDailyTitle => 'Your daily cryptogram is ready';
+  String get notificationDailyTitle => 'Today’s puzzle is out';
 
   @override
   String get notificationDailyBody =>
-      'A fresh quote is waiting to be decoded. Keep your streak alive!';
+      'Two quiet minutes and one good sentence.';
 
   @override
   String shareSolvedIn(String time) {
@@ -463,67 +464,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packTitleBeginner => 'Beginner';
 
   @override
-  String get packTaglineBeginner => 'Long quotes, gentle ciphers';
+  String get packTaglineBeginner => 'Long quotes, plenty to go on';
 
   @override
   String get packTitleCasual => 'Casual';
 
   @override
-  String get packTaglineCasual => 'A comfortable challenge';
+  String get packTaglineCasual => 'Enough to think, not to sweat';
 
   @override
   String get packTitleSkilled => 'Skilled';
 
   @override
-  String get packTaglineSkilled => 'For practiced decoders';
+  String get packTaglineSkilled => 'Fewer letters, better guesses';
 
   @override
   String get packTitleExpert => 'Expert';
 
   @override
-  String get packTaglineExpert => 'Short, sharp, unforgiving';
+  String get packTaglineExpert => 'A blank page and nothing else';
 
   @override
   String get packTitleShortSweet => 'Short & Sweet';
 
   @override
-  String get packTaglineShortSweet => 'Bite-size quotes for a quick win';
+  String get packTaglineShortSweet => 'One quote before the kettle boils';
 
   @override
   String get packTitleProverbs => 'Proverbs';
 
   @override
-  String get packTaglineProverbs => 'Folk wisdom of the world';
+  String get packTaglineProverbs => 'Sayings handed down for generations';
 
   @override
   String get packTitleWisdom => 'Wisdom';
 
   @override
-  String get packTaglineWisdom => 'Thinkers and statesmen';
+  String get packTaglineWisdom => 'Thinkers who saw it coming';
 
   @override
   String get packTitleLiterature => 'Literature';
 
   @override
-  String get packTaglineLiterature => 'Lines from great books';
+  String get packTaglineLiterature => 'Lines worth reading twice';
 
   @override
   String get packTitleWit => 'Wit';
 
   @override
-  String get packTaglineWit => 'Sharp tongues and clever quips';
+  String get packTaglineWit => 'Sharp tongues, quick answers';
 
   @override
   String get packTitleClassics => 'Classics';
 
   @override
-  String get packTaglineClassics => 'Timeless voices, hand-picked';
+  String get packTaglineClassics => 'The voices everyone should meet once';
 
   @override
   String get packTitleInspire => 'Heart & Courage';
 
   @override
-  String get packTaglineInspire => 'Proverbs of love, friendship and grit';
+  String get packTaglineInspire => 'For love, friendship and hard days';
 
   @override
   String get achDescFirst => 'Solve your first cryptogram';
@@ -554,7 +555,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get achTitleFirstSolve => 'First Crack';
+  String get achTitleFirstSolve => 'First crack';
 
   @override
   String get achTitleSolve10 => 'Apprentice Decoder';
@@ -637,7 +638,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateReadyBody =>
-      'Update downloaded — restart Quotecrack to apply it.';
+      'Update downloaded. Restart Quotecrack to apply it.';
 
   @override
   String get updateRestartAction => 'Restart';
@@ -665,22 +666,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachStart =>
-      'The number under each line stands for one letter. Type the missing letters to finish the saying.';
+      'Each number stands for one letter. Fill in the missing ones.';
 
   @override
   String get coachStartLetters =>
-      'The small letter under each line stands for a different one. Type the missing letters to finish the saying.';
+      'Each small letter stands for a different one. Fill in the missing ones.';
 
   @override
   String get coachSame =>
-      'Nice! The same clue is always the same letter, so one guess can fill several gaps.';
+      'Nice! A right letter fills every matching gap at once.';
 
   @override
-  String get coachWrong =>
-      'Not that one. Read the rest of the word and try another letter.';
+  String get coachWrong => 'Not that one. Read the whole word and try another.';
 
   @override
-  String get coachHint => 'Stuck? The lightbulb opens a letter for you.';
+  String get coachHint =>
+      'Stuck? “Where?” shows an easy word for free. The bulb opens a letter.';
 
   @override
   String get solveFlawless => 'No mistakes';
@@ -693,11 +694,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Puzzles open with some letters filled in. Expert stays blank.';
 
   @override
-  String get numberCluesTitle => 'Number clues';
+  String get numberCluesTitle => 'Numbers under the lines';
 
   @override
-  String get numberCluesSubtitle =>
-      'Show numbers instead of letters under the lines';
+  String get numberCluesSubtitle => 'Off: letters, as in newspapers';
 
   @override
   String get instantCheckTitle => 'Check letters as you type';
@@ -710,7 +710,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get styleNoticeBody =>
-      'Puzzles can now open with some letters in place, with number clues and instant checking. Your progress stays as it is, and you can switch back in Settings.';
+      'Puzzles can now open with a few letters in place, numbers under the lines and an instant check. Your progress stays, and Settings brings the classic way back.';
 
   @override
   String get styleNoticeTry => 'Try it';

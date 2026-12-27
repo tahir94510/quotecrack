@@ -8,10 +8,11 @@ import 'package:quotecrack/services/haptics_service.dart';
 import 'package:quotecrack/services/storage_service.dart';
 import 'package:quotecrack/ui/screens/achievements_screen.dart';
 import 'package:quotecrack/ui/screens/home_screen.dart';
-import 'package:quotecrack/ui/screens/onboarding_screen.dart';
+import 'package:quotecrack/ui/screens/first_run_screen.dart';
 import 'package:quotecrack/ui/screens/pack_detail_screen.dart';
 import 'package:quotecrack/ui/screens/packs_screen.dart';
 import 'package:quotecrack/ui/screens/paywall_screen.dart';
+import 'package:quotecrack/ui/screens/puzzle_complete_screen.dart';
 import 'package:quotecrack/ui/screens/puzzle_screen.dart';
 import 'package:quotecrack/ui/screens/settings_screen.dart';
 import 'package:quotecrack/ui/screens/stats_screen.dart';
@@ -199,6 +200,7 @@ void main() {
     await solveByTapping(tester, h);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.textContaining('day streak'), 120);
     expect(find.textContaining('day streak'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -206,11 +208,9 @@ void main() {
     // visible and tappable WITHOUT scrolling, even on this small viewport
     // (they used to sit below the fold inside the scrolling list).
     expect(find.text('Share result').hitTestable(), findsOneWidget);
-    expect(find.text('Back to menu').hitTestable(), findsOneWidget);
-    expect(
-      tester.getBottomLeft(find.text('Back to menu')).dy,
-      lessThanOrEqualTo(640),
-    );
+    final home = find.byIcon(Icons.home_outlined);
+    expect(home.hitTestable(), findsOneWidget);
+    expect(tester.getBottomLeft(home).dy, lessThanOrEqualTo(640));
 
     h.game.stopTimer();
   });
@@ -237,7 +237,7 @@ void main() {
     // No RenderFlex overflow (or any) while laying out the German actions.
     expect(tester.takeException(), isNull);
     expect(find.text('Ergebnis teilen').hitTestable(), findsOneWidget);
-    expect(find.text('Zurück zum Menü').hitTestable(), findsOneWidget);
+    expect(find.byIcon(Icons.home_outlined).hitTestable(), findsOneWidget);
 
     h.game.stopTimer();
   });
@@ -355,7 +355,7 @@ void main() {
     await tester.pump();
 
     // A hint plays the hint sound.
-    await tester.tap(find.textContaining('Reveal letter'));
+    await tester.tap(find.byKey(const ValueKey('hint-letter')));
     await tester.pump();
     expect(h.sounds.played, contains('hint'));
 
@@ -378,7 +378,7 @@ void main() {
     await tester.pumpWidget(h.app(const PuzzleScreen()));
     await tester.pump();
 
-    await tester.tap(find.textContaining('Reveal letter'));
+    await tester.tap(find.byKey(const ValueKey('hint-letter')));
     await tester.pump();
     await solveByTapping(tester, h);
     await tester.pumpAndSettle();
@@ -690,12 +690,17 @@ void main() {
 
     HintBar bar() => tester.widget<HintBar>(find.byType(HintBar));
     expect(bar().hintNudge, 0, reason: 'no nudge until the player goes quiet');
+    expect(bar().spotNudge, 0);
 
     // Clock ticks alone are NOT activity (they do not notify the controller),
-    // so going quiet past the threshold fires the nudge on the hint button
-    // (tokens are available by default).
+    // so going quiet past the threshold points at the free helper first, and
+    // at the letter hint only if the player stays stuck.
     await tester.pump(const Duration(seconds: 13));
     await tester.pump(); // apply the setState
+    expect(bar().spotNudge, 1);
+    expect(bar().hintNudge, 0);
+    await tester.pump(const Duration(seconds: 13));
+    await tester.pump();
     expect(bar().hintNudge, 1);
 
     // Typing a letter is activity: it resets the idle countdown, so the next
@@ -704,7 +709,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 13));
     await tester.pump();
-    expect(bar().hintNudge, 2);
+    expect(bar().spotNudge, 2);
+    expect(bar().hintNudge, 1);
 
     await tester.pumpAndSettle(); // let the pulse animation finish cleanly
     h.game.stopTimer();
@@ -726,38 +732,28 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Replay tutorial'));
     await tester.pumpAndSettle();
-    expect(find.byType(OnboardingScreen), findsOneWidget);
+    // The refresher is the real first puzzle, played as level 1.
+    expect(find.byType(PuzzleScreen), findsOneWidget);
+    expect(h.game.level, 1);
 
-    // The replay's secondary button reads "Done" and just closes back to
-    // Settings — it must NOT rebuild Home or touch the onboarding flag.
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
-    expect(find.byType(OnboardingScreen), findsNothing);
     expect(h.settings.settings.onboardingDone, isTrue);
   });
 
-  testWidgets('first run: "Try one" lands on the puzzle with Home underneath '
-      '(no dead-end, onboarding marked done)', (tester) async {
+  testWidgets('first run opens level 1 with Home underneath (no dead-end)', (
+    tester,
+  ) async {
     final h = await Harness.create(quotes: loadRealQuotes());
-    await tester.pumpWidget(h.app(const OnboardingScreen()));
-    await tester.pump();
-
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Try one (30 seconds)'));
+    await tester.pumpWidget(h.app(const FirstRunScreen()));
     await tester.pumpAndSettle();
 
-    // Lands directly on the puzzle (the instant push leaves no onboarding/home
-    // flash), with onboarding marked done.
     expect(find.byType(PuzzleScreen), findsOneWidget);
-    expect(find.byType(OnboardingScreen), findsNothing);
+    expect(h.game.level, 1);
+    expect(h.game.session!.given, isNotEmpty);
     expect(h.settings.settings.onboardingDone, isTrue);
 
-    // Home IS in the stack underneath: backing out reveals it instead of
-    // dead-ending or exiting the app.
     await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
@@ -773,15 +769,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // The completion screen is up with its "Back to menu" action.
-    expect(find.text('Back to menu'), findsOneWidget);
-    await tester.tap(find.text('Back to menu'));
+    await tester.tap(find.byIcon(Icons.home_outlined));
     await tester.pumpAndSettle();
 
     // One destination: Home — the puzzle and the completion panel are gone (no
     // intermediate route left to flash through).
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.byType(PuzzleScreen), findsNothing);
-    expect(find.text('Back to menu'), findsNothing);
+    expect(find.byType(PuzzleCompleteScreen), findsNothing);
   });
 
   testWidgets('the solving keystroke plays the success cue, not a per-key '
@@ -921,7 +916,7 @@ void main() {
 
     testWidgets('home', (tester) async {
       await pumpAt320(tester, const HomeScreen(), realData: true);
-      await tester.scrollUntilVisible(find.text('Go Premium'), 150);
+      await tester.scrollUntilVisible(find.text('Achievements'), 150);
       expect(tester.takeException(), isNull);
     });
 
@@ -949,16 +944,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('onboarding, every page', (tester) async {
-      await pumpAt320(tester, const OnboardingScreen());
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Next'));
+    testWidgets('first run', (tester) async {
+      await pumpAt320(tester, const FirstRunScreen());
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Next'));
+      expect(find.byType(PuzzleScreen), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.arrow_back)); // stops the clock
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.text('Try one (30 seconds)'), findsOneWidget);
     });
   });
 

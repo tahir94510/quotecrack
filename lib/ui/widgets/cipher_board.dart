@@ -174,7 +174,13 @@ class _CipherBoardState extends State<CipherBoard> {
         // already app-clamped (app.dart caps the scaler at 1.6); fitCellWidth
         // still shrinks the result so a long quote fits however large the choice.
         final textScale = MediaQuery.textScalerOf(context).scale(1.0);
-        final preferred = (available / 13.5).clamp(22.0, 34.0) * textScale;
+        // Short quotes get bigger letters: a dozen words on a tall phone left
+        // half the screen empty and the type needlessly small.
+        final preferred =
+            (totalLetters <= 48
+                ? (available / 11.5).clamp(24.0, 42.0)
+                : (available / 13.5).clamp(22.0, 34.0)) *
+            textScale;
         // Snap the rendered cell width to a whole logical pixel. A fractional
         // width put every letter (and the word Row + centered Wrap built on it)
         // at sub-pixel x-offsets, so the glyphs shimmered ("titreme") and the
@@ -263,6 +269,7 @@ class _CipherBoardState extends State<CipherBoard> {
                       : null,
                   guess: guess,
                   width: cellWidth,
+                  order: thisPos,
                   state: colorState,
                   focused: focused,
                   related: related,

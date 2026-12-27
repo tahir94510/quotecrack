@@ -14,8 +14,10 @@ void main() {
   const allLocales = ['en', ...localized];
 
   /// Every language must ship at least this many quotes (top-line parity).
-  /// Languages may exceed it; they may never drop below.
-  const minPerLocale = 550;
+  /// Languages may exceed it; they may never drop below. (Lowered from 550 in
+  /// v2.16: padded, invented, duplicate and still-in-copyright quotes went out,
+  /// and a smaller honest collection beats a bigger doubtful one.)
+  const minPerLocale = 480;
 
   /// Per-language floors for the slimmer packs, so no culture gets an anemic
   /// premium Classics, themed Literature or Heart & Courage pack.

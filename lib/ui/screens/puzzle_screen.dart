@@ -48,6 +48,9 @@ class _PuzzleScreenState extends State<PuzzleScreen>
   /// response, reinforcing the red tint + error haptic + conflict chime.
   int _conflictPulse = 0;
 
+  /// Right letters in a row; each one sounds a step higher.
+  int _run = 0;
+
   /// Bumped when a guess completes a whole word; the board gives a brief,
   /// gentle pop to match the word-done chime + haptic (a little visual
   /// reward for steady progress).
@@ -182,6 +185,7 @@ class _PuzzleScreenState extends State<PuzzleScreen>
       // never a penalty, and the cursor waits right there for another try.
       haptics.error();
       sounds.conflict();
+      _run = 0;
       _conflictPulse++;
     } else if (game.lastInputCreatedConflict && settings.errorChecking) {
       haptics.error();
@@ -192,7 +196,11 @@ class _PuzzleScreenState extends State<PuzzleScreen>
     } else if (game.lastInputCompletedWord) {
       haptics.wordComplete();
       sounds.wordComplete();
+      _run++;
       _wordPulse++;
+    } else if (game.session?.instantCheck ?? false) {
+      haptics.tap();
+      sounds.note(_run++);
     } else {
       haptics.tap();
       sounds.tap();
@@ -425,90 +433,106 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                         behavior: ScrollConfiguration.of(
                           context,
                         ).copyWith(scrollbars: false),
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(12, 18, 12, 20),
-                          child: Column(
-                            children: [
-                              if (CoachCard.appliesTo(game)) ...[
-                                CoachCard(
-                                  game: game,
-                                  numberClues: settings.numberClues,
-                                ),
-                                const SizedBox(height: 22),
-                              ],
-                              // The board only repaints when the game state actually
-                              // changes — clock ticks repaint just the AppBar text.
-                              RepaintBoundary(
-                                child: reviewing
-                                    // Re-opened solved puzzle: show the FINISHED
-                                    // in-game board read-only — letters the player
-                                    // had hint-revealed keep their distinct
-                                    // "revealed" style, the rest read as confirmed,
-                                    // exactly as the board looked when solved (no
-                                    // flat all-green wash, no cursor/last-move cue).
-                                    ? CipherBoard(
-                                        session: session,
-                                        numberClues: settings.numberClues,
-                                        selected: null,
-                                        errorChecking: false,
-                                        onSelect: (_) {},
-                                      )
-                                    : _celebrating
-                                    // The wave drives navigation from onEnd:
-                                    // animation frames keep the test clock alive (a
-                                    // bare Future.delayed would stall pumpAndSettle).
-                                    ? TweenAnimationBuilder<double>(
-                                        tween: Tween(begin: 0, end: 1),
-                                        duration: const Duration(
-                                          milliseconds: 620,
-                                        ),
-                                        curve: Curves.easeOut,
-                                        onEnd: _goToComplete,
-                                        builder: (context, wave, _) =>
-                                            CipherBoard(
-                                              session: session,
-                                              numberClues: settings.numberClues,
-                                              selected: null,
-                                              errorChecking:
-                                                  settings.errorChecking,
-                                              onSelect: (_) {},
-                                              solveWave: wave,
-                                            ),
-                                      )
-                                    : _Pulse(
-                                        trigger: _wordPulse,
-                                        child: _Shaker(
-                                          trigger: _conflictPulse,
-                                          child: CipherBoard(
+                        // A short quote sits in the middle of its space, a long
+                        // one simply scrolls.
+                        child: LayoutBuilder(
+                          builder: (context, area) => SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: math.max(0, area.maxHeight - 26),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: CoachCard.appliesTo(game)
+                                    ? MainAxisAlignment.start
+                                    : MainAxisAlignment.center,
+                                children: [
+                                  if (CoachCard.appliesTo(game)) ...[
+                                    CoachCard(
+                                      game: game,
+                                      numberClues: settings.numberClues,
+                                    ),
+                                    const SizedBox(height: 22),
+                                  ],
+                                  // The board only repaints when the game state actually
+                                  // changes — clock ticks repaint just the AppBar text.
+                                  RepaintBoundary(
+                                    child: reviewing
+                                        // Re-opened solved puzzle: show the FINISHED
+                                        // in-game board read-only — letters the player
+                                        // had hint-revealed keep their distinct
+                                        // "revealed" style, the rest read as confirmed,
+                                        // exactly as the board looked when solved (no
+                                        // flat all-green wash, no cursor/last-move cue).
+                                        ? CipherBoard(
                                             session: session,
                                             numberClues: settings.numberClues,
-                                            selected: game.selectedCipherLetter,
-                                            selectedIndex: game.selectedIndex,
-                                            lastLockedPositions:
-                                                game.lastLockedPositions,
-                                            lastTyped:
-                                                game.lastTypedCipherLetter,
-                                            errorChecking:
-                                                settings.errorChecking,
-                                            onSelect: (index) {
-                                              haptics.tap();
-                                              game.selectIndex(index);
-                                            },
+                                            selected: null,
+                                            errorChecking: false,
+                                            onSelect: (_) {},
+                                          )
+                                        : _celebrating
+                                        // The wave drives navigation from onEnd:
+                                        // animation frames keep the test clock alive (a
+                                        // bare Future.delayed would stall pumpAndSettle).
+                                        ? TweenAnimationBuilder<double>(
+                                            tween: Tween(begin: 0, end: 1),
+                                            duration: const Duration(
+                                              milliseconds: 620,
+                                            ),
+                                            curve: Curves.easeOut,
+                                            onEnd: _goToComplete,
+                                            builder: (context, wave, _) =>
+                                                CipherBoard(
+                                                  session: session,
+                                                  numberClues:
+                                                      settings.numberClues,
+                                                  selected: null,
+                                                  errorChecking:
+                                                      settings.errorChecking,
+                                                  onSelect: (_) {},
+                                                  solveWave: wave,
+                                                ),
+                                          )
+                                        : _Pulse(
+                                            trigger: _wordPulse,
+                                            child: _Shaker(
+                                              trigger: _conflictPulse,
+                                              child: CipherBoard(
+                                                session: session,
+                                                numberClues:
+                                                    settings.numberClues,
+                                                selected:
+                                                    game.selectedCipherLetter,
+                                                selectedIndex:
+                                                    game.selectedIndex,
+                                                lastLockedPositions:
+                                                    game.lastLockedPositions,
+                                                lastTyped:
+                                                    game.lastTypedCipherLetter,
+                                                errorChecking:
+                                                    settings.errorChecking,
+                                                onSelect: (index) {
+                                                  haptics.tap();
+                                                  game.selectIndex(index);
+                                                },
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                      ),
+                                  ),
+                                  const SizedBox(height: 24),
+                                  Text(
+                                    '— ${session.quote.author}',
+                                    style: TextStyle(
+                                      fontFamily: AppThemes.quoteFont,
+                                      fontStyle: FontStyle.italic,
+                                      fontSize: 15,
+                                      color: palette.textSecondary,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 24),
-                              Text(
-                                '— ${session.quote.author}',
-                                style: TextStyle(
-                                  fontFamily: AppThemes.quoteFont,
-                                  fontStyle: FontStyle.italic,
-                                  fontSize: 15,
-                                  color: palette.textSecondary,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),

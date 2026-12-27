@@ -4,7 +4,6 @@ import 'package:quotecrack/models/pack.dart';
 import 'package:quotecrack/ui/screens/paywall_screen.dart';
 import 'package:quotecrack/ui/screens/puzzle_screen.dart';
 import 'package:quotecrack/ui/widgets/banner_ad_slot.dart';
-import 'package:quotecrack/ui/widgets/hint_bar.dart';
 import 'package:quotecrack/ui/widgets/premium_celebration.dart';
 
 import '../fakes/test_harness.dart';
@@ -41,19 +40,24 @@ void main() {
     await tester.pumpWidget(h.app(const PuzzleScreen()));
     await tester.pump();
 
-    expect(find.text('Reveal letter'), findsOneWidget);
+    expect(find.byKey(const ValueKey('hint-letter')), findsOneWidget);
+    expect(find.text('\u221E'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('hint-more')));
+    await tester.pumpAndSettle();
     expect(find.textContaining('+3'), findsNothing);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
 
     // Unlimited: spending does not decrement.
     final before = h.economy.tokens;
-    await tester.tap(find.text('Reveal letter'));
+    await tester.tap(find.byKey(const ValueKey('hint-letter')));
     await tester.pump();
     expect(h.economy.tokens, before);
 
     h.game.stopTimer();
   });
 
-  testWidgets('free hint bar shows rewarded button that grants tokens', (
+  testWidgets('the hint sheet offers a video that grants tokens', (
     tester,
   ) async {
     final h = await Harness.create();
@@ -63,12 +67,9 @@ void main() {
     await tester.pump();
 
     final before = h.economy.tokens;
-    await tester.tap(
-      find.descendant(
-        of: find.byType(HintBar),
-        matching: find.textContaining('+3'),
-      ),
-    );
+    await tester.tap(find.byKey(const ValueKey('hint-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Watch a video for +3'));
     await tester.pump();
 
     expect(h.ads.rewardedShown, 1);

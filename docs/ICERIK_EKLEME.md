@@ -171,15 +171,12 @@ gerekiyorsa `contentVersion`'ı artırmaktır; rozet kendiliğinden gelir ve gid
 Ses ve raster görseller elle düzenlenmez; üreticilerden çıkar ve kendi kalite
 öz-denetimlerini çalıştırır:
 
-- `python3 tool/generate_sounds.py`: efektler. Her dosya tam sessizlikte
-  başlayıp biter; tepe seviyesi role göre dengelenir (kutlama en gür, tuş
-  vuruşu en hafif).
-- `python3 tool/generate_music.py`: altı farklı sakin müzik parçası
-  (`music_calm_1.wav` … `music_calm_6.wav`), her biri ~72–88 sn, 22.05 kHz
-  mono. Uygulama (MusicService) bunları karıştırıp her biri bir kez çalmadan
-  tekrar etmeden, parça sonlarında birbirine **crossfade** ile geçirir; her
-  parça sessizlikte başlayıp biter, betik klip/DC/sessizlik kontrollerini
-  kendi yapar ve hata varsa durur.
+- `python3 tool/generate_audio.py <v4 klasörü> <v8 klasörü>`: bütün efektler ve
+  altı müzik parçası. Hepsi gerçek bir piyanonun kayıtlarından çalınır
+  (Salamander Grand Piano, Alexander Holm, CC BY 3.0; atıf
+  `assets/audio/CREDITS.txt` dosyasında ve uygulamanın Lisanslar sayfasında).
+  Parçalar telifi bitmiş eserlerdir: Bach, Pachelbel, Schubert, Greensleeves.
+  Doğru harfler sırayla `note_0..11` dizisini tırmanır.
 - `python3 tool/generate_icons.py`: tüm ikonlar, splash, bildirim glifi, web
   ikonları, Play ikonu, feature graphic. `dart run flutter_launcher_icons`
   ÇALIŞTIRMAYIN.

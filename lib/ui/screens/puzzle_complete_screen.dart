@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -19,11 +22,13 @@ import '../../state/progress_controller.dart';
 import '../../state/settings_controller.dart';
 import '../puzzle_launcher.dart';
 import '../theme/app_themes.dart';
+import '../theme/book_style.dart';
 import '../theme/palette.dart';
 import '../widgets/achievement_tile.dart';
 import '../widgets/banner_ad_slot.dart';
 import '../widgets/chapter_strip.dart';
 import '../widgets/confetti_burst.dart';
+import '../widgets/quote_card.dart';
 import '../widgets/scale_safe.dart';
 import '../widgets/stat_chip.dart';
 import 'home_screen.dart';
@@ -40,6 +45,7 @@ class PuzzleCompleteScreen extends StatefulWidget {
 
 class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
   bool _recorded = false;
+  final GlobalKey _cardKey = GlobalKey();
   List<Achievement> _newAchievements = const [];
 
   /// The daily streak AFTER this solve is recorded. Captured post-record (the
@@ -156,8 +162,6 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
     final settingsController = context.watch<SettingsController>();
     final session = game.session;
     final scheme = Theme.of(context).colorScheme;
-    final palette = Theme.of(context).extension<GamePalette>()!;
-    final motion = !MediaQuery.of(context).disableAnimations;
     final l10n = AppLocalizations.of(context);
 
     // The one-time streak-protection invite: the moment a player finishes
@@ -213,69 +217,11 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
                           child: ListView(
                             padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
                             children: [
-                              // A small celebratory pop on entrance (skipped when the
-                              // system "remove animations" setting is on).
-                              if (motion)
-                                TweenAnimationBuilder<double>(
-                                  tween: Tween(begin: 0.4, end: 1),
-                                  duration: const Duration(milliseconds: 420),
-                                  curve: Curves.elasticOut,
-                                  builder: (context, scale, child) =>
-                                      Transform.scale(
-                                        scale: scale,
-                                        child: child,
-                                      ),
-                                  child: Icon(
-                                    Icons.check_circle_outline,
-                                    size: 48,
-                                    color: palette.success,
-                                  ),
-                                )
-                              else
-                                Icon(
-                                  Icons.check_circle_outline,
-                                  size: 48,
-                                  color: palette.success,
-                                ),
-                              const SizedBox(height: 14),
-                              _StaggeredEntrance(
-                                index: 1,
-                                child: Text(
-                                  '\u{201C}${quote.text}\u{201D}',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontFamily: AppThemes.quoteFont,
-                                    fontSize: 22,
-                                    height: 1.45,
-                                    color: scheme.onSurface,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              _StaggeredEntrance(
-                                index: 2,
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      '\u{2014} ${quote.author}',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontFamily: AppThemes.quoteFont,
-                                        fontStyle: FontStyle.italic,
-                                        fontSize: 16,
-                                        color: palette.textSecondary,
-                                      ),
-                                    ),
-                                    Text(
-                                      quote.source,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: palette.textFaint,
-                                      ),
-                                    ),
-                                  ],
+                              _PageTurn(
+                                child: QuoteCard(
+                                  quote: quote,
+                                  style: _binding(game),
+                                  boundaryKey: _cardKey,
                                 ),
                               ),
                               // Optional "About this quote" context — rendered
@@ -461,11 +407,34 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
     );
   }
 
-  void _shareQuote(Quote quote) {
-    const ShareService().share(
-      '\u{201C}${quote.text}\u{201D}\n\u{2014} ${quote.author}\n\n'
-      '${AppConfig.appName}: ${AppConfig.listingUrl}',
+  /// The cloth of the book this puzzle belongs to: its pack, its chapter, or
+  /// for the daily the pack its quote was drawn from.
+  static BookStyle _binding(GameController game) {
+    final level = game.level;
+    if (level != null) {
+      return BookStyle.forChapter(ChapterStrip.chapterOf(level));
+    }
+    return BookStyle.forPack(
+      game.originPackId ?? game.session?.quote.category ?? 'literature',
     );
+  }
+
+  /// Shares the card as a picture with the quote and the store link as text.
+  /// Falls back to text alone if the picture can't be made.
+  Future<void> _shareQuote(Quote quote) async {
+    final text =
+        '${quote.quoted}\n\u{2014} ${quote.author}\n\n'
+        '${AppConfig.appName}: ${AppConfig.listingUrl}';
+    Uint8List? png;
+    try {
+      final image = await QuoteCard.capture(_cardKey);
+      final data = await image?.toByteData(format: ui.ImageByteFormat.png);
+      image?.dispose();
+      png = data?.buffer.asUint8List();
+    } catch (_) {
+      png = null;
+    }
+    await const ShareService().share(text, png: png);
   }
 
   void _shareDaily(BuildContext context) {
@@ -762,6 +731,34 @@ class _AboutQuoteCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The finished page swings up into place, like a leaf being turned over.
+class _PageTurn extends StatelessWidget {
+  const _PageTurn({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 640),
+      curve: Curves.easeOutBack,
+      child: child,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform(
+          alignment: Alignment.bottomCenter,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, .0011)
+            ..rotateX((1 - t) * 1.1),
+          child: child,
+        ),
       ),
     );
   }
