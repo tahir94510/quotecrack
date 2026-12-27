@@ -23,6 +23,10 @@ concurrency:
 # kosar (16 Haziran 2026'da zaten varsayilan oluyor).
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+  # Pinned on purpose: with a floating "stable" a new Flutter release broke the
+  # Android build with no change in this repo (Gradle floor, December 2026).
+  # Raise it together with android/settings.gradle.kts and the Gradle wrapper.
+  FLUTTER_VERSION: '3.50.4'
 
 jobs:
   analyze-test:
@@ -33,6 +37,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test
@@ -71,6 +76,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
       # versionCode = commit sayisi (monoton artar) -> her push benzersiz, artan
@@ -100,6 +106,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
       - name: Materialize signing config from secrets
@@ -153,6 +160,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
       # --pwa-strategy=none: service worker olmasin ki onizleme asla

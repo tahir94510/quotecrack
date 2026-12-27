@@ -381,30 +381,37 @@ class BookCoverPainter extends CustomPainter {
         for (final s in [1.0, -1.0]) {
           c.drawPath(
             Path()
-              ..moveTo(0, .32)
-              ..quadraticBezierTo(.34 * s, .2, .26 * s, -.24),
+              ..moveTo(0, .34)
+              ..cubicTo(.2 * s, .3, .32 * s, .08, .2 * s, -.26),
             p,
           );
+          // Pointed leaves in pairs along the stem, tips up and outwards.
           for (final (x, y, a) in [
-            (.1, .28, .9),
-            (.2, .2, .55),
-            (.27, .07, .2),
-            (.29, -.08, -.1),
-            (.27, -.22, -.35),
+            (.1, .3, 1.15),
+            (.2, .18, .8),
+            (.25, .04, .45),
+            (.25, -.1, .15),
           ]) {
-            c.save();
-            c.translate(x * s, y);
-            c.rotate(a * s);
-            c.drawOval(
-              Rect.fromCenter(
-                center: Offset(.07 * s, -.05),
-                width: .085,
-                height: .19,
-              ),
-              p,
-            );
-            c.restore();
+            for (final side in [1.0, -1.0]) {
+              c.save();
+              c.translate(x * s, y);
+              c.rotate((a + side * .62) * s);
+              c.drawPath(
+                Path()
+                  ..quadraticBezierTo(.075, -.08, 0, -.19)
+                  ..quadraticBezierTo(-.075, -.08, 0, 0),
+                p,
+              );
+              c.restore();
+            }
           }
+          c.drawPath(
+            Path()
+              ..moveTo(.2 * s, -.26)
+              ..quadraticBezierTo(.27 * s, -.34, .17 * s, -.42)
+              ..quadraticBezierTo(.12 * s, -.34, .2 * s, -.26),
+            p,
+          );
         }
       case Ornament.hearts:
         c.drawPath(
