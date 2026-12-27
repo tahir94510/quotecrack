@@ -61,8 +61,9 @@ class _PuzzleScreenState extends State<PuzzleScreen>
 
   /// Bumped to pulse the Hint button; the rewarded button has its own counter
   /// so a state flip (e.g. tokens hitting zero) never spuriously pulses either.
+  int _spotNudge = 0;
   int _hintNudge = 0;
-  int _rewardedNudge = 0;
+  int _moreNudge = 0;
 
   /// How many times we have nudged during the CURRENT idle stretch. Capped so a
   /// player who simply paused to think isn't pestered; any input resets it.
@@ -145,12 +146,15 @@ class _PuzzleScreenState extends State<PuzzleScreen>
     final canReveal = economy.canUseHint && game.canRevealMore;
     final rewardedReady =
         !economy.premium && ads.supported && ads.rewardedAvailable.value;
-    if (!canReveal && !rewardedReady) return; // nothing helpful to point at
+    if (_nudgeCount > 0 && !canReveal && !rewardedReady) return;
     setState(() {
-      if (canReveal) {
+      // The free helper first; what costs a hint only if that didn't help.
+      if (_nudgeCount == 0) {
+        _spotNudge++;
+      } else if (canReveal) {
         _hintNudge++;
       } else {
-        _rewardedNudge++;
+        _moreNudge++;
       }
       _nudgeCount++;
     });
@@ -363,8 +367,9 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                   ? l10n.levelTitle(game.level!)
                   // The difficulty enum names match the difficulty pack ids, so
                   // we reuse their already-localized titles (Beginner→Başlangıç…).
-                  : Pack.byId(session.quote.difficulty.name)
-                        .localizedTitle(l10n),
+                  : Pack.byId(
+                      session.quote.difficulty.name,
+                    ).localizedTitle(l10n),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -417,8 +422,9 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                       // mid-scroll, re-centering the Wrap and nudging the board
                       // sideways. Removing it keeps the board width rock-stable.
                       child: ScrollConfiguration(
-                        behavior: ScrollConfiguration.of(context)
-                            .copyWith(scrollbars: false),
+                        behavior: ScrollConfiguration.of(
+                          context,
+                        ).copyWith(scrollbars: false),
                         child: SingleChildScrollView(
                           padding: const EdgeInsets.fromLTRB(12, 18, 12, 20),
                           child: Column(
@@ -570,33 +576,32 @@ class _PuzzleScreenState extends State<PuzzleScreen>
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 HintBar(
+                                  spotNudge: _spotNudge,
                                   hintNudge: _hintNudge,
-                                  rewardedNudge: _rewardedNudge,
+                                  moreNudge: _moreNudge,
                                   simple: game.level == 1,
+                                  onPrev: game.canMovePrev
+                                      ? () {
+                                          haptics.tap();
+                                          game.moveSelection(-1);
+                                        }
+                                      : null,
+                                  onNext: game.canMoveNext
+                                      ? () {
+                                          haptics.tap();
+                                          game.moveSelection(1);
+                                        }
+                                      : null,
                                 ),
-                                // Breathing room so the hint row and the
-                                // undo/redo/navigation strip don't read as one
-                                // cramped cluster.
-                                const SizedBox(height: 10),
-                                // The first level needs no cursor strip: every
-                                // gap can be tapped and there is nothing to undo.
-                                if (game.level != 1)
+                                // Undo and redo only mean something in the
+                                // classic mode, where a guess can be wrong
+                                // without saying so.
+                                if (game.level != 1 && !session.instantCheck)
                                   BoardControls(
-                                    onPrev: () {
-                                      haptics.tap();
-                                      game.moveSelection(-1);
-                                    },
-                                    onNext: () {
-                                      haptics.tap();
-                                      game.moveSelection(1);
-                                    },
                                     onUndo: _onUndo,
                                     onRedo: _onRedo,
-                                    canPrev: game.canMovePrev,
-                                    canNext: game.canMoveNext,
                                     canUndo: game.canUndo,
                                     canRedo: game.canRedo,
-                                    showHistory: !session.instantCheck,
                                   ),
                                 const SizedBox(height: 4),
                                 PuzzleKeyboard(

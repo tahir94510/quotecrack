@@ -1203,36 +1203,6 @@ abstract class AppLocalizations {
   /// **'Hundred Mornings'**
   String get achTitleDaily100;
 
-  /// No description provided for @hintRevealLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'Reveal letter'**
-  String get hintRevealLetter;
-
-  /// No description provided for @hintRevealLetterCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Reveal letter ({count})'**
-  String hintRevealLetterCount(int count);
-
-  /// No description provided for @hintRevealWord.
-  ///
-  /// In en, this message translates to:
-  /// **'Reveal word'**
-  String get hintRevealWord;
-
-  /// No description provided for @hintRevealWordCost.
-  ///
-  /// In en, this message translates to:
-  /// **'Reveal word (-{count})'**
-  String hintRevealWordCost(int count);
-
-  /// No description provided for @hintTokensAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'+{count} hints added'**
-  String hintTokensAdded(int count);
-
   /// No description provided for @adNoVideo.
   ///
   /// In en, this message translates to:
@@ -1400,6 +1370,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You solved every level. New ones arrive with updates.'**
   String get journeyDone;
+
+  /// No description provided for @hintSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Where?'**
+  String get hintSpot;
+
+  /// No description provided for @hintLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get hintLetter;
+
+  /// No description provided for @hintWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Word'**
+  String get hintWord;
+
+  /// No description provided for @hintMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints'**
+  String get hintMore;
+
+  /// No description provided for @hintSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hints'**
+  String get hintSheetTitle;
+
+  /// No description provided for @hintHowSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Points to the word that is closest to finished. Always free.'**
+  String get hintHowSpot;
+
+  /// No description provided for @hintHowLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the letter you picked, everywhere it appears. Uses 1 hint.'**
+  String get hintHowLetter;
+
+  /// No description provided for @hintHowWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the whole word. Uses 1 hint for each missing letter.'**
+  String get hintHowWord;
+
+  /// No description provided for @hintEarnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to earn more'**
+  String get hintEarnTitle;
+
+  /// No description provided for @hintEarnSolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a puzzle without using a hint'**
+  String get hintEarnSolve;
+
+  /// No description provided for @hintEarnDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the daily puzzle'**
+  String get hintEarnDaily;
+
+  /// No description provided for @hintEarnChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a chapter of 10 levels'**
+  String get hintEarnChapter;
+
+  /// No description provided for @hintWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a video for +{count}'**
+  String hintWatch(int count);
+
+  /// No description provided for @hintWatchLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'No video is ready right now'**
+  String get hintWatchLoading;
+
+  /// No description provided for @hintUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited hints with Premium'**
+  String get hintUnlimited;
+
+  /// No description provided for @hintSpotOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Look here: one letter is missing.'**
+  String get hintSpotOne;
+
+  /// No description provided for @hintSpotMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this word: {count} letters are missing.'**
+  String hintSpotMany(int count);
+
+  /// No description provided for @hintBalanceLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hint left} other{{count} hints left}}'**
+  String hintBalanceLeft(int count);
+
+  /// No description provided for @hintEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 hint} other{+{count} hints}}'**
+  String hintEarned(int count);
 }
 
 class _AppLocalizationsDelegate

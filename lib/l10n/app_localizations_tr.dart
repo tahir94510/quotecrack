@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -631,27 +630,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get achTitleDaily100 => 'Yüz Sabah';
 
   @override
-  String get hintRevealLetter => 'Harf aç';
-
-  @override
-  String hintRevealLetterCount(int count) {
-    return 'Harf aç ($count)';
-  }
-
-  @override
-  String get hintRevealWord => 'Kelimeyi aç';
-
-  @override
-  String hintRevealWordCost(int count) {
-    return 'Kelimeyi aç (-$count)';
-  }
-
-  @override
-  String hintTokensAdded(int count) {
-    return '+$count ipucu eklendi';
-  }
-
-  @override
   String get adNoVideo => 'Şu anda video yok. Lütfen birazdan tekrar dene.';
 
   @override
@@ -750,4 +728,84 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get journeyDone =>
       'Tüm seviyeleri çözdün. Yenileri güncellemelerle gelecek.';
+
+  @override
+  String get hintSpot => 'Nereye?';
+
+  @override
+  String get hintLetter => 'Harf';
+
+  @override
+  String get hintWord => 'Kelime';
+
+  @override
+  String get hintMore => 'İpuçları';
+
+  @override
+  String get hintSheetTitle => 'İpuçların';
+
+  @override
+  String get hintHowSpot =>
+      'Bitmesine en az kalan kelimeyi gösterir. Her zaman ücretsiz.';
+
+  @override
+  String get hintHowLetter =>
+      'Seçtiğin harfi geçtiği her yerde açar. 1 ipucu harcar.';
+
+  @override
+  String get hintHowWord =>
+      'Kelimenin tamamını açar. Eksik her harf için 1 ipucu harcar.';
+
+  @override
+  String get hintEarnTitle => 'Nasıl kazanırsın';
+
+  @override
+  String get hintEarnSolve => 'Bir bulmacayı ipucu kullanmadan bitir';
+
+  @override
+  String get hintEarnDaily => 'Günün bulmacasını çöz';
+
+  @override
+  String get hintEarnChapter => '10 seviyelik bir bölümü bitir';
+
+  @override
+  String hintWatch(int count) {
+    return 'Video izle, +$count kazan';
+  }
+
+  @override
+  String get hintWatchLoading => 'Şu an hazır video yok';
+
+  @override
+  String get hintUnlimited => 'Premium ile sınırsız ipucu';
+
+  @override
+  String get hintSpotOne => 'Buraya bak: tek harf eksik.';
+
+  @override
+  String hintSpotMany(int count) {
+    return 'Bu kelimeyi dene: $count harf eksik.';
+  }
+
+  @override
+  String hintBalanceLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ipucun var',
+      one: '1 ipucun var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hintEarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count ipucu',
+      one: '+1 ipucu',
+    );
+    return '$_temp0';
+  }
 }

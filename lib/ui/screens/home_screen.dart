@@ -20,6 +20,7 @@ import '../../state/progress_controller.dart';
 import '../../state/settings_controller.dart';
 import '../puzzle_launcher.dart';
 import '../theme/app_themes.dart';
+import '../theme/book_style.dart';
 import '../theme/palette.dart';
 import '../widgets/banner_ad_slot.dart';
 import '../widgets/brand_mark.dart';
@@ -265,7 +266,8 @@ class _LevelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final brightness = Theme.of(context).brightness;
+    // Every chapter has its own binding, so finishing one opens a new volume.
+    final binding = BookStyle.forChapter(ChapterStrip.chapterOf(level));
     final q = quote;
     final challenge = StarterLetters.isChallengeLevel(level);
 
@@ -278,126 +280,125 @@ class _LevelCard extends StatelessWidget {
       child: Material(
         borderRadius: BorderRadius.circular(22),
         clipBehavior: Clip.antiAlias,
-        color: HeroColors.surface(brightness),
+        color: binding.cloth,
         child: InkWell(
           onTap: q == null ? null : play,
-          child: Ink(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  HeroColors.surface(brightness),
-                  HeroColors.surfaceDeep(brightness),
-                ],
-              ),
+          child: CustomPaint(
+            painter: BookCoverPainter(
+              binding,
+              hinge: false,
+              frame: false,
+              tile: 58,
+              strength: .13,
             ),
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.chapterLabel(ChapterStrip.chapterOf(level)),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.4,
-                          color: HeroColors.gold,
-                        ),
-                      ),
-                    ),
-                    if (challenge && q != null)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.whatshot_outlined,
-                            size: 16,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.chapterLabel(ChapterStrip.chapterOf(level)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.4,
                             color: HeroColors.gold,
                           ),
-                          const SizedBox(width: 4),
-                          Text(
-                            l10n.challengeLevel,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
-                              color: HeroColors.ink,
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.levelTitle(level),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: AppThemes.quoteFont,
-                    fontVariations: [FontVariation('wght', 600)],
-                    fontSize: 34,
-                    height: 1.15,
-                    color: HeroColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                if (q == null)
-                  Text(
-                    l10n.journeyDone,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      height: 1.4,
-                      color: HeroColors.inkSoft,
-                    ),
-                  )
-                else ...[
-                  _BoardPeek(
-                    quote: q,
-                    missing: PuzzleLauncher.missingFor(
-                      q,
-                      startingLetters: startingLetters,
-                      level: level,
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  ChapterStrip(
-                    level: level,
-                    doneColor: HeroColors.gold,
-                    idleColor: Color.alphaBlend(
-                      HeroColors.ink.withValues(alpha: .28),
-                      HeroColors.surfaceDeep(brightness),
-                    ),
-                    lineColor: HeroColors.ink.withValues(alpha: .22),
-                  ),
-                  const SizedBox(height: 18),
-                  Selector<GameController, bool>(
-                    selector: (_, game) => game.hasInProgress(q.id),
-                    builder: (context, inProgress, _) => FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: HeroColors.gold,
-                        foregroundColor: HeroColors.onGold,
-                        minimumSize: const Size.fromHeight(54),
-                        textStyle: const TextStyle(
-                          fontFamily: AppThemes.uiFont,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      onPressed: play,
-                      icon: const Icon(Icons.play_arrow_rounded, size: 24),
-                      label: Text(
-                        inProgress ? l10n.continuePlaying : l10n.playLevel,
-                      ),
+                      if (challenge && q != null)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.whatshot_outlined,
+                              size: 16,
+                              color: HeroColors.gold,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              l10n.challengeLevel,
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: HeroColors.ink,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.levelTitle(level),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: AppThemes.quoteFont,
+                      fontVariations: [FontVariation('wght', 600)],
+                      fontSize: 34,
+                      height: 1.15,
+                      color: HeroColors.ink,
                     ),
                   ),
+                  const SizedBox(height: 14),
+                  if (q == null)
+                    Text(
+                      l10n.journeyDone,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        height: 1.4,
+                        color: HeroColors.inkSoft,
+                      ),
+                    )
+                  else ...[
+                    _BoardPeek(
+                      quote: q,
+                      missing: PuzzleLauncher.missingFor(
+                        q,
+                        startingLetters: startingLetters,
+                        level: level,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    ChapterStrip(
+                      level: level,
+                      doneColor: HeroColors.gold,
+                      idleColor: Color.alphaBlend(
+                        HeroColors.ink.withValues(alpha: .28),
+                        binding.deep,
+                      ),
+                      lineColor: HeroColors.ink.withValues(alpha: .22),
+                    ),
+                    const SizedBox(height: 18),
+                    Selector<GameController, bool>(
+                      selector: (_, game) => game.hasInProgress(q.id),
+                      builder: (context, inProgress, _) => FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: HeroColors.gold,
+                          foregroundColor: HeroColors.onGold,
+                          minimumSize: const Size.fromHeight(54),
+                          textStyle: const TextStyle(
+                            fontFamily: AppThemes.uiFont,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        onPressed: play,
+                        icon: const Icon(Icons.play_arrow_rounded, size: 24),
+                        label: Text(
+                          inProgress ? l10n.continuePlaying : l10n.playLevel,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -760,9 +761,9 @@ class _SmallTile extends StatelessWidget {
         child: Card(
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: builder)),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: builder)),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
               child: Column(
@@ -822,8 +823,9 @@ class _PremiumRow extends StatelessWidget {
       child: Card(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const PaywallScreen())),
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const PaywallScreen())),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 13, 12, 13),
             child: Row(

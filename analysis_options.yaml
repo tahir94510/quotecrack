@@ -9,6 +9,18 @@
 # packages, and plugins designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  errors:
+    # Flutter 3.47+ marks the bundled material library itself as deprecated in
+    # favour of the separate material_ui package. Every file imports it, so the
+    # notice drowns real findings (and fails CI). Remove this once the app has
+    # moved to material_ui.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - web/**
+
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`

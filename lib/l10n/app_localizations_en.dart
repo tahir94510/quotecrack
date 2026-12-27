@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -627,27 +626,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achTitleDaily100 => 'Hundred Mornings';
 
   @override
-  String get hintRevealLetter => 'Reveal letter';
-
-  @override
-  String hintRevealLetterCount(int count) {
-    return 'Reveal letter ($count)';
-  }
-
-  @override
-  String get hintRevealWord => 'Reveal word';
-
-  @override
-  String hintRevealWordCost(int count) {
-    return 'Reveal word (-$count)';
-  }
-
-  @override
-  String hintTokensAdded(int count) {
-    return '+$count hints added';
-  }
-
-  @override
   String get adNoVideo =>
       'No video is available right now. Please try again in a moment.';
 
@@ -746,4 +724,84 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journeyDone =>
       'You solved every level. New ones arrive with updates.';
+
+  @override
+  String get hintSpot => 'Where?';
+
+  @override
+  String get hintLetter => 'Letter';
+
+  @override
+  String get hintWord => 'Word';
+
+  @override
+  String get hintMore => 'Hints';
+
+  @override
+  String get hintSheetTitle => 'Your hints';
+
+  @override
+  String get hintHowSpot =>
+      'Points to the word that is closest to finished. Always free.';
+
+  @override
+  String get hintHowLetter =>
+      'Opens the letter you picked, everywhere it appears. Uses 1 hint.';
+
+  @override
+  String get hintHowWord =>
+      'Opens the whole word. Uses 1 hint for each missing letter.';
+
+  @override
+  String get hintEarnTitle => 'How to earn more';
+
+  @override
+  String get hintEarnSolve => 'Finish a puzzle without using a hint';
+
+  @override
+  String get hintEarnDaily => 'Solve the daily puzzle';
+
+  @override
+  String get hintEarnChapter => 'Finish a chapter of 10 levels';
+
+  @override
+  String hintWatch(int count) {
+    return 'Watch a video for +$count';
+  }
+
+  @override
+  String get hintWatchLoading => 'No video is ready right now';
+
+  @override
+  String get hintUnlimited => 'Unlimited hints with Premium';
+
+  @override
+  String get hintSpotOne => 'Look here: one letter is missing.';
+
+  @override
+  String hintSpotMany(int count) {
+    return 'Try this word: $count letters are missing.';
+  }
+
+  @override
+  String hintBalanceLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hints left',
+      one: '1 hint left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hintEarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count hints',
+      one: '+1 hint',
+    );
+    return '$_temp0';
+  }
 }

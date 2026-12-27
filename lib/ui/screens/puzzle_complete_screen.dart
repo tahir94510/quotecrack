@@ -48,6 +48,9 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
   /// hidden until this is >= 1 so a meaningless "0-day streak" never shows.
   int _streak = 0;
 
+  /// Hints this solve paid out, shown as a chip; 0 hides it.
+  int _earnedHints = 0;
+
   @override
   void initState() {
     super.initState();
@@ -94,7 +97,13 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
     }
 
     if (firstSolve) {
-      economy.onPuzzleCompleted();
+      final level = game.level;
+      final earned = economy.onPuzzleCompleted(
+        clean: game.hintsUsed == 0,
+        daily: game.isDaily,
+        chapterDone: level != null && level % AppConfig.levelsPerChapter == 0,
+      );
+      if (mounted) setState(() => _earnedHints = earned);
       // The interstitial (every Nth solve, with a cooldown) waits until the
       // player has read the quote and moves on; see [_leave]. It never covers
       // the result itself. The review prompt fires once, after the Nth solve.
@@ -143,7 +152,6 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
   @override
   Widget build(BuildContext context) {
     final game = context.read<GameController>();
-    final progress = context.read<ProgressController>();
     final repo = context.read<QuoteRepository>();
     final settingsController = context.watch<SettingsController>();
     final session = game.session;
@@ -308,6 +316,11 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
                                       icon: Icons.lightbulb_outline,
                                       label: l10n.solveHints(game.hintsUsed),
                                     ),
+                                    if (_earnedHints > 0)
+                                      StatChip(
+                                        icon: Icons.add_circle_outline,
+                                        label: l10n.hintEarned(_earnedHints),
+                                      ),
                                     // Only show the streak chip once there is a
                                     // real streak (>=1) — a "0 day streak" is
                                     // meaningless.

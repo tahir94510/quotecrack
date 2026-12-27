@@ -932,6 +932,52 @@ class GameController extends ChangeNotifier {
     return true;
   }
 
+  /// The free "where should I look?" hint: moves the cursor to the word that is
+  /// closest to finished (fewest different letters missing; the longer word
+  /// wins a tie, because it gives more context) and returns how many letters it
+  /// still needs. Asking again right away offers the next best word. Returns 0
+  /// when there is nothing left to point at.
+  int spotNextWord() {
+    final s = _session;
+    if (s == null || _completed || _reviewingSolved) return 0;
+    final words = <({int index, int start, int missing, int length})>[];
+    var pos = 0;
+    final parts = s.cipherText.split(' ');
+    for (var w = 0; w < parts.length; w++) {
+      final open = <String>{
+        for (final ch in parts[w].split(''))
+          if (s.cipherLetters.contains(ch) && !s.isGuessCorrect(ch)) ch,
+      };
+      if (open.isNotEmpty) {
+        final start = [
+          for (var i = pos; i < pos + parts[w].length; i++)
+            if (open.contains(s.cipherText[i]) && _isEditableIndex(s, i)) i,
+        ].firstOrNull;
+        if (start != null) {
+          words.add((
+            index: w,
+            start: start,
+            missing: open.length,
+            length: parts[w].length,
+          ));
+        }
+      }
+      pos += parts[w].length + 1;
+    }
+    if (words.isEmpty) return 0;
+    words.sort((a, b) {
+      final byMissing = a.missing.compareTo(b.missing);
+      if (byMissing != 0) return byMissing;
+      final byLength = b.length.compareTo(a.length);
+      return byLength != 0 ? byLength : a.index.compareTo(b.index);
+    });
+    final last = words.indexWhere((w) => w.start == _selectedIndex);
+    final pick = words[(last + 1) % words.length];
+    _selectedIndex = pick.start;
+    notifyListeners();
+    return pick.missing;
+  }
+
   /// Distinct not-yet-correct cipher letters in the word under the cursor —
   /// the word hint's token cost. A word reveal is exactly that many targeted
   /// letter reveals, priced identically, so it lives on the same economy as

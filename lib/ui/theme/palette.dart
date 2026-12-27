@@ -103,10 +103,10 @@ class GamePalette extends ThemeExtension<GamePalette> {
   /// decorative labels where full secondary weight would be too heavy.
   final Color textFaint;
 
-  // "Ink & Gold" identity: warm ink/charcoal surfaces, champagne-gold accents
-  // (replacing the old slate-blue), and a refined garnet for conflicts/errors
-  // (replacing the garish coral). One accent family across every theme keeps
-  // the brand consistent everywhere.
+  // Cloth, ink and gold: each theme has its own room (green cloth by day, a
+  // green-black library by night, oxblood leather in sepia), while the board
+  // speaks one language everywhere: gold = cursor and hints, green = right,
+  // garnet = wrong.
 
   /// Standard accents; [colorblind] swaps red/green semantics for
   /// blue/orange ones, [highContrast] switches to the WCAG-AAA-tuned variant.
@@ -159,11 +159,11 @@ class GamePalette extends ThemeExtension<GamePalette> {
               ? const Color(0xFF0072B2)
               : const Color(0xFF1B6E60),
           keyBg: const Color(0xFFFFFDF8),
-          keyUsedBg: const Color(0xFFECE6D9),
+          keyUsedBg: const Color(0xFFEFE3C6),
           keyText: const Color(0xFF211E1A),
           keyUsedText: const Color(0xFF7C7263),
           keyDisabledText: const Color(0xFF6B6150),
-          keyLockedBg: const Color(0xFFDCD3BF),
+          keyLockedBg: const Color(0xFFF0ECE2),
           success: colorblind
               ? const Color(0xFF0072B2)
               : const Color(0xFF55714A),
@@ -200,11 +200,11 @@ class GamePalette extends ThemeExtension<GamePalette> {
     revealed: colorblind ? const Color(0xFF6E3350) : const Color(0xFF684E10),
     confirmed: colorblind ? const Color(0xFF00517F) : const Color(0xFF165C50),
     keyBg: const Color(0xFFFFFDF8),
-    keyUsedBg: const Color(0xFFECE6D9),
+    keyUsedBg: const Color(0xFFEFE3C6),
     keyText: const Color(0xFF211E1A),
     keyUsedText: const Color(0xFF6F6659),
     keyDisabledText: const Color(0xFF645A4B),
-    keyLockedBg: const Color(0xFFDCD3BF),
+    keyLockedBg: const Color(0xFFF0ECE2),
     success: colorblind ? const Color(0xFF005687) : const Color(0xFF42583A),
     streakFlame: const Color(0xFF996517),
     textSecondary: const Color(0xFF565344),
@@ -249,12 +249,12 @@ class GamePalette extends ThemeExtension<GamePalette> {
           confirmed: colorblind
               ? const Color(0xFF6FC1F0)
               : const Color(0xFF6FC8B3),
-          keyBg: const Color(0xFF262219),
-          keyUsedBg: const Color(0xFF1A1712),
+          keyBg: const Color(0xFF2A332F),
+          keyUsedBg: const Color(0xFF3A3423),
           keyText: const Color(0xFFF2EDE2),
           keyUsedText: const Color(0xFF807969),
           keyDisabledText: const Color(0xFF8E8473),
-          keyLockedBg: const Color(0xFF322B1D),
+          keyLockedBg: const Color(0xFF171D1A),
           success: colorblind
               ? const Color(0xFF56B4E9)
               : const Color(0xFF9CB58A),
@@ -290,12 +290,12 @@ class GamePalette extends ThemeExtension<GamePalette> {
         ? const Color(0xFFF0BAD8)
         : const Color(0xFFD9B25A), // 9.1:1 already
     confirmed: colorblind ? const Color(0xFF8FD0FF) : const Color(0xFF6FC8B3),
-    keyBg: const Color(0xFF262219),
-    keyUsedBg: const Color(0xFF1A1712),
+    keyBg: const Color(0xFF2A332F),
+    keyUsedBg: const Color(0xFF3A3423),
     keyText: const Color(0xFFF2EDE2),
     keyUsedText: const Color(0xFF87806F),
     keyDisabledText: const Color(0xFF9B9283),
-    keyLockedBg: const Color(0xFF322B1D),
+    keyLockedBg: const Color(0xFF171D1A),
     success: colorblind ? const Color(0xFF56B4E9) : const Color(0xFF9CB58A),
     streakFlame: const Color(0xFFE0A84A),
     textSecondary: const Color(0xFFB0A998),
@@ -345,11 +345,11 @@ class GamePalette extends ThemeExtension<GamePalette> {
               ? const Color(0xFF00639B)
               : const Color(0xFF276E58),
           keyBg: const Color(0xFFFBF3E4),
-          keyUsedBg: const Color(0xFFE8D8BC),
+          keyUsedBg: const Color(0xFFEBD6AC),
           keyText: const Color(0xFF3A2E1C),
           keyUsedText: const Color(0xFF7E6A4B),
           keyDisabledText: const Color(0xFF6F5C3E),
-          keyLockedBg: const Color(0xFFD8C6A3),
+          keyLockedBg: const Color(0xFFEFE4D0),
           // Greens deepened so both variants clear AA on sepia (normal 4.85, cb 6.33).
           success: colorblind
               ? const Color(0xFF00598C)
@@ -385,11 +385,11 @@ class GamePalette extends ThemeExtension<GamePalette> {
     revealed: colorblind ? const Color(0xFF632D47) : const Color(0xFF624A1A),
     confirmed: colorblind ? const Color(0xFF004C77) : const Color(0xFF1F5746),
     keyBg: const Color(0xFFFBF3E4),
-    keyUsedBg: const Color(0xFFE8D8BC),
+    keyUsedBg: const Color(0xFFEBD6AC),
     keyText: const Color(0xFF3A2E1C),
     keyUsedText: const Color(0xFF6E5D41),
     keyDisabledText: const Color(0xFF625137),
-    keyLockedBg: const Color(0xFFD8C6A3),
+    keyLockedBg: const Color(0xFFEFE4D0),
     success: colorblind ? const Color(0xFF00517F) : const Color(0xFF3D5334),
     streakFlame: const Color(0xFF995B0E),
     textSecondary: const Color(0xFF594C33),

@@ -15,13 +15,14 @@ abstract final class AppThemes {
     required bool colorblind,
     bool highContrast = false,
   }) {
-    // Warm ivory "paper", deep ink text, antique-gold primary. High contrast
-    // deepens the gold so off-white button text clears AAA (7.20:1, was 4.9).
-    const surface = Color(0xFFF7F4EC);
+    // "Library by day": clean paper, deep ink, bottle-green cloth for everything
+    // you can press. Gold is kept for the cursor and for hints, so it always
+    // means something. High contrast deepens the green past AAA.
+    const surface = Color(0xFFF8F5EE);
     const onSurface = Color(0xFF211E1A);
     final primary = highContrast
-        ? const Color(0xFF6D5217)
-        : const Color(0xFF936F1F);
+        ? const Color(0xFF17463B)
+        : const Color(0xFF1F5A4C);
     return _base(
       brightness: Brightness.light,
       surface: surface,
@@ -38,9 +39,10 @@ abstract final class AppThemes {
   }
 
   static ThemeData dark({required bool colorblind, bool highContrast = false}) {
-    // Deep warm "ink" charcoal, ivory text, champagne-gold primary. The gold
-    // already reads 9.1:1 over the ink onPrimary, so high contrast keeps it.
-    const surface = Color(0xFF161512);
+    // "Library by night": green-black walls, ivory text, champagne-gold
+    // primary. The gold already reads 9:1 over the ink onPrimary, so high
+    // contrast keeps it.
+    const surface = Color(0xFF121715);
     const onSurface = Color(0xFFF2EDE2);
     const primary = Color(0xFFD9B25A);
     return _base(
@@ -49,7 +51,7 @@ abstract final class AppThemes {
       onSurface: onSurface,
       primary: primary,
       onPrimary: const Color(0xFF161512),
-      cardColor: const Color(0xFF211F1A),
+      cardColor: const Color(0xFF1C2320),
       highContrast: highContrast,
       palette: GamePalette.dark(
         colorblind: colorblind,
@@ -64,12 +66,11 @@ abstract final class AppThemes {
   }) {
     const surface = Color(0xFFF4EBDC);
     const onSurface = Color(0xFF3A2E1C);
-    // Deepened from 0xFF9C7B33 so off-white button text on the gold primary
-    // clears WCAG AA (4.95:1, was 3.90); also lifts every primary-on-surface
-    // accent's contrast in sepia. High contrast deepens further to AAA (7.14).
+    // "Old leather": oxblood on aged paper, so sepia is a room of its own and
+    // not a yellower light theme.
     final primary = highContrast
-        ? const Color(0xFF6C531F)
-        : const Color(0xFF8A6A28);
+        ? const Color(0xFF692C20)
+        : const Color(0xFF7D3A2B);
     return _base(
       brightness: Brightness.light,
       surface: surface,

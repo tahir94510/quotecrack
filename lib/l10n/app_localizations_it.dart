@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -635,27 +634,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get achTitleDaily100 => 'Cento Mattine';
 
   @override
-  String get hintRevealLetter => 'Rivela una lettera';
-
-  @override
-  String hintRevealLetterCount(int count) {
-    return 'Rivela una lettera ($count)';
-  }
-
-  @override
-  String get hintRevealWord => 'Rivela la parola';
-
-  @override
-  String hintRevealWordCost(int count) {
-    return 'Rivela la parola (-$count)';
-  }
-
-  @override
-  String hintTokensAdded(int count) {
-    return '+$count indizi aggiunti';
-  }
-
-  @override
   String get adNoVideo =>
       'Nessun video disponibile al momento. Riprova tra poco.';
 
@@ -756,4 +734,83 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get journeyDone =>
       'Hai risolto tutti i livelli. Altri arriveranno con gli aggiornamenti.';
+
+  @override
+  String get hintSpot => 'Dove?';
+
+  @override
+  String get hintLetter => 'Lettera';
+
+  @override
+  String get hintWord => 'Parola';
+
+  @override
+  String get hintMore => 'Aiuti';
+
+  @override
+  String get hintSheetTitle => 'I tuoi aiuti';
+
+  @override
+  String get hintHowSpot => 'Indica la parola a cui manca meno. Sempre gratis.';
+
+  @override
+  String get hintHowLetter =>
+      'Svela la lettera scelta ovunque compaia. Usa 1 aiuto.';
+
+  @override
+  String get hintHowWord =>
+      'Svela tutta la parola. Usa 1 aiuto per ogni lettera mancante.';
+
+  @override
+  String get hintEarnTitle => 'Come averne altri';
+
+  @override
+  String get hintEarnSolve => 'Finisci un enigma senza aiuti';
+
+  @override
+  String get hintEarnDaily => 'Risolvi l’enigma del giorno';
+
+  @override
+  String get hintEarnChapter => 'Completa un capitolo di 10 livelli';
+
+  @override
+  String hintWatch(int count) {
+    return 'Guarda un video: +$count';
+  }
+
+  @override
+  String get hintWatchLoading => 'Al momento non c’è un video pronto';
+
+  @override
+  String get hintUnlimited => 'Aiuti illimitati con Premium';
+
+  @override
+  String get hintSpotOne => 'Guarda qui: manca una lettera.';
+
+  @override
+  String hintSpotMany(int count) {
+    return 'Prova questa parola: mancano $count lettere.';
+  }
+
+  @override
+  String hintBalanceLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aiuti rimasti',
+      one: '1 aiuto rimasto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hintEarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count aiuti',
+      one: '+1 aiuto',
+    );
+    return '$_temp0';
+  }
 }

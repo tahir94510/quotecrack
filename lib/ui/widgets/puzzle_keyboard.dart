@@ -190,8 +190,9 @@ class _KeyButtonState extends State<_KeyButton> {
     // to the surface) read as distinct tappable tiles instead of blending into
     // one another or the background — a legibility win independent of the
     // (already AA-locked) text/fill contrast.
-    final border = Theme.of(context).colorScheme.onSurface
-        .withValues(alpha: 0.12);
+    final border = Theme.of(
+      context,
+    ).colorScheme.onSurface.withValues(alpha: 0.12);
     Widget button = Padding(
       padding: const EdgeInsets.all(2.5),
       child: AnimatedScale(

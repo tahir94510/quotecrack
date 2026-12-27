@@ -4,11 +4,20 @@
 /// tuned without hunting through the codebase.
 abstract final class AppConfig {
   // --- Hint economy ---
-  /// Tokens a brand-new player starts with.
-  static const int startingHintTokens = 10;
+  // The rule in one sentence, and the one the hint sheet shows the player:
+  // solving on your own earns hints, using them spends them. Paying a token
+  // for every solve (the old rule) piled up a balance nobody ever spent.
+  /// Tokens a brand-new player starts with. Saved balances are never touched.
+  static const int startingHintTokens = 5;
 
-  /// Tokens earned for every solved puzzle.
-  static const int tokensPerSolve = 1;
+  /// Tokens earned for a puzzle solved without any hint.
+  static const int tokensPerCleanSolve = 1;
+
+  /// Extra tokens for the daily puzzle, hints or not: coming back is rewarded.
+  static const int tokensPerDaily = 2;
+
+  /// Extra tokens for finishing a chapter of [levelsPerChapter] levels.
+  static const int tokensPerChapter = 5;
 
   /// Tokens granted for watching one rewarded ad.
   static const int tokensPerRewardedAd = 3;

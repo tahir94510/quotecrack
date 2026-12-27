@@ -4,10 +4,8 @@ import '../../l10n/app_localizations.dart';
 import '../theme/palette.dart';
 import 'hold_repeat.dart';
 
-/// A compact, centered strip of cursor + history controls shown just above the
-/// keyboard: previous letter, undo, redo, next letter. Kept off the letter rows
-/// so the keyboard stays roomy and never overflows; the four fixed-size icon
-/// buttons can't overflow either (icons don't grow with the text scale).
+/// A compact, centered undo/redo strip shown just above the keyboard in the
+/// classic mode. (The cursor arrows live in the hint toolbar.)
 ///
 /// Each button supports hold-to-repeat: a single tap moves one step, but
 /// holding it down auto-repeats with an accelerating cadence (a calm first
@@ -18,28 +16,14 @@ import 'hold_repeat.dart';
 class BoardControls extends StatelessWidget {
   const BoardControls({
     super.key,
-    required this.onPrev,
-    required this.onNext,
     required this.onUndo,
     required this.onRedo,
-    required this.canPrev,
-    required this.canNext,
     required this.canUndo,
     required this.canRedo,
-    this.showHistory = true,
   });
 
-  /// Undo and redo are pointless while every letter is checked as it is typed
-  /// (right ones lock, a wrong one is simply typed over), so they are hidden
-  /// then.
-  final bool showHistory;
-
-  final VoidCallback onPrev;
-  final VoidCallback onNext;
   final VoidCallback onUndo;
   final VoidCallback onRedo;
-  final bool canPrev;
-  final bool canNext;
   final bool canUndo;
   final bool canRedo;
 
@@ -52,27 +36,14 @@ class BoardControls extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _HoldRepeatButton(
-          icon: Icons.chevron_left,
-          tooltip: l10n.actionPrev,
-          onPressed: canPrev ? onPrev : null,
+          icon: Icons.undo,
+          tooltip: l10n.actionUndo,
+          onPressed: canUndo ? onUndo : null,
         ),
-        if (showHistory) ...[
-          _HoldRepeatButton(
-            icon: Icons.undo,
-            tooltip: l10n.actionUndo,
-            onPressed: canUndo ? onUndo : null,
-          ),
-          _HoldRepeatButton(
-            icon: Icons.redo,
-            tooltip: l10n.actionRedo,
-            onPressed: canRedo ? onRedo : null,
-          ),
-        ] else
-          const SizedBox(width: 48),
         _HoldRepeatButton(
-          icon: Icons.chevron_right,
-          tooltip: l10n.actionNext,
-          onPressed: canNext ? onNext : null,
+          icon: Icons.redo,
+          tooltip: l10n.actionRedo,
+          onPressed: canRedo ? onRedo : null,
         ),
       ],
     );

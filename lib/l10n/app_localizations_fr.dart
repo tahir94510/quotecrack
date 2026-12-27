@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -634,27 +633,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get achTitleDaily100 => 'Cent Matins';
 
   @override
-  String get hintRevealLetter => 'Révéler une lettre';
-
-  @override
-  String hintRevealLetterCount(int count) {
-    return 'Révéler une lettre ($count)';
-  }
-
-  @override
-  String get hintRevealWord => 'Révéler le mot';
-
-  @override
-  String hintRevealWordCost(int count) {
-    return 'Révéler le mot (-$count)';
-  }
-
-  @override
-  String hintTokensAdded(int count) {
-    return '+$count indices ajoutés';
-  }
-
-  @override
   String get adNoVideo =>
       'Aucune vidéo n’est disponible pour le moment. Réessayez dans un instant.';
 
@@ -755,4 +733,84 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get journeyDone =>
       'Tu as résolu tous les niveaux. De nouveaux arrivent avec les mises à jour.';
+
+  @override
+  String get hintSpot => 'Où ?';
+
+  @override
+  String get hintLetter => 'Lettre';
+
+  @override
+  String get hintWord => 'Mot';
+
+  @override
+  String get hintMore => 'Indices';
+
+  @override
+  String get hintSheetTitle => 'Tes indices';
+
+  @override
+  String get hintHowSpot =>
+      'Montre le mot le plus proche d’être complet. Toujours gratuit.';
+
+  @override
+  String get hintHowLetter =>
+      'Dévoile la lettre choisie partout où elle apparaît. Utilise 1 indice.';
+
+  @override
+  String get hintHowWord =>
+      'Dévoile le mot entier. Utilise 1 indice par lettre manquante.';
+
+  @override
+  String get hintEarnTitle => 'Comment en gagner';
+
+  @override
+  String get hintEarnSolve => 'Finis une énigme sans indice';
+
+  @override
+  String get hintEarnDaily => 'Résous l’énigme du jour';
+
+  @override
+  String get hintEarnChapter => 'Termine un chapitre de 10 niveaux';
+
+  @override
+  String hintWatch(int count) {
+    return 'Regarder une vidéo : +$count';
+  }
+
+  @override
+  String get hintWatchLoading => 'Aucune vidéo disponible pour l’instant';
+
+  @override
+  String get hintUnlimited => 'Indices illimités avec Premium';
+
+  @override
+  String get hintSpotOne => 'Regarde ici : il manque une lettre.';
+
+  @override
+  String hintSpotMany(int count) {
+    return 'Essaie ce mot : il manque $count lettres.';
+  }
+
+  @override
+  String hintBalanceLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count indices restants',
+      one: '1 indice restant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hintEarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count indices',
+      one: '+1 indice',
+    );
+    return '$_temp0';
+  }
 }

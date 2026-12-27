@@ -74,12 +74,24 @@ class EconomyController extends ChangeNotifier {
     return true;
   }
 
-  /// +1 token per solve; also advances the interstitial counter.
-  void onPuzzleCompleted() {
+  /// Books a first-time solve: advances the interstitial counter and pays the
+  /// hints it earned (see AppConfig). Returns how many, so the result screen
+  /// can show them; 0 for Premium, whose hints are unlimited anyway.
+  int onPuzzleCompleted({
+    bool clean = true,
+    bool daily = false,
+    bool chapterDone = false,
+  }) {
     _completedCount += 1;
-    if (!_premium) _tokens += AppConfig.tokensPerSolve;
+    final earned = _premium
+        ? 0
+        : (clean ? AppConfig.tokensPerCleanSolve : 0) +
+              (daily ? AppConfig.tokensPerDaily : 0) +
+              (chapterDone ? AppConfig.tokensPerChapter : 0);
+    _tokens += earned;
     _persist();
     notifyListeners();
+    return earned;
   }
 
   /// Rewarded-ad payout.

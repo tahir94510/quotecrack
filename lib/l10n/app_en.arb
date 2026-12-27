@@ -336,32 +336,6 @@
   "achTitleDaily25": "Faithful Solver",
   "achTitleDaily50": "Morning Coffee",
   "achTitleDaily100": "Hundred Mornings",
-  "hintRevealLetter": "Reveal letter",
-  "hintRevealLetterCount": "Reveal letter ({count})",
-  "@hintRevealLetterCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "hintRevealWord": "Reveal word",
-  "hintRevealWordCost": "Reveal word (-{count})",
-  "@hintRevealWordCost": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "hintTokensAdded": "+{count} hints added",
-  "@hintTokensAdded": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "adNoVideo": "No video is available right now. Please try again in a moment.",
   "badgeNew": "NEW",
   "@badgeNew": {
@@ -419,5 +393,52 @@
   "styleNoticeTry": "Try it",
   "styleNoticeKeep": "Keep classic",
   "shareQuote": "Share this quote",
-  "journeyDone": "You solved every level. New ones arrive with updates."
+  "journeyDone": "You solved every level. New ones arrive with updates.",
+  "hintSpot": "Where?",
+  "hintLetter": "Letter",
+  "hintWord": "Word",
+  "hintMore": "Hints",
+  "hintSheetTitle": "Your hints",
+  "hintHowSpot": "Points to the word that is closest to finished. Always free.",
+  "hintHowLetter": "Opens the letter you picked, everywhere it appears. Uses 1 hint.",
+  "hintHowWord": "Opens the whole word. Uses 1 hint for each missing letter.",
+  "hintEarnTitle": "How to earn more",
+  "hintEarnSolve": "Finish a puzzle without using a hint",
+  "hintEarnDaily": "Solve the daily puzzle",
+  "hintEarnChapter": "Finish a chapter of 10 levels",
+  "hintWatch": "Watch a video for +{count}",
+  "hintWatchLoading": "No video is ready right now",
+  "hintUnlimited": "Unlimited hints with Premium",
+  "hintSpotOne": "Look here: one letter is missing.",
+  "hintSpotMany": "Try this word: {count} letters are missing.",
+  "hintBalanceLeft": "{count, plural, =1{1 hint left} other{{count} hints left}}",
+  "hintEarned": "{count, plural, =1{+1 hint} other{+{count} hints}}",
+  "@hintWatch": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@hintSpotMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@hintBalanceLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@hintEarned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
