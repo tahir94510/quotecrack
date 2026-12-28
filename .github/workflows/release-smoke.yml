@@ -89,5 +89,8 @@ jobs:
           $ANDROID_HOME/platform-tools/adb devices
       - name: Drive the game
         run: python3 tool/emulator/smoke.py pk/old-t.apk pk/app-release-t.apk
+      - name: Play a puzzle and wait for the reminder
+        if: always()
+        run: python3 tool/emulator/play.py pk/app-release-t.apk
       - if: failure()
         run: tail -30 emu.log

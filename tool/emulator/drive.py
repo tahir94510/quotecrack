@@ -28,14 +28,14 @@ def log(*a):
     print(*a, flush=True)
 
 
-def shot(name):
+def shot(name, width=360):
     png = adb("exec-out", "screencap", "-p", binary=True)
     try:
         im = Image.open(io.BytesIO(png)).convert("RGB")
     except Exception as e:  # noqa: BLE001
         log("shot failed", name, e)
         return
-    im.thumbnail((360, 800))
+    im.thumbnail((width, width * 3))
     b = io.BytesIO()
     im.save(b, "JPEG", quality=55, optimize=True)
     SHOTS.append((name, base64.b64encode(b.getvalue()).decode()))
@@ -93,6 +93,8 @@ def alive():
 def problems():
     bad = []
     for line in adb("logcat", "-d", "-v", "brief").splitlines():
+        if "EGL Error: Success" in line or "LoadedApk" in line:
+            continue  # the emulator's own noise
         if re.search(r"FATAL EXCEPTION|ANR in " + PKG + r"|E/flutter|Fatal signal|"
                      r"Unable to instantiate|ClassNotFoundException.*" + PKG, line):
             bad.append(line[:300])
