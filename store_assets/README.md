@@ -9,8 +9,8 @@ never shows a screen the player will not find.
 | Icon | `play_icon_512.png` | 512x512 |
 | Feature graphic | `feature_graphic_<lang>.png` | 1024x500 |
 | Phone | `screenshots/phone/<lang>/` | 1080x1920 |
-| 7-inch tablet | `screenshots/tablet_7/<lang>/` | 1200x1920 |
-| 10-inch tablet | `screenshots/tablet_10/<lang>/` | 1920x2560 |
+| 7-inch tablet | `screenshots/tablet_7/<lang>/` | 1080x1920 |
+| 10-inch tablet | `screenshots/tablet_10/<lang>/` | 1440x2560 (Play takes only 9:16 or 16:9) |
 | Chromebook | `screenshots/chromebook/<lang>/` | 1920x1080 |
 | Texts | `../docs/STORE_LISTING.md` | |
 
@@ -26,6 +26,10 @@ STORE_LANG=en STORE_DEVICE=phone flutter test test/preview/store_shots_test.dart
 
 # Feature graphics and the site's share image
 STORE_DEVICE=banner flutter test test/preview/store_shots_test.dart --tags preview
+
+# Screens and share images of the website
+STORE_LANG=en STORE_DEVICE=site STORE_OUT=/tmp/site flutter test test/preview/store_shots_test.dart --tags preview
+python3 tool/site/build_site.py --screens /tmp/site
 
 # Promo film, 21 seconds, 1920x1080, with the game's own music and sounds
 STORE_LANG=en STORE_DEVICE=video STORE_OUT=/tmp/film \
