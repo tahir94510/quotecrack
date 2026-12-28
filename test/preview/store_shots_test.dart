@@ -11,7 +11,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:quotecrack/app.dart';
 import 'package:quotecrack/models/achievement.dart';
+import 'package:quotecrack/l10n/app_localizations.dart';
 import 'package:quotecrack/models/app_settings.dart';
+import 'package:quotecrack/models/pack.dart';
 import 'package:quotecrack/models/quote.dart';
 import 'package:quotecrack/services/storage_service.dart';
 import 'package:quotecrack/ui/puzzle_launcher.dart';
@@ -19,9 +21,10 @@ import 'package:quotecrack/ui/screens/packs_screen.dart';
 import 'package:quotecrack/ui/screens/stats_screen.dart';
 import 'package:quotecrack/ui/theme/app_themes.dart';
 import 'package:quotecrack/ui/theme/book_style.dart';
+import 'package:quotecrack/ui/widgets/book_cover.dart';
 
 import '../fakes/test_harness.dart';
-import 'shots_hires_test.dart' show loadRealQuotes, seedFor;
+import 'preview_support.dart';
 
 /// Local-only store-asset generator (excluded from CI via the `preview` tag).
 /// Plays the real app, photographs seven moments and binds each one in the
@@ -30,6 +33,7 @@ import 'shots_hires_test.dart' show loadRealQuotes, seedFor;
 ///   STORE_LANG=en STORE_DEVICE=phone \
 ///     flutter test test/preview/store_shots_test.dart --tags preview
 ///
+/// STORE_DEVICE=banner draws the feature graphics and the site's share image.
 /// Output: `store_assets/screenshots/DEVICE/LANG/0N_name.png`.
 final lang = Platform.environment['STORE_LANG'] ?? 'en';
 final device = Platform.environment['STORE_DEVICE'] ?? 'phone';
@@ -102,7 +106,7 @@ const headlines = {
   ],
   'fr': [
     'Chaque nombre\ncache une lettre',
-    'Résous-la, et une phrase\ncélèbre apparaît',
+    'Résous l’énigme, une\ncitation célèbre apparaît',
     'Onze livres\nremplis d’énigmes',
     'Une nouvelle énigme\nchaque jour',
     'Bloqué ? L’aide\nn’est jamais loin',
@@ -134,8 +138,8 @@ const headlines = {
 const picks = {
   'en': ('hum-023', 'hum-018', 'lit-018'),
   'tr': ('tr-l002', 'tr-x2114', 'tr-l003'),
-  'es': ('es-n029', 'es-155', 'es-n027'),
-  'de': ('de-n001', 'de-c211', 'de-n019'),
+  'es': ('es-c206', 'es-155', 'es-n027'),
+  'de': ('de-n001', 'de-c211', 'de-n018'),
   'fr': ('fr-l202', 'fr-101', 'fr-l213'),
   'it': ('it-c001', 'it-x002', 'it-020'),
   'pt': ('pt-151', 'pt-x001', 'pt-n026'),
@@ -151,7 +155,7 @@ Future<void> loadFont(String fam, List<String> paths) async {
 
 void main() {
   final catalog = loadRealQuotes();
-  final spec = specs[device]!;
+  final spec = specs[device] ?? specs['phone']!;
   final key = GlobalKey();
 
   setUpAll(() async {
@@ -237,6 +241,36 @@ void main() {
     await settle(t);
   }
 
+  if (device == 'banner') {
+    for (final l in taglines.keys) {
+      testWidgets('banner $l', (t) async {
+        for (final (path, size) in [
+          ('store_assets/feature_graphic_$l.png', const Size(1024, 500)),
+          if (l == 'en') ...[
+            ('store_assets/feature_graphic.png', const Size(1024, 500)),
+            ('pages/og-image.png', const Size(1200, 630)),
+          ],
+        ]) {
+          t.view.devicePixelRatio = 1;
+          t.view.physicalSize = size;
+          addTearDown(t.view.reset);
+          await t.pumpWidget(
+            RepaintBoundary(
+              key: key,
+              child: _Banner(lang: l, size: size),
+            ),
+          );
+          await t.runAsync(() async {
+            final img = await photograph(1);
+            final data = await img.toByteData(format: ui.ImageByteFormat.png);
+            File(path).writeAsBytesSync(data!.buffer.asUint8List());
+          });
+        }
+      });
+    }
+    return;
+  }
+
   for (var i = 0; i < shots.length; i++) {
     final (name, cloth) = shots[i];
     testWidgets('$device $lang $name', (t) async {
@@ -295,6 +329,161 @@ void main() {
           ..writeAsBytesSync(data!.buffer.asUint8List());
       });
     });
+  }
+}
+
+const taglines = {
+  'en': 'Famous quotes, hidden in numbers',
+  'tr': 'Ünlü sözler, sayıların ardında',
+  'es': 'Frases célebres, ocultas en números',
+  'de': 'Berühmte Zitate, in Zahlen versteckt',
+  'fr': 'Des citations célèbres, cachées dans des nombres',
+  'it': 'Frasi celebri, nascoste nei numeri',
+  'pt': 'Frases célebres, escondidas em números',
+};
+
+/// The banner of the store page: the name as a solved board line over the
+/// real shelf. Also the picture shown when the site is shared.
+class _Banner extends StatelessWidget {
+  const _Banner({required this.lang, required this.size});
+
+  final String lang;
+  final Size size;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = BookStyle.forPack('literature');
+    final l10n = lookupAppLocalizations(Locale(lang));
+    const word = 'QUOTECRACK';
+    const numbers = [17, 21, 15, 20, 5, 3, 18, 1, 3, 11];
+    final u = size.width / 1024;
+    final cell = 84.0 * u;
+    Widget letter(int i) => Container(
+      width: cell,
+      height: 116 * u,
+      margin: EdgeInsets.symmetric(horizontal: 4 * u),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: .07),
+        borderRadius: BorderRadius.circular(9 * u),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            word[i],
+            style: TextStyle(
+              fontFamily: AppThemes.quoteFont,
+              fontVariations: const [FontVariation('wght', 650)],
+              fontSize: 56 * u,
+              height: 1.05,
+              color: const Color(0xFFF7F0E0),
+            ),
+          ),
+          SizedBox(height: 7 * u),
+          Container(width: cell * .62, height: 3 * u, color: style.foil),
+          SizedBox(height: 4 * u),
+          Text(
+            '${numbers[i]}',
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontWeight: FontWeight.w700,
+              fontSize: 17 * u,
+              height: 1.1,
+              color: style.foil,
+            ),
+          ),
+        ],
+      ),
+    );
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: MediaQuery(
+        data: MediaQueryData(size: size),
+        child: ColoredBox(
+          color: style.deep,
+          child: CustomPaint(
+            painter: BookCoverPainter(
+              style,
+              hinge: false,
+              frame: false,
+              tile: 96 * u,
+              strength: .10,
+            ),
+            child: ClipRect(
+              child: Stack(
+                children: [
+                  Positioned(
+                    left: 40 * u,
+                    right: 40 * u,
+                    top: size.height * .11,
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            for (var i = 0; i < word.length; i++) letter(i),
+                          ],
+                        ),
+                        SizedBox(height: 24 * u),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            taglines[lang]!,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontFamily: AppThemes.quoteFont,
+                              fontVariations: const [
+                                FontVariation('wght', 550),
+                              ],
+                              fontSize: 41 * u,
+                              color: style.foil,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    left: 22 * u,
+                    right: 22 * u,
+                    top: size.height * .67,
+                    child: Row(
+                      children: [
+                        for (final pack in Pack.catalog)
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 5 * u),
+                              child: BookCover(
+                                style: BookStyle.forPack(pack.id),
+                                title: pack.localizedTitle(l10n),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: size.height * .67 + (980 / 11 - 10) * 1.45 * u,
+                    height: 14 * u,
+                    child: const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFFC9A46B), Color(0xFF8E6A3A)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

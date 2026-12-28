@@ -25,7 +25,10 @@ void main() {
   }
 
   Future<void> scrollToBottom(WidgetTester tester) async {
-    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -600),
+    );
     await tester.pumpAndSettle();
   }
 

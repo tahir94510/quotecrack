@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic generator for EVERY committed raster: app icon, adaptive
 layers, Android mipmaps/drawables, splash + notification icons, web icons,
-favicon, the Play Store icon, and the feature graphic. Pure geometry + the
+favicon and the Play Store icon. Pure geometry + the
 bundled OFL fonts — nothing to license, and the style matches the in-game
 cryptogram board.
 
@@ -27,9 +27,9 @@ Outputs (committed to the repo):
   web/icons/Icon-{192,512,1024}.png + maskable  PWA / social preview
   web/favicon.png                               48
   store_assets/play_icon_512.png                512   Play listing (full bleed)
-  store_assets/feature_graphic.png              1024x500 (English, canonical)
-  store_assets/feature_graphic_<loc>.png        1024x500 per-language (7 locales)
-  pages/og-image.png                            1200x630 social-share card
+
+The feature graphics, og-image and store screenshots are photographed from the
+game itself: test/preview/store_shots_test.dart.
 """
 
 from pathlib import Path
@@ -49,6 +49,13 @@ ANDROID_RES = ROOT / "android/app/src/main/res"
 # of washing out (a naive dark->light flip kills the gold's legibility).
 BG_TOP = (247, 244, 236)     # #F7F4EC  (matches app_surface / light theme)
 BG_BOTTOM = (234, 225, 206)  # #EAE1CE  warm subtle gradient
+# The launcher / store icon is the exception: the mark stamped in cream and
+# gold foil on the bottle-green cloth of the game's own books (BookStyle
+# 'literature'), so the store tile and the screens behind it are one object.
+ICON_TOP = (38, 90, 76)      # #265A4C
+ICON_BOTTOM = (20, 50, 43)   # #14322B
+ICON_INK = (247, 240, 224)   # #F7F0E0  cream Q
+ICON_GOLD = (232, 199, 122)  # #E8C77A  foil ? and underline
 INK = (38, 34, 28)           # #26221C  dark serif glyph + decoded letters
 ACCENT = (170, 124, 34)      # #AA7C22  deepened gold for the ? and accents
 UNDERLINE = (150, 110, 30)   # #966E1E  deepened gold for the cipher underline
@@ -171,7 +178,8 @@ def artwork(size, *, transparent_bg=False, solid_bg=False, monochrome=False,
         # exactly — a gradient leaves a visible seam against the flat window.
         big = Image.new("RGBA", (SS, SS), BG_TOP + (255,))
     else:
-        big = vertical_gradient((SS, SS), BG_TOP, BG_BOTTOM).convert("RGBA")
+        big = vertical_gradient((SS, SS), ICON_TOP, ICON_BOTTOM).convert("RGBA")
+        q_col, mark_col, line_col = ICON_INK, ICON_GOLD, ICON_GOLD
     paint_artwork(big, monochrome=monochrome, scale=scale,
                   with_question=with_question, q_col=q_col, mark_col=mark_col,
                   line_col=line_col)
@@ -194,7 +202,8 @@ def make_masters():
     save(rounded, "assets/icon/icon.png")
     # Adaptive layers: launchers mask to a ~66% circle; LAUNCHER_FG_SCALE keeps
     # the mark inside the safe zone (the anydpi-v26 XML adds a small inset).
-    save(artwork(MASTER, transparent_bg=True, scale=LAUNCHER_FG_SCALE),
+    save(artwork(MASTER, transparent_bg=True, scale=LAUNCHER_FG_SCALE,
+                 q_col=ICON_INK, mark_col=ICON_GOLD, line_col=ICON_GOLD),
          "assets/icon/icon_foreground.png")
     save(artwork(MASTER, transparent_bg=True, monochrome=True,
                  scale=LAUNCHER_FG_SCALE),
@@ -207,7 +216,8 @@ def make_android_launchers():
         save(rounded.resize((px, px), Image.LANCZOS),
              f"android/app/src/main/res/mipmap-{density}/ic_launcher.png")
     for density, px in ADAPTIVE_SIZES.items():
-        save(artwork(px, transparent_bg=True, scale=LAUNCHER_FG_SCALE),
+        save(artwork(px, transparent_bg=True, scale=LAUNCHER_FG_SCALE,
+                     q_col=ICON_INK, mark_col=ICON_GOLD, line_col=ICON_GOLD),
              f"android/app/src/main/res/drawable-{density}/"
              f"ic_launcher_foreground.png")
         save(artwork(px, transparent_bg=True, monochrome=True,
@@ -290,106 +300,6 @@ def make_play_icon():
     save(artwork(512).convert("RGB"), "store_assets/play_icon_512.png")
 
 
-def draw_decoded_tiles(draw, *, canvas_w, y, tile_w, tile_h, gap):
-    """The decoded-word motif: QUOTECRACK as solved tiles over their cipher
-    row. Shared by the Play feature graphic and the social-share card."""
-    word = "QUOTECRACK"
-    cipher = "XJWZQVKYBN"  # decorative cipher row
-    total = len(word) * tile_w + (len(word) - 1) * gap
-    x = (canvas_w - total) / 2
-    big = lora(int(tile_h * 0.58))
-    small = ImageFont.truetype(str(FONT_UI), int(tile_h * 0.15))
-    for i, ch in enumerate(word):
-        color = ACCENT + (255,) if ch in "CK" and i >= 5 else INK + (255,)
-        cx = x + i * (tile_w + gap) + tile_w / 2
-        draw_glyph_centered(draw, ch, big, (cx, y + tile_h * 0.26), color)
-        ly = y + tile_h * 0.62
-        draw.line([(cx - tile_w * 0.42, ly), (cx + tile_w * 0.42, ly)],
-                  fill=UNDERLINE + (255,), width=max(6, int(tile_h * 0.045)))
-        sb = draw.textbbox((0, 0), cipher[i], font=small)
-        draw.text((cx - (sb[2] - sb[0]) / 2 - sb[0], ly + tile_h * 0.07 - sb[1]),
-                  cipher[i], font=small, fill=UNDERLINE + (210,))
-
-
-# Per-language Play feature-graphic tagline. Each Play Console listing language
-# can carry its own feature graphic, so we render one per locale; the text is
-# the canonical opening line of that language's store description in
-# docs/STORE_LISTING.md. Keep these in sync if the store copy changes.
-FEATURE_TAGLINES = {
-    "en": "Decode famous quotes. One cipher a day.",
-    "tr": "Sözü harf harf çöz.",
-    "de": "Enthülle das Zitat, Buchstabe für Buchstabe.",
-    "es": "Revela la frase, letra a letra.",
-    "fr": "Révélez la citation, lettre par lettre.",
-    "it": "Svela la frase, lettera per lettera.",
-    "pt": "Revele a frase, letra por letra.",
-}
-
-
-def _fit_single_line(draw, text, max_width, start_px, font_path=FONT_UI,
-                     min_px=24):
-    """Largest font (<= start_px) at which `text` fits on one line within
-    max_width, never going below min_px. Long locale taglines auto-shrink
-    instead of overflowing the canvas."""
-    px = start_px
-    while px > min_px:
-        font = ImageFont.truetype(str(font_path), px)
-        bbox = draw.textbbox((0, 0), text, font=font)
-        if bbox[2] - bbox[0] <= max_width:
-            break
-        px -= 2
-    return ImageFont.truetype(str(font_path), px)
-
-
-def make_feature_graphic(tag, out_path):
-    """Play feature graphic keeps the richer decoded-word motif. `tag` is the
-    localized tagline; it auto-shrinks to stay within the 1024px width."""
-    size = (1024, 500)
-    img = vertical_gradient(size, BG_TOP, BG_BOTTOM).convert("RGBA")
-    draw = ImageDraw.Draw(img)
-
-    draw_decoded_tiles(draw, canvas_w=size[0], y=105,
-                       tile_w=76, tile_h=150, gap=12)
-
-    tag_font = _fit_single_line(draw, tag, max_width=size[0] - 96,
-                                start_px=40)
-    bbox = draw.textbbox((0, 0), tag, font=tag_font)
-    # Vertically center the (possibly smaller) tagline in its band so shorter
-    # locales don't sit visibly higher than longer ones.
-    ty = 330 + (40 - tag_font.size) / 2
-    draw.text(((size[0] - (bbox[2] - bbox[0])) / 2, ty), tag,
-              font=tag_font, fill=INK + (235,))
-
-    save(img.convert("RGB"), out_path)
-
-
-def make_og_image():
-    """1200x630 social-share card (og:image / Twitter large card) for the
-    Pages site. Drawn at 2x and Lanczos-downscaled so link previews stay
-    crisp on high-DPI screens."""
-    w, h = 2400, 1260
-    img = vertical_gradient((w, h), BG_TOP, BG_BOTTOM).convert("RGBA")
-    draw = ImageDraw.Draw(img)
-
-    draw_decoded_tiles(draw, canvas_w=w, y=290,
-                       tile_w=176, tile_h=340, gap=28)
-
-    tag = "Decode famous quotes. One cipher a day."
-    tag_font = ImageFont.truetype(str(FONT_UI), 92)
-    bbox = draw.textbbox((0, 0), tag, font=tag_font)
-    draw.text(((w - (bbox[2] - bbox[0])) / 2, 810), tag,
-              font=tag_font, fill=INK + (235,))
-
-    sub = "Free · Offline · Daily cryptogram puzzles"
-    sub_font = ImageFont.truetype(str(FONT_UI), 56)
-    sb = draw.textbbox((0, 0), sub, font=sub_font)
-    draw.text(((w - (sb[2] - sb[0])) / 2, 970), sub,
-              font=sub_font, fill=UNDERLINE + (235,))
-
-    save(img.resize((1200, 630), Image.LANCZOS).convert("RGB"),
-         "pages/og-image.png")
-
-
 if __name__ == "__main__":
     make_masters()
     make_android_launchers()
@@ -397,9 +307,3 @@ if __name__ == "__main__":
     make_notification_icons()
     make_web_icons()
     make_play_icon()
-    # English keeps the canonical filename; each locale also gets its own.
-    make_feature_graphic(FEATURE_TAGLINES["en"],
-                         "store_assets/feature_graphic.png")
-    for loc, tag in FEATURE_TAGLINES.items():
-        make_feature_graphic(tag, f"store_assets/feature_graphic_{loc}.png")
-    make_og_image()

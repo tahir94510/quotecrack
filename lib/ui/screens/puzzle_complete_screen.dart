@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -214,125 +215,144 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
                     child: Column(
                       children: [
                         Expanded(
-                          child: ListView(
-                            padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
-                            children: [
-                              _PageTurn(
-                                child: QuoteCard(
-                                  quote: quote,
-                                  style: _binding(game),
-                                  boundaryKey: _cardKey,
+                          // Short content sits in the middle of a tall screen
+                          // instead of leaving a hole above the buttons.
+                          child: LayoutBuilder(
+                            builder: (context, box) => SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: math.max(0, box.maxHeight - 20),
                                 ),
-                              ),
-                              // Optional "About this quote" context — rendered
-                              // only when the quote carries a note, so the screen
-                              // stays clean for the (current) majority without one.
-                              if (quote.note != null &&
-                                  quote.note!.trim().isNotEmpty) ...[
-                                const SizedBox(height: 16),
-                                _StaggeredEntrance(
-                                  index: 3,
-                                  child: _AboutQuoteCard(
-                                    note: quote.note!.trim(),
-                                  ),
-                                ),
-                              ],
-                              const SizedBox(height: 18),
-                              // Wrap, not Row: with three chips (daily) on a narrow
-                              // phone the row overflowed; now extras flow to a new line.
-                              _StaggeredEntrance(
-                                index: 3,
-                                child: Wrap(
-                                  alignment: WrapAlignment.center,
-                                  spacing: 10,
-                                  runSpacing: 8,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
-                                    StatChip(
-                                      icon: Icons.timer_outlined,
-                                      label: '$minutes:$seconds',
+                                    _PageTurn(
+                                      child: QuoteCard(
+                                        quote: quote,
+                                        style: _binding(game),
+                                        boundaryKey: _cardKey,
+                                      ),
                                     ),
-                                    if (session.instantCheck &&
-                                        game.mistakes == 0 &&
-                                        game.hintsUsed == 0)
-                                      StatChip(
-                                        icon: Icons.star_outline_rounded,
-                                        label: l10n.solveFlawless,
+                                    // Optional "About this quote" context — rendered
+                                    // only when the quote carries a note, so the screen
+                                    // stays clean for the (current) majority without one.
+                                    if (quote.note != null &&
+                                        quote.note!.trim().isNotEmpty) ...[
+                                      const SizedBox(height: 16),
+                                      _StaggeredEntrance(
+                                        index: 3,
+                                        child: _AboutQuoteCard(
+                                          note: quote.note!.trim(),
+                                        ),
                                       ),
-                                    StatChip(
-                                      icon: Icons.lightbulb_outline,
-                                      label: l10n.solveHints(game.hintsUsed),
+                                    ],
+                                    const SizedBox(height: 18),
+                                    // Wrap, not Row: with three chips (daily) on a narrow
+                                    // phone the row overflowed; now extras flow to a new line.
+                                    _StaggeredEntrance(
+                                      index: 3,
+                                      child: Wrap(
+                                        alignment: WrapAlignment.center,
+                                        spacing: 10,
+                                        runSpacing: 8,
+                                        children: [
+                                          StatChip(
+                                            icon: Icons.timer_outlined,
+                                            label: '$minutes:$seconds',
+                                          ),
+                                          if (session.instantCheck &&
+                                              game.mistakes == 0 &&
+                                              game.hintsUsed == 0)
+                                            StatChip(
+                                              icon: Icons.star_outline_rounded,
+                                              label: l10n.solveFlawless,
+                                            ),
+                                          StatChip(
+                                            icon: Icons.lightbulb_outline,
+                                            label: l10n.solveHints(
+                                              game.hintsUsed,
+                                            ),
+                                          ),
+                                          if (_earnedHints > 0)
+                                            StatChip(
+                                              icon: Icons.add_circle_outline,
+                                              label: l10n.hintEarned(
+                                                _earnedHints,
+                                              ),
+                                            ),
+                                          // Only show the streak chip once there is a
+                                          // real streak (>=1) — a "0 day streak" is
+                                          // meaningless.
+                                          if (game.isDaily && streak >= 1)
+                                            StatChip(
+                                              icon: Icons
+                                                  .local_fire_department_outlined,
+                                              label: l10n.solveStreak(streak),
+                                            ),
+                                        ],
+                                      ),
                                     ),
-                                    if (_earnedHints > 0)
-                                      StatChip(
-                                        icon: Icons.add_circle_outline,
-                                        label: l10n.hintEarned(_earnedHints),
+                                    if (game.level != null) ...[
+                                      const SizedBox(height: 22),
+                                      _StaggeredEntrance(
+                                        index: 4,
+                                        child: ChapterStrip(
+                                          level: game.level! + 1,
+                                          doneColor: scheme.primary,
+                                          idleColor: Color.alphaBlend(
+                                            scheme.onSurface.withValues(
+                                              alpha: .16,
+                                            ),
+                                            scheme.surface,
+                                          ),
+                                          lineColor: scheme.onSurface
+                                              .withValues(alpha: .14),
+                                        ),
                                       ),
-                                    // Only show the streak chip once there is a
-                                    // real streak (>=1) — a "0 day streak" is
-                                    // meaningless.
-                                    if (game.isDaily && streak >= 1)
-                                      StatChip(
-                                        icon: Icons
-                                            .local_fire_department_outlined,
-                                        label: l10n.solveStreak(streak),
+                                    ],
+                                    if (_newAchievements.isNotEmpty) ...[
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        l10n.achievementsUnlockedHeader(
+                                          _newAchievements.length,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 1.2,
+                                          color: scheme.primary,
+                                        ),
                                       ),
+                                      const SizedBox(height: 10),
+                                      for (final e
+                                          in _newAchievements.asMap().entries)
+                                        _StaggeredEntrance(
+                                          index: e.key,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 10,
+                                            ),
+                                            child: AchievementTile(
+                                              achievement: e.value,
+                                              justUnlocked: true,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                    if (showReminderNudge) ...[
+                                      const SizedBox(height: 20),
+                                      _ReminderNudgeCard(
+                                        controller: settingsController,
+                                      ),
+                                    ],
                                   ],
                                 ),
                               ),
-                              if (game.level != null) ...[
-                                const SizedBox(height: 22),
-                                _StaggeredEntrance(
-                                  index: 4,
-                                  child: ChapterStrip(
-                                    level: game.level! + 1,
-                                    doneColor: scheme.primary,
-                                    idleColor: Color.alphaBlend(
-                                      scheme.onSurface.withValues(alpha: .16),
-                                      scheme.surface,
-                                    ),
-                                    lineColor: scheme.onSurface.withValues(
-                                      alpha: .14,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                              if (_newAchievements.isNotEmpty) ...[
-                                const SizedBox(height: 16),
-                                Text(
-                                  l10n.achievementsUnlockedHeader(
-                                    _newAchievements.length,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 1.2,
-                                    color: scheme.primary,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                for (final e
-                                    in _newAchievements.asMap().entries)
-                                  _StaggeredEntrance(
-                                    index: e.key,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: 10,
-                                      ),
-                                      child: AchievementTile(
-                                        achievement: e.value,
-                                        justUnlocked: true,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                              if (showReminderNudge) ...[
-                                const SizedBox(height: 20),
-                                _ReminderNudgeCard(
-                                  controller: settingsController,
-                                ),
-                              ],
-                            ],
+                            ),
                           ),
                         ),
                         // Actions stay pinned above the banner so "Back to menu" is

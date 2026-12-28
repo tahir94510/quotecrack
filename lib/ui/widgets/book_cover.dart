@@ -37,7 +37,7 @@ class BookCover extends StatelessWidget {
               .split(RegExp(r'\s+'))
               .fold<int>(1, (m, s) => math.max(m, s.characters.length));
           final plateWidth = w * .74;
-          final fontSize = math.min(w * .135, (plateWidth - 8) / longest / .56);
+          final fontSize = math.min(w * .135, (plateWidth - 12) / longest / .6);
           return MediaQuery.withNoTextScaling(
             child: DecoratedBox(
               decoration: BoxDecoration(

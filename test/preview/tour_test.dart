@@ -17,7 +17,7 @@ import 'package:quotecrack/ui/screens/puzzle_screen.dart';
 import 'package:quotecrack/ui/widgets/book_cover.dart';
 
 import '../fakes/test_harness.dart';
-import 'shots_hires_test.dart' show loadRealQuotes, seedFor;
+import 'preview_support.dart';
 
 /// Local-only visual walk-through (excluded from CI via the `preview` tag):
 /// plays the real app and saves what a player sees to $TOUR_OUT.
