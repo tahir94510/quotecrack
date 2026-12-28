@@ -32,9 +32,12 @@ class MobileNotificationService extends NotificationService {
   // channel for everyone; the old one is deleted in [initialize].
   static const String _channelId = 'daily_reminder_v2';
   static const String _legacyChannelId = 'daily_reminder';
-  static const String _channelName = 'Daily puzzle reminder';
-  static const String _channelDescription =
-      'One reminder per day for the daily cryptogram.';
+
+  /// The book-cloth green, one step lighter than the launcher icon. It is the
+  /// circle behind the white mark on Android 12+ and the tint of the mark
+  /// before that, so it has to hold up on a light AND a dark shade: 5.1:1 under
+  /// white, 4.7:1 on a light shade, 3.3:1 on a dark one.
+  static const Color _accent = Color(0xFF357A68);
 
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
@@ -64,26 +67,6 @@ class MobileNotificationService extends NotificationService {
       onDidReceiveNotificationResponse: _onNotificationResponse,
       onDidReceiveBackgroundNotificationResponse: notificationBackgroundHandler,
     );
-    // Create the channel explicitly at startup so it exists with the right
-    // importance the moment a reminder is scheduled (and so the OS shows it
-    // under app notification settings even before the first fire). Creating an
-    // existing channel again is a no-op, so this is safe on every launch.
-    try {
-      await _android?.createNotificationChannel(
-        const AndroidNotificationChannel(
-          _channelId,
-          _channelName,
-          description: _channelDescription,
-          // HIGH so the reminder makes a sound and a heads-up banner — a
-          // default-importance channel queued silently into the shade, which
-          // read as "nothing arrived". (Channel importance is locked at first
-          // creation, so this applies to fresh installs.)
-          importance: Importance.high,
-        ),
-      );
-    } catch (_) {
-      // Older platforms / no-op contexts: scheduling still creates the channel.
-    }
     // Drop the pre-v2 channel so a user who once had the silent/low-importance
     // version doesn't keep a stale, muted duplicate under app notification
     // settings (and never hears the reminder). No-op if it never existed.
@@ -145,10 +128,12 @@ class MobileNotificationService extends NotificationService {
   AndroidNotificationDetails _androidDetails(
     String title,
     String body,
+    String channelName,
+    String channelDescription,
   ) => AndroidNotificationDetails(
     _channelId,
-    _channelName,
-    channelDescription: _channelDescription,
+    channelName,
+    channelDescription: channelDescription,
     // Set the small icon EXPLICITLY (not just at init): some OEMs drop a
     // notification whose details carry no icon, falling back to the launcher
     // icon (a gray blob) at best.
@@ -157,8 +142,9 @@ class MobileNotificationService extends NotificationService {
     importance: Importance.high,
     priority: Priority.high,
     enableVibration: true,
-    // Brand accent tints the small icon + app name in the shade.
-    color: const Color(0xFF936F1F),
+    // No large icon on purpose: phones that draw the launcher icon here
+    // (HyperOS, Android 17) would show the mark twice.
+    color: _accent,
     // Expands the longer body cleanly when the shade is pulled down.
     styleInformation: BigTextStyleInformation(body, contentTitle: title),
   );
@@ -177,7 +163,24 @@ class MobileNotificationService extends NotificationService {
     TimeOfDay time, {
     required String title,
     required String body,
+    required String channelName,
+    required String channelDescription,
   }) async {
+    // The player reads the channel's name in the phone's own settings, so it is
+    // written in the game's language. Creating it again only updates the text;
+    // importance stays as it was first set (or as the player changed it).
+    try {
+      await _android?.createNotificationChannel(
+        AndroidNotificationChannel(
+          _channelId,
+          channelName,
+          description: channelDescription,
+          importance: Importance.high,
+        ),
+      );
+    } catch (_) {
+      // Scheduling still creates the channel.
+    }
     await _ensureTimezone();
     await _plugin.cancel(id: _dailyReminderId);
 
@@ -209,7 +212,7 @@ class MobileNotificationService extends NotificationService {
       body: body,
       scheduledDate: next,
       notificationDetails: NotificationDetails(
-        android: _androidDetails(title, body),
+        android: _androidDetails(title, body, channelName, channelDescription),
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,

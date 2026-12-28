@@ -138,7 +138,7 @@ grup eşlemesi, GDPR ortak listesi, Data safety beyanı ve app-ads.txt satırı.
 
 | Ayar | Değer | Neden |
 |---|---|---|
-| En yüksek reklam derecesi | T (önceden MA) | Oyun herkes için derecelendirildi, reklam da ona uymalı |
+| En yüksek reklam derecesi | MA, öneri: T | Oyun herkes için derecelendirildi, reklam da ona uymalı. AdMob'un tahmini etkisi gelirde %3 azalma |
 | Engellenen hassas kategoriler | Cinselliğe atıflar, Flört, Kolay yoldan zengin olma, Sansasyon amaçlı (önceden hiçbiri) | Sakin bir söz oyununa yakışmıyor |
 | Kısıtlı kategoriler | Alkol ve kumar engelli (değişmedi) | |
 | GDPR ve ABD eyalet mesajları | Etkin (değişmedi) | |

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +13,7 @@ import 'ui/screens/first_run_screen.dart';
 import 'ui/screens/home_screen.dart';
 import 'ui/theme/app_themes.dart';
 import 'ui/widgets/haptic_route_observer.dart';
+import 'ui/widgets/launch_cover.dart';
 
 /// App-wide messenger so launch-path services can surface a SnackBar without a
 /// screen context — used by the in-app update flow in main.dart to ask before
@@ -19,7 +22,10 @@ final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();
 
 class QuotecrackApp extends StatefulWidget {
-  const QuotecrackApp({super.key});
+  const QuotecrackApp({super.key, this.launchMark});
+
+  /// Picture for [LaunchCover]; null opens the app without the cover.
+  final ui.Image? launchMark;
 
   @override
   State<QuotecrackApp> createState() => _QuotecrackAppState();
@@ -105,7 +111,7 @@ class _QuotecrackAppState extends State<QuotecrackApp> {
             child: Listener(
               behavior: HitTestBehavior.translucent,
               onPointerDown: (_) => music.ensureStarted(),
-              child: child!,
+              child: LaunchCover(mark: widget.launchMark, child: child!),
             ),
           ),
         );

@@ -367,6 +367,8 @@ class _ThrowingNotificationService extends FakeNotificationService {
     TimeOfDay time, {
     required String title,
     required String body,
+    required String channelName,
+    required String channelDescription,
   }) async {
     throw StateError('simulated plugin failure');
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ Future<void> _start() async {
       ? view.physicalSize.shortestSide / dpr
       : 0.0;
   final isPhone = shortestDp > 0 && shortestDp < 600;
-  await SystemChrome.setPreferredOrientations(
+  final orientations = SystemChrome.setPreferredOrientations(
     isPhone
         ? const [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]
         : const [
@@ -86,12 +87,14 @@ Future<void> _start() async {
   // enforces this anyway; enabling it explicitly keeps the look consistent on
   // older versions too. Content stays clear of the bars via SafeArea/PageBody,
   // and app.dart sets a transparent, theme-adaptive bar style.
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  final edgeToEdge = SystemChrome.setEnabledSystemUIMode(
+    SystemUiMode.edgeToEdge,
+  );
 
   // Load date-formatting symbols for every locale so DateFormat renders the
   // daily header (and heatmap captions) in the player's language — without
   // this, intl silently falls back to English month/day names.
-  await initializeDateFormatting();
+  final dates = initializeDateFormatting();
 
   // Don't let a single non-fatal framework/async error tear the app down in
   // release (the red screen only exists in debug anyway).
@@ -105,12 +108,20 @@ Future<void> _start() async {
   };
 
   // The two pieces of state the game genuinely cannot run without. If either
-  // throws we show a friendly screen rather than dying silently.
+  // throws we show a friendly screen rather than dying silently. Everything the
+  // first frame needs loads side by side, so the launch screen is only up for
+  // as long as the slowest of them. (The window setup may fail quietly.)
   final StorageService storage;
   final QuoteRepository quotes;
+  final launchMark = _loadLaunchMark();
   try {
-    storage = await StorageService.init();
-    quotes = await QuoteRepository.load();
+    (storage, quotes, _, _, _) = await (
+      StorageService.init(),
+      QuoteRepository.load(),
+      dates,
+      orientations.catchError((_) {}),
+      edgeToEdge.catchError((_) {}),
+    ).wait;
   } catch (e, s) {
     debugPrint('Fatal startup error loading core data: $e\n$s');
     runApp(const _StartupErrorApp());
@@ -120,12 +131,6 @@ Future<void> _start() async {
   final ads = AdsService();
   final purchases = PurchaseService();
   final notifications = NotificationService();
-  // Non-essential: a notification-init failure must not block the game.
-  try {
-    await notifications.initialize();
-  } catch (e) {
-    debugPrint('Notification init failed (continuing): $e');
-  }
 
   final settings = SettingsController(
     storage: storage,
@@ -135,13 +140,19 @@ Future<void> _start() async {
   // after the user grants the Android 14+ exact-alarm permission, and re-arms an
   // alarm an aggressive OEM dropped while backgrounded.
   WidgetsBinding.instance.addObserver(settings);
-  // Re-arm an enabled daily reminder on startup: the OS boot receiver covers
-  // reboots, but a force-stop/app update can drop the alarm. Fire-and-forget so
-  // it never delays the first frame.
-  unawaited(settings.rescheduleDailyIfEnabled());
-  // If the user turned notifications off in system settings while away, reflect
-  // that in the in-app reminder toggle on next launch.
-  unawaited(settings.syncReminderWithOsPermission());
+  // Off the launch path, and allowed to fail: set notifications up, re-arm an
+  // enabled daily reminder (the OS boot receiver covers reboots, but a
+  // force-stop or an app update can drop the alarm), and if the player turned
+  // notifications off in the phone's settings meanwhile, show that here too.
+  unawaited(() async {
+    try {
+      await notifications.initialize();
+    } catch (e) {
+      debugPrint('Notification init failed (continuing): $e');
+    }
+    await settings.rescheduleDailyIfEnabled();
+    await settings.syncReminderWithOsPermission();
+  }());
   // For the one-time stats.v1 -> stats.v2 migration: route each previously
   // solved quote into its own language, and carry the non-splittable counters
   // into the player's current language (clamped to a supported one).
@@ -298,6 +309,7 @@ Future<void> _start() async {
     }
   });
 
+  final mark = await launchMark;
   runApp(
     MultiProvider(
       providers: [
@@ -315,9 +327,20 @@ Future<void> _start() async {
         ChangeNotifierProvider.value(value: economy),
         ChangeNotifierProvider.value(value: game),
       ],
-      child: const QuotecrackApp(),
+      child: QuotecrackApp(launchMark: mark),
     ),
   );
+}
+
+/// The launch mark, decoded up front (see LaunchCover). Never blocks the game:
+/// without it the app simply opens with no cover.
+Future<ui.Image?> _loadLaunchMark() async {
+  try {
+    final data = await rootBundle.load('assets/icon/launch_mark.png');
+    return await decodeImageFromList(data.buffer.asUint8List());
+  } catch (_) {
+    return null;
+  }
 }
 
 /// Shown only if the core dataset fails to load — a last-resort, dependency-

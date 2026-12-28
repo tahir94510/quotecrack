@@ -36,6 +36,8 @@ abstract class NotificationService {
     TimeOfDay time, {
     required String title,
     required String body,
+    required String channelName,
+    required String channelDescription,
   });
 
   /// Opens the OS's notification settings for this app. The recovery path when

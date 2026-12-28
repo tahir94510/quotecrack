@@ -25,6 +25,8 @@ class StubNotificationService extends NotificationService {
     TimeOfDay time, {
     required String title,
     required String body,
+    required String channelName,
+    required String channelDescription,
   }) async {}
 
   @override

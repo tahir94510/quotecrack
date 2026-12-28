@@ -64,6 +64,7 @@ flutter:
     - assets/data/quotes/it/
     - assets/data/quotes/pt/
     - assets/audio/
+    - assets/icon/launch_mark.png
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-Lora.txt
 

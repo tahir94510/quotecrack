@@ -52,7 +52,30 @@ class Alphabet {
   /// language's diacritic folds so only this alphabet's letters remain among
   /// the run of "letters" (punctuation and spaces pass through untouched).
   String normalize(String raw) {
-    var s = raw
+    final s = _toUpper(_plainPunctuation(raw));
+    if (folds.isEmpty) return s;
+    final b = StringBuffer();
+    for (final ch in s.split('')) {
+      b.write(folds[ch] ?? ch);
+    }
+    return b.toString();
+  }
+
+  /// [normalize]d text with its accents still on, letter for letter in the same
+  /// positions. The cipher treats É and E as one letter, but a solved word must
+  /// read the way the language writes it (NÃO, not NAO). A ligature that opens
+  /// into two letters (Œ) stays two plain letters.
+  String accented(String raw) {
+    final b = StringBuffer();
+    for (final ch in _toUpper(_plainPunctuation(raw)).split('')) {
+      final folded = folds[ch];
+      b.write(folded == null || folded.length == 1 ? ch : folded);
+    }
+    return b.toString();
+  }
+
+  static String _plainPunctuation(String raw) {
+    return raw
         .replaceAll('‘', "'")
         .replaceAll('’', "'")
         .replaceAll('“', '"')
@@ -60,13 +83,6 @@ class Alphabet {
         .replaceAll('–', '-')
         .replaceAll('—', '-')
         .replaceAll('…', '...');
-    s = _toUpper(s);
-    if (folds.isEmpty) return s;
-    final b = StringBuffer();
-    for (final ch in s.split('')) {
-      b.write(folds[ch] ?? ch);
-    }
-    return b.toString();
   }
 
   /// Just this alphabet's letters from a normalized string.

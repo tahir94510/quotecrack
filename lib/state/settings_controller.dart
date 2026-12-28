@@ -389,6 +389,8 @@ class SettingsController extends ChangeNotifier with WidgetsBindingObserver {
         settings.reminderTime,
         title: l10n.notificationDailyTitle,
         body: l10n.notificationDailyBody,
+        channelName: l10n.sectionDailyReminder,
+        channelDescription: l10n.reminderNudgeBody,
       );
     } catch (e) {
       // The toggle stays ON (it reflects permission); the unconditional
@@ -426,6 +428,8 @@ class SettingsController extends ChangeNotifier with WidgetsBindingObserver {
         settings.reminderTime,
         title: l10n.notificationDailyTitle,
         body: l10n.notificationDailyBody,
+        channelName: l10n.sectionDailyReminder,
+        channelDescription: l10n.reminderNudgeBody,
       );
     } catch (e) {
       // Best-effort: an enabled reminder simply won't re-arm this launch.

@@ -60,14 +60,6 @@ INK = (38, 34, 28)           # #26221C  dark serif glyph + decoded letters
 ACCENT = (170, 124, 34)      # #AA7C22  deepened gold for the ? and accents
 UNDERLINE = (150, 110, 30)   # #966E1E  deepened gold for the cipher underline
 
-# Dark-mode splash variant (matches AppThemes.dark + brand_mark on a dark
-# field): a light "paper" Q with the BRIGHTER dark-theme gold, so the boxless
-# transparent badge reads on the dark splash field instead of a dark-ink Q
-# vanishing into it. Used ONLY for drawable-night/splash_icon.
-INK_DARK = (242, 237, 226)   # #F2EDE2  dark-theme onSurface (light paper ink)
-ACCENT_DARK = (217, 178, 90) # #D9B25A  dark-theme gold (revealed)
-UNDERLINE_DARK = (217, 178, 90)  # #D9B25A
-
 SS = 4096  # supersample size: draw big, downscale Lanczos. 4096 keeps a >=2x
 # supersample even for the 2048px master/web exports, so text edges stay crisp.
 
@@ -227,23 +219,18 @@ def make_android_launchers():
 
 
 def make_splash_icons():
-    # BOXLESS, THEME-ADAPTIVE splash badge (transparent bg — NO cream tile). The
-    # splash WINDOW background is the field (cream in light mode, dark in night;
-    # see @color/splash_background + its values-night override), and this badge
-    # sits directly on it:
-    #   drawable-*/splash_icon        -> dark-ink Q  (for the cream light field)
-    #   drawable-night-*/splash_icon  -> light paper Q (for the dark night field)
-    # This removes the old cream "box" that appeared whenever the field was not
-    # cream — an OEM/dark handoff that showed a dark field behind a cream tile
-    # (the user's screenshot). Android auto-selects the -night variant, so the
-    # existing styles/launch_background need no drawable-name change.
+    # The launch screen is the cover of the book: the launcher icon's cream and
+    # gold mark on the same bottle-green cloth (@color/splash_background), in
+    # light and dark alike. The first Flutter frame draws launch_mark.png at the
+    # same place and size (lib/ui/widgets/launch_cover.dart), then lifts it.
+    def mark(px):
+        return artwork(px, transparent_bg=True, scale=0.60, q_col=ICON_INK,
+                       mark_col=ICON_GOLD, line_col=ICON_GOLD)
+
     for density, px in SPLASH_SIZES.items():
-        save(artwork(px, transparent_bg=True, scale=0.60),
+        save(mark(px),
              f"android/app/src/main/res/drawable-{density}/splash_icon.png")
-        save(artwork(px, transparent_bg=True, scale=0.60,
-                     q_col=INK_DARK, mark_col=ACCENT_DARK,
-                     line_col=UNDERLINE_DARK),
-             f"android/app/src/main/res/drawable-night-{density}/splash_icon.png")
+    save(mark(1152), "assets/icon/launch_mark.png")
 
 
 def notification_glyph(size):
@@ -252,23 +239,27 @@ def notification_glyph(size):
     Android strips color from small icons and paints the alpha mask white
     inside its own (accent-tinted, circular) chrome, so this MUST be a clean,
     bold, frameless silhouette — no tile, no background. Compared with the
-    launcher mark it is drawn HEAVIER (Lora 700) and LARGER so the serif Q
-    fills the 24dp keyline and stays crisp inside the system circle; the "?"
+    launcher mark it is drawn HEAVIER (Lora 700 plus an outline that thickens
+    the hairlines at the top and bottom of the bowl, which used to wash out to
+    grey at 24dp) and sits inside a circle, not a square, because the system
+    crops it to one; the "?"
     is dropped (an illegible speck at this size) and the cipher shelf is made
     chunky (a deliberate brand bar, not a stray hairline). Supersampled then
     Lanczos-downscaled like every other raster here."""
     big = Image.new("RGBA", (SS, SS), (0, 0, 0, 0))
     draw = ImageDraw.Draw(big)
     white = (255, 255, 255, 255)
-    # A big, bold serif Q, optically centered a touch high so the shelf below
-    # has room; the tail clears the shelf.
-    draw_glyph_centered(draw, "Q", lora(int(SS * 0.66), weight=700),
-                        (SS * 0.5, SS * 0.44), white)
-    # Short, chunky cipher shelf — thick enough to survive at 24dp.
-    line_h = SS * 0.085
+    font = lora(int(SS * 0.60), weight=700)
+    stroke = int(SS * 0.016)
+    box = draw.textbbox((0, 0), "Q", font=font, stroke_width=stroke)
+    draw.text((SS * 0.5 - (box[0] + box[2]) / 2,
+               SS * 0.435 - (box[1] + box[3]) / 2),
+              "Q", font=font, fill=white, stroke_width=stroke,
+              stroke_fill=white)
+    line_h = SS * 0.09
     draw.rounded_rectangle(
-        [SS * 0.30, SS * 0.855 - line_h / 2,
-         SS * 0.70, SS * 0.855 + line_h / 2],
+        [SS * 0.29, SS * 0.85 - line_h / 2,
+         SS * 0.71, SS * 0.85 + line_h / 2],
         radius=line_h / 2, fill=white)
     return big.resize((size, size), Image.LANCZOS)
 

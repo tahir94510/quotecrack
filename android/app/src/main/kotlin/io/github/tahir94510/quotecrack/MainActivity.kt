@@ -80,15 +80,16 @@ class MainActivity : FlutterActivity() {
         // available; WindowCompat is its documented equivalent.) The app's
         // SafeArea/PageBody insets are already in place on every screen.
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        // Paint the post-splash window to match the APP's chosen theme, not the
-        // device's. The cream system splash hands off to this window while Flutter
-        // initialises; NormalTheme's windowBackground follows the DEVICE theme, so
-        // a light-themed app on a dark device (or vice versa) used to flash the
-        // wrong background here before the first frame. Best-effort: any failure
-        // leaves the theme's device-based surface untouched.
+    }
+
+    /// Until here the window behind Flutter is the launch cover (NormalTheme).
+    /// Once the game is on screen it takes the game's own surface color, so a
+    /// resize or a rotation on a tablet never shows green at the edges.
+    override fun onFlutterUiDisplayed() {
+        super.onFlutterUiDisplayed()
         try {
             window.setBackgroundDrawable(
-                ColorDrawable(if (appPrefersDark()) 0xFF161512.toInt() else 0xFFF7F4EC.toInt()),
+                ColorDrawable(if (appPrefersDark()) 0xFF121715.toInt() else 0xFFF8F5EE.toInt()),
             )
         } catch (_: Exception) {
         }

@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One look for light and dark (see splash_background). Black.NoTitleBar gives
+     light status-bar icons, which is what the green cover needs; the game sets
+     its own once it draws. -->
 <resources>
-    <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is off -->
-    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
-        <!-- Show a splash screen on the activity. Automatically removed when
-             the Flutter engine draws its first frame -->
+    <!-- While the process starts. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">@drawable/launch_background</item>
     </style>
-    <!-- Theme applied to the Android Window as soon as the process has started.
-         This theme determines the color of the Android Window while your
-         Flutter UI initializes, as well as behind your Flutter UI while its
-         running.
-
-         This Theme is only used starting with V2 of Flutter's Android embedding. -->
-    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
-        <!-- The app's own surface color, not the platform default, so the
-             native-splash -> first-Flutter-frame handoff never flashes. -->
-        <item name="android:windowBackground">@color/app_surface</item>
+    <!-- From there until Flutter's first frame: still the cover, so nothing
+         flashes in between. MainActivity swaps in the game's own surface color
+         as soon as Flutter is on screen. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
     </style>
 </resources>

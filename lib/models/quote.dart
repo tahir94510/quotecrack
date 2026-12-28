@@ -59,6 +59,9 @@ class Quote {
 
   /// Uppercased, locale-folded text shown on the board.
   late final String normalizedText;
+
+  /// [normalizedText] with its accents on; same length, same positions.
+  late final String accentedText = alphabet.accented(text);
   late final double score;
   late final Difficulty difficulty;
 

@@ -247,7 +247,19 @@ class _CipherBoardState extends State<CipherBoard> {
               // entirely (identical-widget short-circuit). cipherLetter is
               // fixed per position within a session and width invalidates the
               // whole cache above, so comparing the dynamic props suffices.
-              final guess = session.guesses[ch];
+              // Once a letter is settled it wears the accent this spot has in
+              // the real sentence. Not a moment earlier: an accent on a loose
+              // guess would give the answer away.
+              final settled = switch (colorState) {
+                CellState.given ||
+                CellState.revealed ||
+                CellState.confirmed ||
+                CellState.solved => true,
+                _ => false,
+              };
+              final guess = settled && session.guesses.containsKey(ch)
+                  ? session.quote.accentedText[thisPos]
+                  : session.guesses[ch];
               final prev = _cellCache[thisPos];
               if (prev != null &&
                   prev.guess == guess &&

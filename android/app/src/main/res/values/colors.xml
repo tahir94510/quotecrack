@@ -3,13 +3,10 @@
     <!-- The launcher icon is the mark in cream and gold on the bottle-green
          cloth of the game's books; matches tool/generate_icons.py. -->
     <color name="ic_launcher_background">#1E4A3F</color>
-    <!-- Matches AppThemes.light surface so the window behind the first
-         Flutter frame never flashes a foreign color. -->
-    <color name="app_surface">#F7F4EC</color>
-    <!-- Splash FIELD in LIGHT mode: the light "paper" cream. The splash badge
-         (@drawable/splash_icon) is now BOXLESS (transparent, dark-ink "Q"), so
-         it sits directly on this cream field with no tile/border. Dark mode
-         overrides this to the dark surface (values-night) + a light-Q night
-         badge, so the splash is theme-adaptive and never shows a cream box. -->
-    <color name="splash_background">#F7F4EC</color>
+    <!-- The launch screen is the cover of the book: the same cloth as the
+         launcher icon, in light and dark alike. There is no night variant on
+         purpose: the phone's dark mode says nothing about the theme chosen in
+         the game. LaunchCover.cloth in lib/ui/widgets/launch_cover.dart is the
+         same color. -->
+    <color name="splash_background">#1E4A3F</color>
 </resources>

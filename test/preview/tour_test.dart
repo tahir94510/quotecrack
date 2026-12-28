@@ -15,6 +15,7 @@ import 'package:quotecrack/services/storage_service.dart';
 import 'package:quotecrack/ui/puzzle_launcher.dart';
 import 'package:quotecrack/ui/screens/puzzle_screen.dart';
 import 'package:quotecrack/ui/widgets/book_cover.dart';
+import 'package:quotecrack/ui/widgets/launch_cover.dart';
 
 import '../fakes/test_harness.dart';
 import 'preview_support.dart';
@@ -64,7 +65,13 @@ void main() {
     });
   }
 
-  Future<Harness> boot(WidgetTester t, {bool engaged = false}) async {
+  ui.Image? launchMark;
+
+  Future<Harness> boot(
+    WidgetTester t, {
+    bool engaged = false,
+    bool settle = true,
+  }) async {
     final m = RegExp(r'(\d+)x(\d+)@([\d.]+)').firstMatch(sizeSpec)!;
     final dpr = double.parse(m[3]!);
     t.view.devicePixelRatio = dpr;
@@ -95,10 +102,11 @@ void main() {
         key: key,
         child: MultiProvider(
           providers: h.providers,
-          child: const QuotecrackApp(),
+          child: QuotecrackApp(launchMark: launchMark),
         ),
       ),
     );
+    if (!settle) return h;
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
     return h;
@@ -109,6 +117,25 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
   }
+
+  testWidgets('launch', (t) async {
+    // Frame by frame, from the picture Android leaves behind to the app.
+    launchMark = await t.runAsync(
+      () async => decodeImageFromList(
+        await File('assets/icon/launch_mark.png').readAsBytes(),
+      ),
+    );
+    addTearDown(() => launchMark = null);
+    await boot(t, engaged: true, settle: false);
+    await snap(t, '00-launch-0');
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump();
+    for (var i = 1; i <= 3; i++) {
+      await t.pump(const Duration(milliseconds: 150));
+      await snap(t, '00-launch-$i');
+    }
+    expect(find.byType(LaunchCover), findsOneWidget);
+  });
 
   testWidgets('first run', (t) async {
     final h = await boot(t);
@@ -185,6 +212,8 @@ void main() {
         120,
         scrollable: find.byType(Scrollable).first,
       );
+      await t.ensureVisible(find.byIcon(icon).first);
+      await t.pump();
       await t.tap(find.byIcon(icon).first);
       await settle(t, 1200);
       await snap(t, name);
