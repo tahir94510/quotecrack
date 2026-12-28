@@ -35,12 +35,12 @@ if not tap("^Settings$", 3, optional=True):
     dump("where are we")
     tap("^Settings$", 3)
 for _ in range(6):
-    if any(t.startswith("Daily reminder") or "reminder" in t.lower() for t, *_ in nodes()):
+    if any(t.startswith("Remind me daily") and y < 2050 for t, x, y, _ in nodes()):
         break
     sh("input swipe 540 1700 540 900 400")
     time.sleep(1.5)
 shot("set-1")
-tap("reminder", 4)
+tap("^Remind me daily", 5)
 shot("set-2-reminder")
 dump("settings, reminder")
 sh("input keyevent KEYCODE_HOME")
