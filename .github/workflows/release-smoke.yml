@@ -19,13 +19,13 @@ jobs:
   old:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/cache@v5
+      - uses: actions/cache@v4
         id: c
         with:
           path: old.apk
           key: old-apk-${{ env.OLD_REF }}-${{ env.OLD_FLUTTER }}
       - if: steps.c.outputs.cache-hit != 'true'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v5
         with:
           ref: ${{ env.OLD_REF }}
           path: src
@@ -51,7 +51,7 @@ jobs:
       matrix:
         api: [35, 29]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v5
       - name: Fetch both packages
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
