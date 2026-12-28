@@ -21,6 +21,7 @@
       if (current.dataset.l === letter) {
         same.forEach(function (c) {
           c.querySelector('b').textContent = c.dataset.a;
+          c.classList.remove('bad');
           c.classList.add('ok');
           c.setAttribute('aria-label', c.dataset.a);
         });

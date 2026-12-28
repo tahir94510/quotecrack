@@ -240,7 +240,7 @@ class Site:
 <a class="skip" href="#main">{t['skip']}</a>
 {hint}<div class="cloth">
 <header class="wrap bar">
-<a class="brand" href="./"><img src="{up}img/icon.svg" alt="" width="40" height="40">Quotecrack</a>
+<a class="brand" href="./"><img src="{up}img/mark.svg" alt="" width="40" height="40">Quotecrack</a>
 <details class="lang"><summary aria-label="{t['langs']}: {NAMES[lang]}">{NAMES[lang]}</summary><ul>{menu}</ul></details>
 </header>
 {hero}</div>
@@ -452,6 +452,9 @@ def assets():
             f'<rect x="{s * .2:.1f}" y="{s * .775:.1f}" width="{s * .6:.1f}" height="{s * .05:.1f}" rx="{s * .025:.1f}" fill="#E8C77A"/></svg>\n')
     for p in (img / 'icon.svg', ROOT / 'web/favicon.svg'):
         p.write_text(icon)
+    # The same mark without its tile, cropped, for use on the cloth itself.
+    (img / 'mark.svg').write_text(re.sub(r'<defs>.*?</defs><rect[^>]*/>', '', icon).replace(
+        f'viewBox="0 0 {s} {s}"', 'viewBox="70 60 372 372"'))
     master = Image.open(ROOT / 'assets/icon/icon.png')
     master.resize((48, 48), Image.LANCZOS).save(img / 'icon-48.png')
     full = Image.open(ROOT / 'store_assets/play_icon_512.png').convert('RGB')
