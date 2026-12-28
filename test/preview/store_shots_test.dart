@@ -53,6 +53,8 @@ const specs = {
   'phone': Spec(Size(1080, 1920), Size(390, 748), 756, 80),
   'tablet_7': Spec(Size(1200, 1920), Size(600, 930), 936, 84),
   'tablet_10': Spec(Size(1920, 2560), Size(760, 950), 1480, 128),
+  // The promo film: a phone beside its headline, 16:9.
+  'video': Spec(Size(1920, 1080), Size(390, 748), 500, 112),
   'chromebook': Spec(Size(1920, 1080), Size(1040, 790), 1190, 74),
 };
 
@@ -268,6 +270,11 @@ void main() {
         }
       });
     }
+    return;
+  }
+
+  if (device == 'video') {
+    _film(boot, key, quote);
     return;
   }
 
@@ -487,6 +494,165 @@ class _Banner extends StatelessWidget {
   }
 }
 
+/// Films the real game at 30 frames a second and writes, per scene, the raw
+/// frames, the plates behind them and the moments at which a sound played.
+/// tool/make_promo_video.py cuts them together.
+void _film(
+  Future<Harness> Function(WidgetTester, AppThemeMode) boot,
+  GlobalKey key,
+  Quote Function(String) quote,
+) {
+  final out = '${Platform.environment['STORE_OUT'] ?? '/tmp/film'}/$lang';
+  final spec = specs['video']!;
+  final ratio = spec.shotWidth / spec.app.width;
+
+  Future<ui.Image> shoot(double r) =>
+      (key.currentContext!.findRenderObject()! as RenderRepaintBoundary)
+          .toImage(pixelRatio: r);
+
+  Future<void> plate(WidgetTester t, String file, Widget child) async {
+    t.view.physicalSize = spec.canvas;
+    await t.pumpWidget(RepaintBoundary(key: key, child: child));
+    await t.pump();
+    await t.runAsync(() async {
+      final data = await (await shoot(
+        1,
+      )).toByteData(format: ui.ImageByteFormat.png);
+      File('$out/$file.png')
+        ..createSync(recursive: true)
+        ..writeAsBytesSync(data!.buffer.asUint8List());
+    });
+  }
+
+  void scene(
+    String name,
+    AppThemeMode mode,
+    List<(int, String)> plates,
+    Future<void> Function(WidgetTester, Harness, Future<void> Function(int))
+    act,
+  ) {
+    testWidgets('film $lang $name', (t) async {
+      final h = await boot(t, mode);
+      final raw = File('$out/$name.rgba')..createSync(recursive: true);
+      final sink = raw.openSync(mode: FileMode.write);
+      final log = StringBuffer();
+      var n = 0;
+      var heard = h.sounds.played.length;
+      var size = '';
+      Future<void> roll(int frames) async {
+        for (var i = 0; i < frames; i++) {
+          await t.pump(const Duration(microseconds: 33333));
+          for (; heard < h.sounds.played.length; heard++) {
+            log.writeln('$n ${h.sounds.played[heard]}');
+          }
+          await t.runAsync(() async {
+            final img = await shoot(ratio);
+            size = '${img.width}x${img.height}';
+            final data = await img.toByteData();
+            sink.writeFromSync(data!.buffer.asUint8List());
+            img.dispose();
+          });
+          n++;
+        }
+      }
+
+      await act(t, h, roll);
+      sink.closeSync();
+      h.game.stopTimer();
+      final blank = await t.runAsync(() => shoot(ratio));
+      Rect? hole;
+      for (final (i, cloth) in plates) {
+        await plate(
+          t,
+          '$name-$i',
+          _Plate(
+            spec: spec,
+            style: BookStyle.forPack(cloth),
+            headline: headlines[lang]![i],
+            shot: blank!,
+          ),
+        );
+        hole = t.getRect(find.byType(RawImage));
+      }
+      File('$out/$name.txt').writeAsStringSync(
+        'frames $n $size\n'
+        'hole ${hole!.left.round()} ${hole.top.round()}\n$log',
+      );
+    });
+  }
+
+  Future<void> type(
+    WidgetTester t,
+    Harness h,
+    Future<void> Function(int) roll,
+    int letters,
+    int gap,
+  ) async {
+    for (var i = 0; i < letters && !h.game.completed; i++) {
+      final s = h.game.session!;
+      final c = s.cipherText[h.game.selectedIndex!];
+      await t.tap(find.text(s.cipher.decryptLetter(c)).last);
+      await roll(gap);
+    }
+  }
+
+  Future<void> open(WidgetTester t, Harness h, Quote q, int left) async {
+    PuzzleLauncher.open(t.element(find.byType(Scaffold).first), q);
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    final s = h.game.session!;
+    final todo = <String>{
+      for (final c in s.cipherText.split(''))
+        if (s.cipherLetters.contains(c) && !s.given.contains(c)) c,
+    }.toList();
+    for (final c in todo.take((todo.length - left).clamp(0, todo.length))) {
+      h.game.selectIndex(s.cipherText.indexOf(c));
+      h.game.enterGuess(s.cipher.decryptLetter(c));
+      await t.pump(const Duration(seconds: 6));
+    }
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  final (bright, _, evening) = picks[lang]!;
+  scene('solve', AppThemeMode.light, [(0, 'literature'), (1, 'inspire')], (
+    t,
+    h,
+    roll,
+  ) async {
+    await open(t, h, quote(bright), 6);
+    await roll(36);
+    await type(t, h, roll, 6, 22);
+    await roll(110);
+  });
+  scene('books', AppThemeMode.light, [(2, 'casual')], (t, h, roll) async {
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(MaterialPageRoute<void>(builder: (_) => const PacksScreen()));
+    await roll(34);
+    final p = t.state<ScrollableState>(find.byType(Scrollable).last).position;
+    p.animateTo(
+      p.maxScrollExtent,
+      duration: const Duration(milliseconds: 2000),
+      curve: Curves.easeInOutCubic,
+    );
+    await roll(74);
+  });
+  scene('evening', AppThemeMode.dark, [(5, 'classics')], (t, h, roll) async {
+    await open(t, h, quote(evening), 7);
+    await roll(18);
+    await type(t, h, roll, 4, 21);
+    await roll(12);
+  });
+  scene('home', AppThemeMode.light, [(3, 'skilled')], (t, h, roll) async {
+    await roll(78);
+  });
+  testWidgets('film $lang end', (t) async {
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await plate(t, 'end', _Banner(lang: lang, size: spec.canvas));
+  });
+}
+
 class _Plate extends StatelessWidget {
   const _Plate({
     required this.spec,
@@ -504,7 +670,7 @@ class _Plate extends StatelessWidget {
   Widget build(BuildContext context) {
     final u = spec.canvas.shortestSide / 1080;
     final bezel = 12.0 * u;
-    final radius = (spec.wide ? 22.0 : 46.0) * u;
+    final radius = (spec.app.width > spec.app.height ? 22.0 : 46.0) * u;
     final window = Container(
       padding: EdgeInsets.all(bezel),
       decoration: BoxDecoration(
@@ -570,7 +736,12 @@ class _Plate extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsets.fromLTRB(84 * u, 0, 40 * u, 0),
+                        padding: EdgeInsets.fromLTRB(
+                          (spec.app.width > spec.app.height ? 84 : 130) * u,
+                          0,
+                          40 * u,
+                          0,
+                        ),
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: title,
@@ -578,7 +749,9 @@ class _Plate extends StatelessWidget {
                       ),
                     ),
                     window,
-                    SizedBox(width: 60 * u),
+                    SizedBox(
+                      width: (spec.app.width > spec.app.height ? 60 : 170) * u,
+                    ),
                   ],
                 )
               : Column(
