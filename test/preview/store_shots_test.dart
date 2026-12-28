@@ -51,8 +51,10 @@ class Spec {
 
 const specs = {
   'phone': Spec(Size(1080, 1920), Size(390, 748), 756, 80),
-  'tablet_7': Spec(Size(1200, 1920), Size(600, 930), 936, 84),
-  'tablet_10': Spec(Size(1920, 2560), Size(760, 950), 1480, 128),
+  'tablet_7': Spec(Size(1080, 1920), Size(600, 1000), 880, 78),
+  'tablet_10': Spec(Size(1440, 2560), Size(760, 1180), 1200, 104),
+  // The website frames its own screens: no headline, no cloth.
+  'site': Spec(Size(780, 1496), Size(390, 748), 780, 0),
   // The promo film: a phone beside its headline, 16:9.
   'video': Spec(Size(1920, 1080), Size(390, 748), 500, 112),
   'chromebook': Spec(Size(1920, 1080), Size(1040, 790), 1190, 74),
@@ -251,7 +253,8 @@ void main() {
           if (l == 'en') ...[
             ('store_assets/feature_graphic.png', const Size(1024, 500)),
             ('pages/og-image.png', const Size(1200, 630)),
-          ],
+          ] else
+            ('pages/og/$l.png', const Size(1200, 630)),
         ]) {
           t.view.devicePixelRatio = 1;
           t.view.physicalSize = size;
@@ -265,7 +268,9 @@ void main() {
           await t.runAsync(() async {
             final img = await photograph(1);
             final data = await img.toByteData(format: ui.ImageByteFormat.png);
-            File(path).writeAsBytesSync(data!.buffer.asUint8List());
+            File(path)
+              ..createSync(recursive: true)
+              ..writeAsBytesSync(data!.buffer.asUint8List());
           });
         }
       });
@@ -314,6 +319,16 @@ void main() {
       final shot = await t.runAsync(
         () => photograph(spec.shotWidth / spec.app.width),
       );
+
+      if (device == 'site') {
+        await t.runAsync(() async {
+          final data = await shot!.toByteData(format: ui.ImageByteFormat.png);
+          File('$outRoot/$lang/$name.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(data!.buffer.asUint8List());
+        });
+        return;
+      }
 
       t.view.physicalSize = spec.canvas;
       await t.pumpWidget(

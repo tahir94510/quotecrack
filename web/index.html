@@ -12,13 +12,12 @@
   <!-- Without this, phones lay the boot splash out at desktop width and
        scale it down — tiny, blurry branding before the engine loads. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Quotecrack: decode famous quotes with daily cryptogram puzzles. Free, offline word puzzles: cryptoquotes, ciphers, streaks, and achievements.">
-  <meta name="keywords" content="cryptogram, cryptoquote, cipher puzzle, word puzzle, quote game, daily puzzle">
+  <meta name="description" content="Play Quotecrack in your browser: every number hides a letter. Solve the cryptogram and a famous quote appears. Free, in seven languages.">
   <link rel="canonical" href="https://tahir94510.github.io/quotecrack/app/">
 
   <!-- Social cards -->
   <meta property="og:title" content="Quotecrack: Cryptogram Puzzles">
-  <meta property="og:description" content="Decode famous quotes. One cipher a day.">
+  <meta property="og:description" content="Every number hides a letter. Solve the cryptogram and a famous quote appears.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tahir94510.github.io/quotecrack/app/">
   <meta property="og:image" content="https://tahir94510.github.io/quotecrack/og-image.png">
@@ -26,21 +25,13 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quotecrack: Cryptogram Puzzles">
-  <meta name="twitter:description" content="Decode famous quotes. One cipher a day.">
+  <meta name="twitter:description" content="Every number hides a letter. Solve the cryptogram and a famous quote appears.">
   <meta name="twitter:image" content="https://tahir94510.github.io/quotecrack/og-image.png">
 
-  <!-- Browser chrome matches the brand splash while loading; overridden below
-       (before first paint) when the player's saved theme is Dark/Sepia or
-       their browser prefers dark and they haven't overridden it to Light. -->
-  <meta name="theme-color" content="#F7F4EC" id="boot-theme-color">
-  <!-- Base LIGHT page canvas: without this, a dark-mode browser paints the
-       page (the area behind/around the Flutter view and during the splash
-       fade) BLACK, so first launch flashed a black background behind the logo.
-       The inline script below swaps this to "dark" before first paint when the
-       player's saved theme calls for it, so the boot canvas matches instead of
-       always flashing light. The app still renders its own theme inside the
-       Flutter canvas regardless. -->
-  <meta name="color-scheme" content="light" id="boot-color-scheme">
+  <!-- The same bottle-green cover the Android app opens with, whatever the
+       theme: the cover, the first Flutter frame (LaunchCover) and the icon are
+       one colour, so nothing flashes on the way in. -->
+  <meta name="theme-color" content="#1E4A3F">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -62,7 +53,7 @@
     "name": "Quotecrack",
     "url": "https://tahir94510.github.io/quotecrack/app/",
     "image": "https://tahir94510.github.io/quotecrack/og-image.png",
-    "description": "Decode famous quotes with daily cryptogram puzzles. Free offline word puzzles: cryptoquotes, ciphers, streaks and achievements.",
+    "description": "Every number hides a letter. Solve the cryptogram and a famous quote appears. Free, in seven languages.",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
@@ -71,151 +62,30 @@
   </script>
 
   <style>
-    /* Cream page canvas by default: the host page (behind the Flutter view,
-       during the splash fade, and on scroll-bounce) must never be the
-       dark-mode browser default (black) — that was the black flash behind the
-       launch logo. These are CSS custom properties (not fixed colors) so the
-       inline script below can repaint them, before the first frame, to match
-       the player's SAVED in-app theme (Dark/Sepia) or their browser's dark
-       preference under "System" — otherwise a Dark/Sepia player saw a light
-       flash on every load, which read as "the theme doesn't work". color-
-       scheme stays a plain default here; the script flips it to dark via
-       #boot-color-scheme when needed. Flutter still paints the user's chosen
-       theme inside its own canvas regardless of these fallbacks. */
-    :root {
-      --boot-bg: #F7F4EC;
-      --boot-splash-to: #EAE1CE;
-      --boot-text: #211E1A;
-      --boot-accent: #966E1E;
-      --boot-reload-text: #F7F4EC;
-      color-scheme: light;
-    }
-    html, body { margin: 0; padding: 0; background-color: var(--boot-bg); }
-    /* Branded splash while the engine loads: vector logo + serif wordmark,
-       all inline (zero extra requests), crisp at any DPI. */
+    html, body { margin: 0; padding: 0; background: #1E4A3F; }
     #boot-splash {
-      position: fixed; inset: 0; display: flex; align-items: center;
-      justify-content: center; flex-direction: column; gap: 0;
-      background: linear-gradient(135deg, var(--boot-bg), var(--boot-splash-to));
-      color: var(--boot-text); font-family: system-ui, sans-serif;
-      transition: opacity .45s ease, background .2s ease, color .2s ease;
-      z-index: 10;
+      position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: #1E4A3F; color: #F7F0E0; font: 400 1rem/1.5 system-ui, sans-serif;
+      transition: opacity .3s ease;
     }
-    #boot-splash .brand {
-      display: flex; flex-direction: column; align-items: center;
-      animation: boot-in .45s ease-out both;
-    }
-    #boot-splash .brand svg { display: block; }
-    #boot-splash .brand svg .ink { fill: var(--boot-text); }
-    #boot-splash .brand svg .accent { fill: var(--boot-accent); }
-    #boot-splash .wordmark {
-      margin-top: 18px; font-size: 2rem; font-weight: 700;
-      letter-spacing: -.5px;
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-    #boot-splash .tagline { margin-top: 6px; opacity: .7; font-size: .95rem; }
-    #boot-splash .dots { display: flex; gap: 6px; margin-top: 22px; }
-    #boot-splash .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--boot-accent);
-      animation: boot-pulse 1.2s ease-in-out infinite;
-    }
-    #boot-splash .dot:nth-child(2) { animation-delay: .2s; }
-    #boot-splash .dot:nth-child(3) { animation-delay: .4s; }
-    /* Shown only by the watchdog if the engine never paints (stale cache /
-       flaky network) — a way out instead of staring at the dots forever. */
-    #boot-splash #boot-hint { margin-top: 20px; font-size: .9rem; opacity: .7; }
-    #boot-splash #boot-reload {
-      margin-top: 12px; padding: 8px 22px; font: inherit; font-size: .95rem;
-      color: var(--boot-reload-text); background: var(--boot-accent); border: none;
-      border-radius: 999px; cursor: pointer;
+    #boot-splash svg { display: block; width: 132px; height: 132px; }
+    #boot-hint { margin-top: 28px; }
+    #boot-reload {
+      margin-top: 14px; padding: 12px 26px; border: 0; border-radius: 10px;
+      background: #E8C77A; color: #211E1A; font: 600 1rem/1.2 system-ui, sans-serif; cursor: pointer;
     }
     #boot-splash [hidden] { display: none; }
-    @keyframes boot-pulse {
-      0%, 80%, 100% { opacity: .25; transform: scale(.8); }
-      40% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes boot-in {
-      from { opacity: 0; transform: translateY(8px) scale(.98); }
-      to { opacity: 1; transform: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #boot-splash .dot { animation: none; opacity: .7; }
-      #boot-splash .brand { animation: none; }
-    }
   </style>
-  <script>
-    // Repaint the boot canvas to match the player's SAVED theme choice before
-    // the first pixel is ever drawn, so Dark/Sepia players (or "System" +
-    // dark browser) don't get a light flash before Flutter takes over. Reads
-    // the same 'settings.v1' blob StorageService writes (shared_preferences'
-    // web backend stores it in localStorage under a "flutter." prefix, as a
-    // plain JSON string) — never throws, and silently keeps the light default
-    // above if the value is missing, unreadable, or storage is blocked
-    // (private browsing etc).
-    (function () {
-      try {
-        var mode = 'system';
-        var raw = window.localStorage && localStorage.getItem('flutter.settings.v1');
-        if (raw) {
-          var saved = JSON.parse(raw);
-          if (saved && typeof saved.themeMode === 'string') mode = saved.themeMode;
-        }
-        var prefersDark = !!(
-          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        );
-        var dark = mode === 'dark' || (mode === 'system' && prefersDark);
-        var sepia = mode === 'sepia';
-        if (!dark && !sepia) return; // light (or unrecognized): keep the CSS default
-        var root = document.documentElement.style;
-        if (sepia) {
-          root.setProperty('--boot-bg', '#F4EBDC');
-          root.setProperty('--boot-splash-to', '#EADFC7');
-          root.setProperty('--boot-text', '#3A2E1C');
-          root.setProperty('--boot-accent', '#8A6A28');
-          root.setProperty('--boot-reload-text', '#FFFDF8');
-        } else {
-          root.setProperty('--boot-bg', '#161512');
-          root.setProperty('--boot-splash-to', '#211F1A');
-          root.setProperty('--boot-text', '#F2EDE2');
-          root.setProperty('--boot-accent', '#D9B25A');
-          root.setProperty('--boot-reload-text', '#161512');
-          var colorScheme = document.getElementById('boot-color-scheme');
-          if (colorScheme) colorScheme.setAttribute('content', 'dark');
-          var themeColor = document.getElementById('boot-theme-color');
-          if (themeColor) themeColor.setAttribute('content', '#161512');
-        }
-      } catch (e) {
-        // Corrupt/blocked storage: fall back to the light boot canvas above.
-      }
-    })();
-  </script>
 </head>
 <body>
-  <div id="boot-splash">
-    <div class="brand">
-      <!-- Transparent mark (no baked tile), matching the in-app BrandMark.
-           Ink/accent colors follow --boot-text/--boot-accent (set above) so
-           the logo stays legible against the Dark/Sepia boot canvas too, not
-           just the light default. -->
-      <svg width="104" height="104" viewBox="0 0 96 96" role="img" aria-label="Quotecrack logo">
-        <text class="ink" x="42" y="40" font-family="Georgia,'Times New Roman',serif" font-weight="600" font-size="54" text-anchor="middle" dominant-baseline="central">Q</text>
-        <text class="accent" x="73" y="28" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="23" text-anchor="middle" dominant-baseline="central">?</text>
-        <rect class="accent" x="19.2" y="74.4" width="57.6" height="4.8" rx="2.4"/>
-      </svg>
-      <div class="wordmark">Quotecrack</div>
-      <div class="tagline">Decode famous quotes.</div>
-    </div>
-    <div class="dots" role="status" aria-label="Loading">
-      <div class="dot" aria-hidden="true"></div>
-      <div class="dot" aria-hidden="true"></div>
-      <div class="dot" aria-hidden="true"></div>
-    </div>
-    <div id="boot-hint" hidden>Taking longer than usual…</div>
+  <div id="boot-splash" role="status" aria-label="Quotecrack">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#F7F0E0" d="M321.8 348.9Q309.6 348.9 301.8 348Q294 347.1 287.5 343.8Q281.1 340.5 272.8 333.3Q260.5 322.1 251.7 312.5Q243 303 234.7 297Q226.5 291 215.4 291Q189 290.8 170.3 281.5Q151.6 272.2 139.9 256.9Q128.3 241.6 122.9 223Q117.5 204.4 117.5 186.1Q117.5 168 123.6 149.5Q129.7 131 142.2 115.5Q154.7 100.1 173.5 90.6Q192.4 81.1 217.8 81.1Q244 81.1 263 90.6Q282.1 100.1 294.2 115.7Q306.4 131.3 312.3 149.7Q318.2 168 318.2 186.1Q318.2 200.9 313.9 216.1Q309.7 231.4 301.2 245.3Q292.7 259.2 279.8 269.9Q266.9 280.5 249.7 286.1Q257.6 286.1 263.9 287.3Q270.3 288.5 276.7 292Q283.1 295.5 290.8 303Q300.9 312.1 307.1 318.1Q313.3 324 317.4 327.2Q321.5 330.5 325.1 331.7Q328.6 333 333.1 333V348.9ZM220.1 273.1Q236 273.1 247.1 265.7Q258.2 258.3 265.1 246.2Q272 234.2 275.3 219.7Q278.6 205.2 278.6 191.1Q278.6 172 274.7 155.3Q270.8 138.6 262.8 125.9Q254.9 113.2 242.9 105.9Q230.9 98.7 215.1 98.9Q199.2 99.1 188.1 106.8Q176.9 114.4 170.1 126.6Q163.3 138.8 160.1 153.3Q156.8 167.9 156.8 182.1Q156.8 196.3 160.3 212.2Q163.8 228 171.3 242Q178.7 255.9 190.8 264.5Q202.8 273.1 220.1 273.1Z"/><path fill="#E8C77A" d="M387.9 168.8Q384 168.8 380.7 166.9Q377.4 165 377.4 160.5Q377.4 158.5 378.2 156.7Q379 154.9 381.1 152.3Q383.2 149.7 387.1 145.7Q391.3 141.5 394.1 137.2Q396.9 132.8 396.9 126Q396.9 122.3 396 119.3Q395.1 116.4 392.8 114.6Q390.6 112.9 386.5 112.9Q384.6 112.9 382.8 113.5Q381 114.1 379.6 114.9Q378.2 115.8 377.4 116.7Q378.7 117.9 379.1 119.7Q379.6 121.4 379.6 122.7Q379.6 124.2 378.7 126.2Q377.9 128.1 376.1 129.5Q374.3 130.9 371.4 130.8Q367.5 130.6 365.7 128.2Q363.8 125.9 363.8 122.3Q363.8 117.9 367 113.8Q370.3 109.7 375.9 107.1Q381.6 104.4 388.8 104.4Q398.4 104.4 404 107.2Q409.6 110 412 114.4Q414.4 118.8 414.4 123.6Q414.4 128.6 411.9 132.8Q409.4 136.9 405.7 140.4Q401.9 143.9 398.2 146.7Q394.5 149.6 391.9 152.1Q389.4 154.6 389.4 156.9Q389.4 158.5 390.6 159.5Q391.7 160.5 394.2 160.5Q395 160.5 395.9 160.4Q396.8 160.3 397.8 160L399.6 166.2Q396.6 167.7 393.4 168.3Q390.1 168.8 387.9 168.8ZM389.1 192.5Q385.6 192.5 383 189.7Q380.4 187 380.4 183.1Q380.4 179.3 383 176.5Q385.7 173.7 389.2 173.7Q392.9 173.7 395.4 176.5Q397.8 179.3 397.8 183.1Q397.8 187 395.2 189.7Q392.5 192.5 389.1 192.5Z"/><rect x="102.4" y="396.8" width="307.2" height="25.6" rx="12.8" fill="#E8C77A"/></svg>
+    <div id="boot-hint" hidden>This is taking longer than usual.</div>
     <button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button>
   </div>
   <noscript>
-    Quotecrack is a free, offline cryptogram puzzle game. It needs
-    JavaScript to run in the browser, or get it on Google Play.
+    Quotecrack needs JavaScript to run in the browser. It is also free on Google Play.
   </noscript>
   <script>
     // Self-heal: a service worker or cache left by an OLD build could keep
@@ -238,15 +108,24 @@
     window.addEventListener('flutter-first-frame', function () {
       _booted = true;
       var el = document.getElementById('boot-splash');
-      if (el) { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 500); }
+      if (el) { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 320); }
     });
     // Watchdog: if the engine still hasn't painted after 15s the bundle likely
     // failed to load. Reveal a manual reload instead of an endless spinner. No
     // automatic reload — that could loop on a genuinely slow (but working) load.
     setTimeout(function () {
       if (_booted) return;
+      var words = {
+        tr: ['Açılması beklenenden uzun sürdü.', 'Yeniden yükle'],
+        es: ['Está tardando más de lo normal.', 'Recargar'],
+        de: ['Das dauert länger als sonst.', 'Neu laden'],
+        fr: ['C’est plus long que d’habitude.', 'Recharger'],
+        it: ['Ci sta mettendo più del solito.', 'Ricarica'],
+        pt: ['Está demorando mais que o normal.', 'Recarregar']
+      }[(navigator.language || '').slice(0, 2)];
       var hint = document.getElementById('boot-hint');
       var btn = document.getElementById('boot-reload');
+      if (words && hint && btn) { hint.textContent = words[0]; btn.textContent = words[1]; }
       if (hint) hint.hidden = false;
       if (btn) btn.hidden = false;
     }, 15000);

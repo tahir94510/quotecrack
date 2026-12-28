@@ -1,16 +1,20 @@
 {
-  "name": "Quotecrack \u2014 Cryptogram Puzzles",
+  "name": "Quotecrack",
   "short_name": "Quotecrack",
   "id": "/quotecrack/app/",
   "start_url": ".",
   "scope": ".",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["games", "puzzle", "education"],
+  "categories": [
+    "games",
+    "puzzle",
+    "education"
+  ],
   "display": "standalone",
-  "background_color": "#F7F4EC",
-  "theme_color": "#F7F4EC",
-  "description": "Decode famous quotes. One cipher a day.",
+  "background_color": "#1E4A3F",
+  "theme_color": "#1E4A3F",
+  "description": "Every number hides a letter. Solve the cryptogram and a famous quote appears.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
