@@ -86,10 +86,6 @@ kurup şu listeyi işaretleyin:
 6. [ ] Banner yalnız ana ekran + tamamlama ekranında; **çözüm ekranında
        asla reklam yok**; 3 çözümde bir geçiş reklamı geliyor (ilk 6
        çözümden sonra, 120 sn arayla).
-6b. [ ] (Mediation kurulduysa) Debug APK → Ayarlar → **Ad Inspector**:
-        AppLovin/Unity/Pangle adaptörleri "initialized" görünüyor; hiçbir
-        adaptör hatası yok. Kurulu DEĞİLSE bu maddeyi atlayın — adaptörler
-        pasifken uygulama tek başına AdMob'la aynen çalışır.
 7. [ ] Premium (license tester hesabıyla, ücretsiz): satın al → reklamlar
        anında kayboluyor, ipuçları sınırsız, Klasikler paketi açılıyor;
        uygulamayı silip kur → **Restore purchases** premium'u geri

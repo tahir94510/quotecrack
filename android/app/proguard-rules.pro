@@ -34,22 +34,6 @@
 -keep class com.google.android.gms.internal.ads.** { *; }
 -dontwarn com.google.android.gms.**
 
-# ---- AdMob mediation adapters (AppLovin / Unity Ads / Pangle) ----
-# Each adapter AAR ships its own consumer ProGuard rules that AGP applies
-# automatically, but the network SDKs load classes reflectively; these keeps +
-# dontwarns are a belt-and-suspenders guard so R8 never strips a bidder's entry
-# points or warns on an optional transitive it can't resolve.
--keep class com.applovin.** { *; }
--keep class com.google.ads.mediation.applovin.** { *; }
--keep class com.unity3d.ads.** { *; }
--keep class com.unity3d.services.** { *; }
--keep class com.google.ads.mediation.unity.** { *; }
--keep class com.bytedance.sdk.** { *; }
--keep class com.google.ads.mediation.pangle.** { *; }
--dontwarn com.applovin.**
--dontwarn com.unity3d.**
--dontwarn com.bytedance.sdk.**
-
 # ---- Play Billing (in_app_purchase) ----
 -keep class com.android.billingclient.** { *; }
 -keep class com.android.vending.billing.** { *; }

@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../config/monetization_config.dart';
+import 'ad_retry.dart';
 import 'ads_service.dart';
 import 'interstitial_policy.dart';
 
@@ -18,17 +19,10 @@ AdsService createAdsService() => MobileAdsService();
 /// A UMP failure must never brick ads forever: we still check canRequestAds
 /// (true outside consent geographies) and simply retry on next launch.
 ///
-/// MEDIATION (bidding): the gma_mediation_{applovin,unity,pangle} adapters in
-/// pubspec ride along automatically — MobileAds.initialize() initializes every
-/// registered adapter, and each AdRequest below runs the bidding auction once
-/// the ad sources are configured in the AdMob console. No per-network code is
-/// needed here, and DELIBERATELY none is called for consent either: the UMP
-/// GDPR message is an IAB TCF v2 CMP, so AppLovin/Unity/Pangle read the TCF
-/// consent string directly from SharedPreferences themselves. Calling their
-/// boolean consent setters (setHasUserConsent etc.) on top of TCF would
-/// OVERRIDE the user's real per-vendor choices with a blanket value — worse
-/// for compliance, not better. Verify adapter status via Ad Inspector
-/// ([openAdInspector], debug settings tile).
+/// AdMob's own demand only. The three mediation adapters that used to ship
+/// (AppLovin, Unity, Pangle) never served an ad: at this size they only added
+/// download weight, memory and data collection. See docs/MONETIZASYON.md for
+/// when to bring one back.
 class MobileAdsService extends AdsService {
   MobileAdsService() : super.base();
 
@@ -40,6 +34,13 @@ class MobileAdsService extends AdsService {
   RewardedAd? _rewarded;
   final ValueNotifier<bool> _rewardedAvailable = ValueNotifier(false);
   DateTime? _lastInterstitialShown;
+
+  final AdRetry _interstitialRetry = AdRetry();
+  final AdRetry _rewardedRetry = AdRetry();
+  Timer? _interstitialTimer;
+  Timer? _rewardedTimer;
+  DateTime? _interstitialLoadedAt;
+  DateTime? _rewardedLoadedAt;
 
   /// Sticky: once a real rewarded ad serves, free hints are off for good.
   static const String _everServedKey = 'ads.rewarded_served';
@@ -138,8 +139,16 @@ class MobileAdsService extends AdsService {
             return;
           }
           _interstitial = ad;
+          _interstitialLoadedAt = DateTime.now();
+          _interstitialRetry.reset();
         },
-        onAdFailedToLoad: (_) => _interstitial = null,
+        onAdFailedToLoad: (_) {
+          _interstitial = null;
+          final wait = _interstitialRetry.nextWait();
+          if (wait == null || _disabled) return;
+          _interstitialTimer?.cancel();
+          _interstitialTimer = Timer(wait, _preloadInterstitial);
+        },
       ),
     );
   }
@@ -157,7 +166,9 @@ class MobileAdsService extends AdsService {
     }
 
     final ad = _interstitial;
-    if (ad == null) {
+    if (ad == null || AdRetry.isStale(_interstitialLoadedAt, DateTime.now())) {
+      ad?.dispose();
+      _interstitial = null;
       _preloadInterstitial();
       return;
     }
@@ -196,13 +207,28 @@ class MobileAdsService extends AdsService {
             return;
           }
           _rewarded = ad;
+          _rewardedLoadedAt = DateTime.now();
+          _rewardedRetry.reset();
           _updateRewardedAvailable();
+          // Swap the ad before its hour is up, so the button never offers one
+          // that can no longer play.
+          _rewardedTimer?.cancel();
+          _rewardedTimer = Timer(AdRetry.maxAge, () {
+            _rewarded?.dispose();
+            _rewarded = null;
+            _updateRewardedAvailable();
+            _preloadRewarded();
+          });
           // A real ad loaded -> AdMob is live; close the free-hint fallback.
           unawaited(_markEverServed());
         },
         onAdFailedToLoad: (_) {
           _rewarded = null;
           _updateRewardedAvailable();
+          final wait = _rewardedRetry.nextWait();
+          if (wait == null || _disabled) return;
+          _rewardedTimer?.cancel();
+          _rewardedTimer = Timer(wait, _preloadRewarded);
         },
       ),
     );
@@ -212,11 +238,16 @@ class MobileAdsService extends AdsService {
   Future<bool> showRewardedForHints() async {
     if (_disabled || !_canRequestAds.value) return false;
     final ad = _rewarded;
-    if (ad == null) {
+    // Timers pause while the phone sleeps, so the age is checked again here.
+    if (ad == null || AdRetry.isStale(_rewardedLoadedAt, DateTime.now())) {
+      ad?.dispose();
+      _rewarded = null;
+      _updateRewardedAvailable();
       _preloadRewarded();
       return false;
     }
     _rewarded = null;
+    _rewardedTimer?.cancel();
     _updateRewardedAvailable();
 
     var earned = false;
@@ -257,8 +288,7 @@ class MobileAdsService extends AdsService {
 
   @override
   Future<void> openAdInspector() async {
-    // Debug-only diagnostics: lists every mediation adapter's init status and
-    // per-ad-unit fill. Guarded here too (not just at the UI entry point) so a
+    // Debug-only diagnostics: shows per-ad-unit fill. Guarded here too (not just at the UI entry point) so a
     // future caller can never surface it in a release build by accident.
     if (!kDebugMode) return;
     final done = Completer<void>();
@@ -272,6 +302,8 @@ class MobileAdsService extends AdsService {
   Future<void> disable() async {
     _disabled = true;
     _canRequestAds.value = false;
+    _interstitialTimer?.cancel();
+    _rewardedTimer?.cancel();
     _interstitial?.dispose();
     _interstitial = null;
     _rewarded?.dispose();
