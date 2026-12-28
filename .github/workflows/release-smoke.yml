@@ -1,0 +1,90 @@
+# Opens the signed release APK on an emulator, fresh and over the previous
+# version, because R8 problems show only in a release build on a device.
+name: Release smoke test
+on:
+  push:
+    branches: ['test/release-smoke']
+concurrency:
+  group: smoke
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+env:
+  NEW_RUN: '52204022203'      # CI run whose release APK is tested
+  OLD_REF: ad5a0836dc04e91355869de5bc5036161073525d   # 2.15.0 as published
+  OLD_CODE: '397'
+  OLD_FLUTTER: '3.44.6'
+jobs:
+  old:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache@v5
+        id: c
+        with:
+          path: old.apk
+          key: old-apk-${{ env.OLD_REF }}-${{ env.OLD_FLUTTER }}
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.OLD_REF }}
+          path: src
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '21'}
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '${{ env.OLD_FLUTTER }}', cache: true}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          cd src && flutter pub get --enforce-lockfile
+          flutter build apk --release --build-number=$OLD_CODE
+          cp build/app/outputs/flutter-apk/app-release.apk ../old.apk
+      - uses: actions/upload-artifact@v7
+        with: {name: old-apk, path: old.apk, retention-days: 3}
+  smoke:
+    needs: old
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35, 29]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch both packages
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh run download ${{ github.run_id }} -n old-apk -D pk
+          gh run download $NEW_RUN -n quotecrack-release-apk -D pk
+          ls -la pk
+      - name: Give both the same throwaway signature
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore t.jks -storepass android -alias t -keyalg RSA -validity 9 -dname CN=t
+          for f in old app-release; do
+            $BT/apksigner sign --ks t.jks --ks-pass pass:android --out pk/$f-t.apk pk/$f.apk
+          done
+          $BT/aapt2 dump badging pk/app-release-t.apk | head -3
+      - name: Start the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q pillow
+          T=$ANDROID_HOME/cmdline-tools/latest/bin
+          IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          (yes || true) | $T/sdkmanager --install emulator platform-tools "$IMG" > sdk.log 2>&1 || (tail -20 sdk.log; exit 1)
+          echo no | $T/avdmanager create avd -n t -k "$IMG" -d pixel_5 --force
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -memory 4096 -no-snapshot > emu.log 2>&1 &
+          $ANDROID_HOME/platform-tools/adb wait-for-device
+          for i in $(seq 90); do
+            [ "$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3
+          done
+          sleep 15
+          $ANDROID_HOME/platform-tools/adb devices
+      - name: Drive the game
+        run: python3 tool/emulator/smoke.py pk/old-t.apk pk/app-release-t.apk
+      - if: failure()
+        run: tail -30 emu.log
