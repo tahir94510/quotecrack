@@ -346,3 +346,20 @@ Se você gosta de palavras cruzadas e jogos de palavras, decifre sua primeira fr
 • Frases conferidas uma a uma
 Seu progresso e o Premium continuam iguais.
 ```
+
+---
+
+## Premium ürünü (premium_unlock)
+
+Satın alma penceresinde görünür. Ad her dilde "Quotecrack Premium", simge
+`store_assets/premium_icon_512.png` (`tool/generate_premium_icon.py`).
+
+- **en-US:** No ads, unlimited hints and two extra books of puzzles. One purchase, yours forever.
+- **tr-TR:** Hiç reklam yok, sınırsız ipucu ve iki ek bulmaca kitabı. Tek seferlik alım, sonsuza dek senin.
+- **de-DE:** Nie wieder Werbung, unbegrenzte Tipps und zwei weitere Rätselbücher. Einmal kaufen, für immer deins.
+- **fr-FR:** Plus aucune publicité, indices illimités et deux livres d’énigmes en plus. Un seul achat, pour toujours.
+- **es-ES, es-419:** Sin anuncios, pistas ilimitadas y dos libros de puzles más. Una sola compra, tuya para siempre.
+- **it-IT:** Mai più pubblicità, aiuti illimitati e due libri di enigmi in più. Un solo acquisto, tuo per sempre.
+- **pt-BR:** Sem anúncios, dicas ilimitadas e mais dois livros de enigmas. Uma única compra, sua para sempre.
+
+Sürüm notları Play Console'a yapıştırılacak biçimde: `store_assets/release_notes/<sürüm>.txt`.

@@ -1,0 +1,110 @@
+<en-US>
+• The first puzzles now start with most letters in place
+• New hints: a free pointer to the easiest word, and clear ways to earn more
+• Numbers under every letter, and wrong guesses are shown at once
+• Packs are now cloth-bound books, and every solved quote is a card you can share
+• Missed a daily? Solve it later and keep your streak
+• New piano music and sounds
+• Quotes checked one by one: doubtful ones removed, well-known ones added
+Your progress and Premium stay as they were.
+</en-US>
+<de-DE>
+• Die ersten Rätsel starten jetzt mit den meisten Buchstaben
+• Neue Tipps: Einer zeigt kostenlos auf das leichteste Wort, und du siehst, wie du mehr bekommst
+• Unter jedem Buchstaben eine Zahl, Fehler siehst du sofort
+• Pakete sind jetzt gebundene Bücher, gelöste Zitate Karten zum Teilen
+• Tag verpasst? Hol ihn nach und behalte deine Serie
+• Neue Klaviermusik und Klänge
+• Zitate einzeln geprüft: zweifelhafte raus, bekannte rein
+Fortschritt und Premium bleiben erhalten.
+</de-DE>
+<fr-FR>
+• Les premières énigmes commencent avec presque toutes les lettres
+• Nouveaux indices : l’un montre gratuitement le mot le plus facile, et on voit comment en gagner
+• Un nombre sous chaque lettre, les erreurs se voient tout de suite
+• Les packs sont des livres reliés, chaque citation une carte à partager
+• Un jour manqué ? Rattrape-le et garde ta série
+• Nouvelle musique au piano et nouveaux sons
+• Citations vérifiées une à une
+Ta progression et Premium ne changent pas.
+</fr-FR>
+<fr-CA>
+• Les premières énigmes commencent avec presque toutes les lettres
+• Nouveaux indices : l’un montre gratuitement le mot le plus facile, et on voit comment en gagner
+• Un nombre sous chaque lettre, les erreurs se voient tout de suite
+• Les packs sont des livres reliés, chaque citation une carte à partager
+• Un jour manqué ? Rattrape-le et garde ta série
+• Nouvelle musique au piano et nouveaux sons
+• Citations vérifiées une à une
+Ta progression et Premium ne changent pas.
+</fr-CA>
+<pt-BR>
+• Os primeiros enigmas começam com quase todas as letras no lugar
+• Novas dicas: uma mostra de graça a palavra mais fácil, e fica claro como ganhar mais
+• Um número sob cada letra, e os erros aparecem na hora
+• Os pacotes viraram livros, e cada frase resolvida, um cartão para compartilhar
+• Pulou um dia? Resolva depois e mantenha a sequência
+• Nova música ao piano e novos sons
+• Frases conferidas uma a uma
+Seu progresso e o Premium continuam iguais.
+</pt-BR>
+<pt-PT>
+• Os primeiros enigmas começam com quase todas as letras no lugar
+• Novas dicas: uma mostra grátis a palavra mais fácil, e vê-se como ganhar mais
+• Um número sob cada letra, e os erros aparecem logo
+• Os pacotes são agora livros, e cada frase resolvida, um cartão para partilhar
+• Pulou um dia? Resolva depois e mantenha a sequência
+• Nova música ao piano e novos sons
+• Frases conferidas uma a uma
+O seu progresso e o Premium continuam iguais.
+</pt-PT>
+<tr-TR>
+• İlk bulmacalar artık harflerin çoğu açık başlıyor
+• Yeni ipuçları: en kolay kelimeyi ücretsiz gösterir, nasıl kazanacağın açıkça yazar
+• Her harfin altında bir sayı var, yanlış harf hemen belli oluyor
+• Paketler ciltli kitaplara, çözülen sözler paylaşılabilen kartlara dönüştü
+• Kaçırdığın günü sonradan çöz, serin bozulmasın
+• Yeni piyano müzikleri ve sesler
+• Sözler tek tek denetlendi: şüpheliler çıktı, bilinenler eklendi
+İlerlemen ve Premium'un olduğu gibi duruyor.
+</tr-TR>
+<es-US>
+• Los primeros puzles empiezan con casi todas las letras puestas
+• Pistas nuevas: una gratuita señala la palabra más fácil, y está claro cómo ganar más
+• Un número bajo cada letra, y los errores se ven al momento
+• Los paquetes son ahora libros, y cada frase resuelta, una tarjeta para compartir
+• ¿Un día perdido? Resuélvelo y salva tu racha
+• Música de piano y sonidos nuevos
+• Frases revisadas una a una: fuera las dudosas, dentro las conocidas
+Tu progreso y Premium siguen igual.
+</es-US>
+<es-419>
+• Los primeros puzles empiezan con casi todas las letras puestas
+• Pistas nuevas: una gratuita señala la palabra más fácil, y está claro cómo ganar más
+• Un número bajo cada letra, y los errores se ven al momento
+• Los paquetes son ahora libros, y cada frase resuelta, una tarjeta para compartir
+• ¿Un día perdido? Resuélvelo y salva tu racha
+• Música de piano y sonidos nuevos
+• Frases revisadas una a una: fuera las dudosas, dentro las conocidas
+Tu progreso y Premium siguen igual.
+</es-419>
+<es-ES>
+• Los primeros puzles empiezan con casi todas las letras puestas
+• Pistas nuevas: una gratuita señala la palabra más fácil, y está claro cómo ganar más
+• Un número bajo cada letra, y los errores se ven al momento
+• Los paquetes son ahora libros, y cada frase resuelta, una tarjeta para compartir
+• ¿Un día perdido? Resuélvelo y salva tu racha
+• Música de piano y sonidos nuevos
+• Frases revisadas una a una: fuera las dudosas, dentro las conocidas
+Tu progreso y Premium siguen igual.
+</es-ES>
+<it-IT>
+• I primi enigmi iniziano con quasi tutte le lettere al loro posto
+• Nuovi aiuti: uno indica gratis la parola più facile, e si vede come guadagnarne altri
+• Un numero sotto ogni lettera, gli errori si vedono subito
+• I pacchetti sono libri rilegati, ogni frase risolta una cartolina da condividere
+• Un giorno saltato? Recuperalo e salva la serie
+• Nuova musica al pianoforte e nuovi suoni
+• Frasi controllate una per una
+I tuoi progressi e Premium restano come prima.
+</it-IT>
