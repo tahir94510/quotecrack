@@ -5,6 +5,20 @@ kaldıraçları. Sıralamayı en çok şu sinyaller belirler: başlık ve açık
 anahtar kelimeler, yükleme/çökme oranı, puan ve yorumlar, ve KALICILIK
 (D1/D7/D30 geri dönüş). Kalıcılık uzun vadede en güçlü sinyaldir.
 
+## Kitle: önce kriptogram sevenler
+
+Karar (28 Aralık 2026): vaat ve anahtar kelime kriptogram kalır, giriş herkese kolaydır.
+
+- **Para niş kitleden geldi.** 6 ayda 82 cihaz edinmenin 11'i ABD'den, iki satışın ikisi de ABD'den.
+- **Niş küçük değil.** ABD'de gazete bulmacası geleneği var. PlaySimple'ın 2025'te çıkan
+  Cryptogram'ı 820 bin yüklemede, son 4 haftada 210 bin (appgoblin.info, Aralık 2026).
+- **Rakibin en çok aldığı şikâyet** bulmaca ortasında reklam ve süre baskısı (App Store,
+  Cryptogram: Word Brain Puzzle, 243 bin puan). Bizde ikisi de yok, mağaza metni bunu söyler.
+- **Yaş:** benzer bir bulmaca sitesinin yaşı bilinen ziyaretçilerinin yarısı 65 üstü, üçte ikisi
+  kadın (themahjong.com, 2023-24). Bu yüzden büyük yazı, sakin ses, süre baskısı yok.
+- **Genel kitle denemesi pahalı:** Google 19,6 bin kez gösterdi, 50 kişi yükledi (%0,26).
+  "Kelime oyunu" diye geniş yarışmak bütçesi olan yayıncıların işi.
+
 ## Kritik kontrol listesi (etkiye göre sıralı)
 
 1. **Lokalize mağaza listeleri (en büyük kaldıraç).** Google Play, listen
@@ -23,7 +37,7 @@ anahtar kelimeler, yükleme/çökme oranı, puan ve yorumlar, ve KALICILIK
 5. **Kategori ve etiketler.** Aşağıdaki "Mağaza ayarları" bölümünde kesin
    seçimler verildi (kategori = Word; doğru 5 etiket; kaçınılacaklar).
 6. **İçerik derecelendirme + Data safety formları.** Doldurulmalı (AdMob veri
-   topladığı için Data safety'de beyan; YAYINLAMA_REHBERI'nde anlatıldı).
+   topladığı için Data safety'de beyan; SURUM_YAYINLAMA'da anlatıldı).
 7. **Uygulama içi puan isteği.** Entegre (ilk birkaç çözümden sonra bir kez).
    Puan sayısı ve ortalaması doğrudan sıralama ve dönüşüm sinyalidir.
 8. **app-ads.txt.** MONETIZASYON.md'de anlatıldı; gelir oturunca yap.
@@ -80,7 +94,7 @@ mekaniğidir; kriptogramla alakasız, yanlış kitle çeker. Seçme.
   13 yaş altını işaretleme).
 - **Reklam beyanı:** Store settings'te **"Bu uygulama reklam içeriyor: Evet".**
 - **Veri güvenliği (Data safety):** AdMob'un topladığı veriyi beyan et
-  (YAYINLAMA_REHBERI.md). Oyun verisi cihazda kalır → hesap/konum yok.
+  (SURUM_YAYINLAMA.md). Oyun verisi cihazda kalır → hesap/konum yok.
 - **Gizlilik politikası URL'si:** `https://tahir94510.github.io/quotecrack/privacy.html`.
 
 ## Kalıcılık (uzun vadeli sıralamanın motoru) - hepsi mevcut

@@ -58,6 +58,7 @@
   "startupErrorBody": "Chiudi completamente l'app e riaprila. Se il problema persiste, reinstallarla lo risolverà.",
   "homeDailyLabel": "ENIGMA DEL GIORNO",
   "homeDailySolved": "Per oggi è fatta. Domani ce n’è un altro.",
+  "homeDailyMissed": "Hai saltato un giorno? Toccalo, risolvilo adesso e salva la tua serie.",
   "homeDailyAwaits": "Oggi: una frase di {author}",
   "pressBackAgainToExit": "Premi di nuovo indietro per uscire",
   "homeContinueLabel": "CONTINUA",

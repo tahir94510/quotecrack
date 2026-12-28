@@ -58,6 +58,7 @@ abstract final class PuzzleLauncher {
     BuildContext context,
     Quote quote, {
     bool daily = false,
+    DateTime? day,
     String? packId,
     int? level,
   }) {
@@ -65,6 +66,7 @@ abstract final class PuzzleLauncher {
     context.read<GameController>().start(
       quote,
       daily: daily,
+      day: day,
       packId: packId,
       level: level,
       alreadySolved: context.read<ProgressController>().isSolved(quote.id),
@@ -84,11 +86,12 @@ abstract final class PuzzleLauncher {
     BuildContext context,
     Quote quote, {
     bool daily = false,
+    DateTime? day,
     String? packId,
     int? level,
     bool replace = false,
   }) {
-    start(context, quote, daily: daily, packId: packId, level: level);
+    start(context, quote, daily: daily, day: day, packId: packId, level: level);
     final route = MaterialPageRoute<void>(builder: (_) => const PuzzleScreen());
     final navigator = Navigator.of(context);
     if (replace) {

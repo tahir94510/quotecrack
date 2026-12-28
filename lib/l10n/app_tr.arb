@@ -58,6 +58,7 @@
   "startupErrorBody": "Uygulamayı tamamen kapatıp yeniden aç. Sorun sürerse yeniden yüklemek çözer.",
   "homeDailyLabel": "GÜNLÜK BULMACA",
   "homeDailySolved": "Bugünlük tamam. Yarın yenisi burada.",
+  "homeDailyMissed": "Bir günü kaçırdın mı? O güne dokun, şimdi çöz, serin bozulmasın.",
   "homeDailyAwaits": "Bugün: {author} imzalı bir söz",
   "pressBackAgainToExit": "Çıkmak için tekrar geri'ye bas",
   "homeContinueLabel": "DEVAM ET",

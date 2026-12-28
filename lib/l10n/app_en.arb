@@ -82,6 +82,7 @@
   "startupErrorBody": "Please close the app fully and open it again. If this keeps happening, reinstalling will fix it.",
   "homeDailyLabel": "DAILY PUZZLE",
   "homeDailySolved": "Done for today. A new one opens tomorrow.",
+  "homeDailyMissed": "Missed a day? Tap it to solve it now and keep your streak.",
   "homeDailyAwaits": "Today: a line by {author}",
   "@homeDailyAwaits": {
     "placeholders": {

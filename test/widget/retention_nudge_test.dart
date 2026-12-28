@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:quotecrack/services/clock.dart';
+import 'package:quotecrack/ui/screens/home_screen.dart';
 import 'package:quotecrack/ui/screens/puzzle_screen.dart';
 
 import '../fakes/test_harness.dart';
 import 'puzzle_flow_test.dart' show solveByTapping;
+import 'screens_smoke_test.dart' show loadRealQuotes;
 
 /// The one-time streak-protection invite: appears exactly once, right
 /// after a daily solve, and any answer dismisses it forever.
@@ -113,6 +117,37 @@ void main() {
     await scrollToBottom(tester);
     expect(find.text('Protect your streak'), findsNothing);
 
+    h.game.stopTimer();
+  });
+
+  testWidgets('a missed day opens its own daily from the week strip', (
+    tester,
+  ) async {
+    final h = await Harness.create(quotes: loadRealQuotes());
+    final now = DateTime.now();
+    final missed = DateTime(now.year, now.month, now.day - 1, 12);
+    await h.progress.recordSolve(
+      quoteId: 'older',
+      solveTime: const Duration(minutes: 1),
+      hintsUsed: 0,
+      isDaily: true,
+      dailyDay: DateTime(now.year, now.month, now.day - 2, 12),
+    );
+    await tester.pumpWidget(h.app(const HomeScreen()));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Missed a day? Tap it to solve it now and keep your streak.'),
+      findsOneWidget,
+    );
+
+    final label = DateFormat.MMMMEEEEd('en').format(missed);
+    await tester.ensureVisible(find.bySemanticsLabel(label));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel(label));
+    await tester.pumpAndSettle();
+
+    expect(h.game.isDaily, isTrue);
+    expect(dateKey(h.game.dailyDay!), dateKey(missed));
     h.game.stopTimer();
   });
 }

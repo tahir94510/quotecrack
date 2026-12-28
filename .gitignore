@@ -53,3 +53,4 @@ android/key.properties
 *.iml
 .idea/
 test/preview/shots/
+__pycache__/

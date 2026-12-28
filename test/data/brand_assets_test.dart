@@ -57,7 +57,7 @@ void main() {
 
   test('feature graphic exists for every locale at 1024x500', () {
     // Canonical English filename Play uses by default.
-    expectAsset('store_assets/feature_graphic.png', 1024, 500);
+    expectAsset('store_assets/feature_graphic_en.png', 1024, 500);
     // Per-language variants for localized store listings.
     for (final loc in featureLocales) {
       expectAsset('store_assets/feature_graphic_$loc.png', 1024, 500);

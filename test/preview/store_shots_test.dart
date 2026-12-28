@@ -93,8 +93,8 @@ const headlines = {
   'es': [
     'Cada número\nesconde una letra',
     'Resuélvelo y aparece\nuna frase célebre',
-    'Once libros\nllenos de enigmas',
-    'Un enigma nuevo\ncada día',
+    'Once libros\nllenos de puzles',
+    'Un puzle nuevo\ncada día',
     'Si te atascas,\nla ayuda está cerca',
     'Para las noches\ntranquilas',
     'Haz crecer\ntu racha',
@@ -251,7 +251,6 @@ void main() {
         for (final (path, size) in [
           ('store_assets/feature_graphic_$l.png', const Size(1024, 500)),
           if (l == 'en') ...[
-            ('store_assets/feature_graphic.png', const Size(1024, 500)),
             ('pages/og-image.png', const Size(1200, 630)),
           ] else
             ('pages/og/$l.png', const Size(1200, 630)),

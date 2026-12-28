@@ -453,6 +453,12 @@ abstract class AppLocalizations {
   /// **'Done for today. A new one opens tomorrow.'**
   String get homeDailySolved;
 
+  /// No description provided for @homeDailyMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed a day? Tap it to solve it now and keep your streak.'**
+  String get homeDailyMissed;
+
   /// No description provided for @homeDailyAwaits.
   ///
   /// In en, this message translates to:

@@ -73,6 +73,63 @@ void main() {
       expect(p.stats.currentStreak, 2);
     });
 
+    test('making up a missed day joins the two runs', () async {
+      final clock = FakeClock(DateTime(2026, 7, 1, 10));
+      final progress = await _controller(clock);
+      Future<void> solve(int n, DateTime day) => progress.recordSolve(
+        quoteId: 'm$n',
+        solveTime: const Duration(minutes: 2),
+        hintsUsed: 0,
+        isDaily: true,
+        dailyDay: day,
+      );
+      await solve(1, DateTime(2026, 7, 1));
+      expect(progress.hasMissedDayFor('en'), isFalse);
+      clock.value = DateTime(2026, 7, 2, 10);
+      await solve(2, DateTime(2026, 7, 2));
+      clock.value = DateTime(2026, 7, 4, 10);
+      await solve(4, DateTime(2026, 7, 4));
+      expect(progress.displayStreak, 1);
+      expect(progress.hasMissedDayFor('en'), isTrue);
+
+      await solve(3, DateTime(2026, 7, 3));
+      expect(progress.displayStreak, 4);
+      expect(progress.stats.bestStreak, 4);
+      expect(progress.stats.lastDailyDate, '2026-07-04');
+      expect(progress.hasMissedDayFor('en'), isFalse);
+    });
+
+    test('a daily finished after midnight counts for its own day', () async {
+      final clock = FakeClock(DateTime(2026, 7, 2, 0, 5));
+      final progress = await _controller(clock);
+      await progress.recordSolve(
+        quoteId: 'late',
+        solveTime: const Duration(minutes: 9),
+        hintsUsed: 0,
+        isDaily: true,
+        dailyDay: DateTime(2026, 7, 1, 23, 56),
+      );
+      expect(progress.dailySolvedToday, isFalse);
+      expect(progress.displayStreak, 1);
+    });
+
+    test('a stored streak longer than its history never shrinks', () async {
+      final clock = FakeClock(DateTime(2026, 7, 5, 10));
+      final progress = await _controller(clock);
+      progress.stats
+        ..currentStreak = 40
+        ..bestStreak = 40
+        ..lastDailyDate = '2026-07-04'
+        ..dailyHistory['2026-07-04'] = true;
+      await progress.recordSolve(
+        quoteId: 'x',
+        solveTime: const Duration(minutes: 1),
+        hintsUsed: 0,
+        isDaily: true,
+      );
+      expect(progress.displayStreak, 41);
+    });
+
     test('Dec 31 to Jan 1 keeps the streak across the year boundary', () async {
       final clock = FakeClock(DateTime(2026, 12, 31, 21));
       final p = await _controller(clock);

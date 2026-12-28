@@ -164,7 +164,7 @@ Play Console → uygulamanız → **Monetize → Products → In-app products**:
 
 > Not: IAP ürünleri ancak en az bir AAB **kapalı test kanalına yüklendikten
 > sonra** oluşturulabilir; "ürün ekleyemiyorum" görürseniz önce
-> YAYINLAMA_REHBERI §7'yi tamamlayın.
+> SURUM_YAYINLAMA §2'yi tamamlayın.
 
 ### Satın almayı ücretsiz test etme (license tester)
 

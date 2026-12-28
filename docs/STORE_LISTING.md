@@ -53,6 +53,7 @@ If you like the cipher puzzle in the newspaper, crosswords or word games, solve 
 • New hints: a free pointer to the easiest word, and clear ways to earn more
 • Numbers under every letter, and wrong guesses are shown at once
 • Packs are now cloth-bound books, and every solved quote is a card you can share
+• Missed a daily? Solve it later and keep your streak
 • New piano music and sounds
 • Quotes checked one by one: doubtful ones removed, well-known ones added
 Your progress and Premium stay as they were.
@@ -100,6 +101,7 @@ Gazetedeki şifreli bulmacayı, çengel bulmacayı ya da kelime oyunlarını sev
 • Yeni ipuçları: en kolay kelimeyi ücretsiz gösterir, nasıl kazanacağın açıkça yazar
 • Her harfin altında bir sayı var, yanlış harf hemen belli oluyor
 • Paketler ciltli kitaplara, çözülen sözler paylaşılabilen kartlara dönüştü
+• Kaçırdığın günü sonradan çöz, serin bozulmasın
 • Yeni piyano müzikleri ve sesler
 • Sözler tek tek denetlendi: şüpheliler çıktı, bilinenler eklendi
 İlerlemen ve Premium'un olduğu gibi duruyor.
@@ -114,12 +116,12 @@ Gazetedeki şifreli bulmacayı, çengel bulmacayı ya da kelime oyunlarını sev
 **Tam açıklama:**
 
 ```
-Cada enigma esconde una frase célebre. En el lugar de cada letra hay un número, y tú tienes que recuperar las palabras.
+Cada puzle esconde una frase célebre. En el lugar de cada letra hay un número, y tú tienes que recuperar las palabras.
 
 ¿Es tu primer criptograma? Al primero solo le faltan tres letras, así aprendes resolviendo y no leyendo reglas. A medida que mejoras recibes menos letras, hasta llegar al tablero vacío.
 
 SIN ANUNCIOS MIENTRAS RESUELVES
-Nada interrumpe un enigma empezado. Puede aparecer un anuncio entre un enigma y otro, y una única compra los quita para siempre.
+Nada interrumpe un puzle empezado. Puede aparecer un anuncio entre un puzle y otro, y una única compra los quita para siempre.
 
 AYUDA SIN ESTROPEAR EL JUEGO
 ¿No sabes por dónde seguir? Una pista gratuita señala la palabra a la que menos le falta. Si te atascas de verdad, abre una letra o la palabra entera.
@@ -131,7 +133,7 @@ SIETE IDIOMAS, CADA UNO CON SUS FRASES
 En español encontrarás refranes, Cervantes, Quevedo, Gracián y Machado. Cada idioma tiene cientos de frases propias, su alfabeto y su teclado.
 
 ADEMÁS
-• Un enigma nuevo cada día y una racha que mantener
+• Un puzle nuevo cada día y una racha que mantener
 • Niveles por capítulos: siempre hay un siguiente
 • Música tranquila de piano de Bach, Pachelbel y Schubert, que puedes apagar
 • Temas claro, oscuro y sepia, texto grande y paleta para daltónicos
@@ -143,10 +145,11 @@ Si te gustan los crucigramas y los juegos de palabras, resuelve tu primera frase
 **Yenilikler (v2.16.0):**
 
 ```
-• Los primeros enigmas empiezan con casi todas las letras puestas
+• Los primeros puzles empiezan con casi todas las letras puestas
 • Pistas nuevas: una gratuita señala la palabra más fácil, y está claro cómo ganar más
 • Un número bajo cada letra, y los errores se ven al momento
 • Los paquetes son ahora libros, y cada frase resuelta, una tarjeta para compartir
+• ¿Un día perdido? Resuélvelo y salva tu racha
 • Música de piano y sonidos nuevos
 • Frases revisadas una a una: fuera las dudosas, dentro las conocidas
 Tu progreso y Premium siguen igual.
@@ -194,6 +197,7 @@ Wenn du Kreuzworträtsel und Wortspiele magst, löse dein erstes Zitat.
 • Neue Tipps: Einer zeigt kostenlos auf das leichteste Wort, und du siehst, wie du mehr bekommst
 • Unter jedem Buchstaben eine Zahl, Fehler siehst du sofort
 • Pakete sind jetzt gebundene Bücher, gelöste Zitate Karten zum Teilen
+• Tag verpasst? Hol ihn nach und behalte deine Serie
 • Neue Klaviermusik und Klänge
 • Zitate einzeln geprüft: zweifelhafte raus, bekannte rein
 Fortschritt und Premium bleiben erhalten.
@@ -241,6 +245,7 @@ Si tu aimes les mots croisés et les jeux de lettres, déchiffre ta première ci
 • Nouveaux indices : l’un montre gratuitement le mot le plus facile, et on voit comment en gagner
 • Un nombre sous chaque lettre, les erreurs se voient tout de suite
 • Les packs sont des livres reliés, chaque citation une carte à partager
+• Un jour manqué ? Rattrape-le et garde ta série
 • Nouvelle musique au piano et nouveaux sons
 • Citations vérifiées une à une
 Ta progression et Premium ne changent pas.
@@ -288,6 +293,7 @@ Se ami i cruciverba e i giochi di parole, decifra la tua prima frase.
 • Nuovi aiuti: uno indica gratis la parola più facile, e si vede come guadagnarne altri
 • Un numero sotto ogni lettera, gli errori si vedono subito
 • I pacchetti sono libri rilegati, ogni frase risolta una cartolina da condividere
+• Un giorno saltato? Recuperalo e salva la serie
 • Nuova musica al pianoforte e nuovi suoni
 • Frasi controllate una per una
 I tuoi progressi e Premium restano come prima.
@@ -335,6 +341,7 @@ Se você gosta de palavras cruzadas e jogos de palavras, decifre sua primeira fr
 • Novas dicas: uma mostra de graça a palavra mais fácil, e fica claro como ganhar mais
 • Um número sob cada letra, e os erros aparecem na hora
 • Os pacotes viraram livros, e cada frase resolvida, um cartão para compartilhar
+• Pulou um dia? Resolva depois e mantenha a sequência
 • Nova música ao piano e novos sons
 • Frases conferidas uma a uma
 Seu progresso e o Premium continuam iguais.

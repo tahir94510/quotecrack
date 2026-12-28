@@ -501,8 +501,10 @@ class _DailyCard extends StatelessWidget {
     final daily = selectDaily(repo.dailyPoolFor(locale), today);
     final done = progress.dailySolvedTodayFor(locale);
     final history = progress.statsFor(locale).dailyHistory;
+    final missed = progress.hasMissedDayFor(locale);
 
-    void open() => PuzzleLauncher.open(context, daily.quote, daily: true);
+    void open() =>
+        PuzzleLauncher.open(context, daily.quote, daily: true, day: today);
 
     return PressableScale(
       child: Card(
@@ -567,9 +569,8 @@ class _DailyCard extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     for (var back = 6; back >= 0; back--)
                       _DayDot(
@@ -584,13 +585,19 @@ class _DailyCard extends StatelessWidget {
                         locale: locale,
                         solved: history,
                         isToday: back == 0,
+                        onOpen: (day) => PuzzleLauncher.open(
+                          context,
+                          selectDaily(repo.dailyPoolFor(locale), day).quote,
+                          daily: true,
+                          day: day,
+                        ),
                       ),
                   ],
                 ),
-                if (done) ...[
+                if (done || missed) ...[
                   const SizedBox(height: 12),
                   Text(
-                    l10n.homeDailySolved,
+                    missed ? l10n.homeDailyMissed : l10n.homeDailySolved,
                     style: TextStyle(
                       fontSize: 13.5,
                       color: palette.textSecondary,
@@ -612,12 +619,14 @@ class _DayDot extends StatelessWidget {
     required this.locale,
     required this.solved,
     required this.isToday,
+    required this.onOpen,
   });
 
   final DateTime day;
   final String locale;
   final Map<String, bool> solved;
   final bool isToday;
+  final ValueChanged<DateTime> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -628,41 +637,56 @@ class _DayDot extends StatelessWidget {
         solved['${day.year.toString().padLeft(4, '0')}-'
             '${two(day.month)}-${two(day.day)}'] ==
         true;
-    return ExcludeSemantics(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 26,
-            height: 26,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: done
-                  ? palette.success
-                  : scheme.onSurface.withValues(alpha: .06),
-              border: isToday && !done
-                  ? Border.all(color: scheme.primary, width: 2)
-                  : null,
+    // Every day of the week opens its own puzzle, so a missed one can be made
+    // up; the whole column is the target, not just the circle.
+    return Expanded(
+      child: Semantics(
+        button: true,
+        checked: done,
+        label: DateFormat.MMMMEEEEd(locale).format(day),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => onOpen(day),
+          child: ExcludeSemantics(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 4),
+                Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: done
+                        ? palette.success
+                        : scheme.onSurface.withValues(alpha: .06),
+                    border: isToday && !done
+                        ? Border.all(color: scheme.primary, width: 2)
+                        : null,
+                  ),
+                  child: done
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 16,
+                          color: Theme.of(context).cardColor,
+                        )
+                      : null,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  DateFormat('EEEEE', locale).format(day),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
+                    color: isToday ? scheme.onSurface : palette.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+              ],
             ),
-            child: done
-                ? Icon(
-                    Icons.check_rounded,
-                    size: 16,
-                    color: Theme.of(context).cardColor,
-                  )
-                : null,
           ),
-          const SizedBox(height: 4),
-          Text(
-            DateFormat('EEEEE', locale).format(day),
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
-              color: isToday ? scheme.onSurface : palette.textSecondary,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

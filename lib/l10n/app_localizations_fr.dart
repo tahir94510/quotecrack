@@ -193,6 +193,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'C’est fait pour aujourd’hui. Rendez-vous demain.';
 
   @override
+  String get homeDailyMissed =>
+      'Un jour manqué ? Touche-le, résous-le maintenant et garde ta série.';
+
+  @override
   String homeDailyAwaits(String author) {
     return 'Aujourd’hui : une phrase de $author';
   }

@@ -7,7 +7,7 @@ never shows a screen the player will not find.
 | Asset | Files | Size |
 |---|---|---|
 | Icon | `play_icon_512.png` | 512x512 |
-| Feature graphic | `feature_graphic_<lang>.png` (`feature_graphic.png` = en) | 1024x500 |
+| Feature graphic | `feature_graphic_<lang>.png` | 1024x500 |
 | Phone | `screenshots/phone/<lang>/` | 1080x1920 |
 | 7-inch tablet | `screenshots/tablet_7/<lang>/` | 1200x1920 |
 | 10-inch tablet | `screenshots/tablet_10/<lang>/` | 1920x2560 |

@@ -192,6 +192,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailySolved => 'Done for today. A new one opens tomorrow.';
 
   @override
+  String get homeDailyMissed =>
+      'Missed a day? Tap it to solve it now and keep your streak.';
+
+  @override
   String homeDailyAwaits(String author) {
     return 'Today: a line by $author';
   }

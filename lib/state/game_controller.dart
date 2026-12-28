@@ -40,6 +40,12 @@ class GameController extends ChangeNotifier {
   bool _isDaily = false;
   bool get isDaily => _isDaily;
 
+  /// The day whose daily puzzle this is (null when it isn't one). Fixed when
+  /// the board opens: a puzzle finished after midnight still belongs to the day
+  /// it was started for, and a missed day can be made up later.
+  DateTime? _dailyDay;
+  DateTime? get dailyDay => _dailyDay;
+
   /// Pack the active puzzle was launched from (null for daily).
   String? _originPackId;
   String? get originPackId => _originPackId;
@@ -198,6 +204,7 @@ class GameController extends ChangeNotifier {
   void start(
     Quote quote, {
     required bool daily,
+    DateTime? day,
     String? packId,
     bool alreadySolved = false,
     int? missingLetters,
@@ -288,6 +295,7 @@ class GameController extends ChangeNotifier {
     _elapsed = Duration(seconds: savedElapsed);
 
     _isDaily = daily;
+    _dailyDay = daily ? (day ?? DateTime.now()) : null;
     _completed = false;
     _reviewingSolved = false;
     _attemptGuesses = null;

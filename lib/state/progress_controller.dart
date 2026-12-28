@@ -155,6 +155,7 @@ class ProgressController extends ChangeNotifier {
     required Duration solveTime,
     required int hintsUsed,
     required bool isDaily,
+    DateTime? dailyDay,
     String locale = 'en',
     bool isLevel = false,
     bool countsForBestTime = true,
@@ -186,7 +187,7 @@ class ProgressController extends ChangeNotifier {
       }
     }
 
-    if (isDaily) _recordDailySolve(stats);
+    if (isDaily) _recordDailySolve(stats, dailyDay);
 
     final newAchievements = _evaluateAchievements();
     await _persist();
@@ -194,22 +195,33 @@ class ProgressController extends ChangeNotifier {
     return newAchievements;
   }
 
-  void _recordDailySolve(GameStats stats) {
-    // One clock read: deriving today and yesterday from the same instant keeps
-    // them consistent even if the call straddles a midnight tick.
-    final now = _clock.now();
-    final today = dateKey(now);
-    if (stats.dailyHistory[today] == true) return; // already counted
+  /// Counts the daily puzzle of [day] (today unless the player made up a missed
+  /// one). Making up a day closes the gap: the streak is then simply the run of
+  /// solved days, however late one of them was solved.
+  void _recordDailySolve(GameStats stats, DateTime? day) {
+    final solved = day ?? _clock.now();
+    final key = dateKey(solved);
+    if (stats.dailyHistory[key] == true) return; // already counted
+    stats.dailyHistory[key] = true;
 
-    stats.dailyHistory[today] = true;
-
-    final yesterday = yesterdayKey(now);
-    if (stats.lastDailyDate == yesterday) {
+    final last = stats.lastDailyDate;
+    if (last == yesterdayKey(solved)) {
       stats.currentStreak += 1;
-    } else if (stats.lastDailyDate != today) {
+      stats.lastDailyDate = key;
+    } else if (last == null || last.compareTo(key) < 0) {
       stats.currentStreak = 1;
+      stats.lastDailyDate = key;
     }
-    stats.lastDailyDate = today;
+
+    // The run of solved days up to the last one. Never shrinks a stored streak:
+    // an old save can hold one that is longer than its day-by-day history.
+    var run = 0;
+    var d = DateTime.parse(stats.lastDailyDate!);
+    while (stats.dailyHistory[dateKey(d)] == true) {
+      run += 1;
+      d = DateTime(d.year, d.month, d.day - 1);
+    }
+    if (run > stats.currentStreak) stats.currentStreak = run;
     if (stats.currentStreak > stats.bestStreak) {
       stats.bestStreak = stats.currentStreak;
     }
@@ -232,6 +244,20 @@ class ProgressController extends ChangeNotifier {
 
   bool dailySolvedTodayFor(String locale) =>
       _bucket(locale).dailyHistory[dateKey(_clock.now())] == true;
+
+  /// Whether one of the last six days was left open since the player's first
+  /// daily, so Home can offer to make it up.
+  bool hasMissedDayFor(String locale) {
+    final history = _bucket(locale).dailyHistory;
+    if (history.isEmpty) return false;
+    final first = history.keys.reduce((a, b) => a.compareTo(b) < 0 ? a : b);
+    final now = _clock.now();
+    for (var back = 1; back <= 6; back++) {
+      final key = dateKey(DateTime(now.year, now.month, now.day - back));
+      if (key.compareTo(first) > 0 && history[key] != true) return true;
+    }
+    return false;
+  }
 
   bool get dailySolvedToday => dailySolvedTodayFor(_viewLocale);
 

@@ -194,6 +194,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeDailySolved => 'Bugünlük tamam. Yarın yenisi burada.';
 
   @override
+  String get homeDailyMissed =>
+      'Bir günü kaçırdın mı? O güne dokun, şimdi çöz, serin bozulmasın.';
+
+  @override
   String homeDailyAwaits(String author) {
     return 'Bugün: $author imzalı bir söz';
   }

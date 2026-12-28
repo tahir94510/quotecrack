@@ -58,6 +58,7 @@
   "startupErrorBody": "Cierra la aplicación por completo y vuelve a abrirla. Si el problema continúa, reinstalarla lo solucionará.",
   "homeDailyLabel": "PUZLE DIARIO",
   "homeDailySolved": "Listo por hoy. Mañana hay otro.",
+  "homeDailyMissed": "¿Te saltaste un día? Tócalo, resuélvelo ahora y conserva tu racha.",
   "homeDailyAwaits": "Hoy: una frase de {author}",
   "pressBackAgainToExit": "Pulsa atrás de nuevo para salir",
   "homeContinueLabel": "CONTINUAR",

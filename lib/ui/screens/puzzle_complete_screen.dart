@@ -84,6 +84,7 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
       solveTime: game.elapsed,
       hintsUsed: game.hintsUsed,
       isDaily: game.isDaily,
+      dailyDay: game.dailyDay,
       // Record into the puzzle's own language so each language keeps its own
       // solves, streak and pack progress.
       locale: session.quote.locale,
@@ -462,7 +463,7 @@ class _PuzzleCompleteScreenState extends State<PuzzleCompleteScreen> {
     final progress = context.read<ProgressController>();
     final l10n = AppLocalizations.of(context);
     const share = ShareService();
-    final number = puzzleNumberFor(DateTime.now());
+    final number = puzzleNumberFor(game.dailyDay ?? DateTime.now());
     final solvedIn = l10n.shareSolvedIn(
       ShareService.formatSolveTime(game.elapsed),
     );

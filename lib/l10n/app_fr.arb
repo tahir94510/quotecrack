@@ -58,6 +58,7 @@
   "startupErrorBody": "Ferme complètement l’application puis rouvre-la. Si cela continue, une réinstallation règle le problème.",
   "homeDailyLabel": "ÉNIGME DU JOUR",
   "homeDailySolved": "C’est fait pour aujourd’hui. Rendez-vous demain.",
+  "homeDailyMissed": "Un jour manqué ? Touche-le, résous-le maintenant et garde ta série.",
   "homeDailyAwaits": "Aujourd’hui : une phrase de {author}",
   "pressBackAgainToExit": "Appuie encore sur retour pour quitter",
   "homeContinueLabel": "CONTINUER",

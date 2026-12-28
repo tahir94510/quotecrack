@@ -45,7 +45,7 @@ void main() {
       ),
     );
     expect(find.byType(BrandMark), findsOneWidget);
-    // The self-contained painter (its baked cream tile + glyphs) is present.
+    // The self-contained painter is present.
     expect(
       find.descendant(
         of: find.byType(BrandMark),
@@ -64,7 +64,7 @@ void main() {
       MaterialApp(
         theme: AppThemes.light(colorblind: false),
         home: const Scaffold(
-          backgroundColor: Color(0xFFF7F4EC), // == the logo's own cream tile
+          backgroundColor: Color(0xFFF8F5EE), // the light theme's surface
           body: Center(child: BrandMark(size: 72)),
         ),
       ),

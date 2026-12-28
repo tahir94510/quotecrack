@@ -41,24 +41,13 @@ FONT_QUOTE = ROOT / "assets/fonts/Lora-Variable.ttf"
 FONT_UI = ROOT / "assets/fonts/Inter-Bold.ttf"
 ANDROID_RES = ROOT / "android/app/src/main/res"
 
-# Brand colors (match lib/ui/theme + brand_mark.dart): "Ink & Gold" on a warm
-# PAPER field — a light champagne-cream tile with a dark-ink serif and
-# deepened bronze-gold accents. The light field makes the icon stand out in the
-# launcher / store grid (a dark icon can vanish on dark wallpapers), and the
-# gold is deepened so it keeps strong contrast on the light background instead
-# of washing out (a naive dark->light flip kills the gold's legibility).
-BG_TOP = (247, 244, 236)     # #F7F4EC  (matches app_surface / light theme)
-BG_BOTTOM = (234, 225, 206)  # #EAE1CE  warm subtle gradient
-# The launcher / store icon is the exception: the mark stamped in cream and
-# gold foil on the bottle-green cloth of the game's own books (BookStyle
-# 'literature'), so the store tile and the screens behind it are one object.
+# The mark is stamped in cream and gold foil on the bottle-green cloth of the
+# game's own books (BookStyle 'literature'), so the store tile, the launch
+# screen and the screens behind them are one object.
 ICON_TOP = (38, 90, 76)      # #265A4C
 ICON_BOTTOM = (20, 50, 43)   # #14322B
 ICON_INK = (247, 240, 224)   # #F7F0E0  cream Q
 ICON_GOLD = (232, 199, 122)  # #E8C77A  foil ? and underline
-INK = (38, 34, 28)           # #26221C  dark serif glyph + decoded letters
-ACCENT = (170, 124, 34)      # #AA7C22  deepened gold for the ? and accents
-UNDERLINE = (150, 110, 30)   # #966E1E  deepened gold for the cipher underline
 
 SS = 4096  # supersample size: draw big, downscale Lanczos. 4096 keeps a >=2x
 # supersample even for the 2048px master/web exports, so text edges stay crisp.
@@ -123,13 +112,12 @@ def draw_glyph_centered(draw, text, font, center, fill):
 
 def paint_artwork(img, *, monochrome=False, scale=1.0, with_question=True,
                   q_col=None, mark_col=None, line_col=None):
-    """The brand mark: one dominant serif Q, a coral ? at its shoulder, and
+    """The brand mark: one dominant serif Q, a gold ? at its shoulder, and
     the shared cryptogram underline beneath. Three bold elements that stay
     legible at 48dp — the old two-tile motif read tiny and cluttered on real
     launchers.
 
-    `q_col`/`mark_col`/`line_col` override the default light-brand colors (used
-    by the dark-mode splash badge); `monochrome` still wins for the themed layer.
+    `q_col`/`mark_col`/`line_col` override the brand colors; `monochrome` wins.
     """
     s = img.size[0]
     draw = ImageDraw.Draw(img)
@@ -137,9 +125,9 @@ def paint_artwork(img, *, monochrome=False, scale=1.0, with_question=True,
     ox = oy = (s - a) / 2
 
     white = (255, 255, 255, 255)
-    q_color = white if monochrome else (q_col or INK) + (255,)
-    mark_color = white if monochrome else (mark_col or ACCENT) + (255,)
-    line_color = white if monochrome else (line_col or UNDERLINE) + (255,)
+    q_color = white if monochrome else (q_col or ICON_INK) + (255,)
+    mark_color = white if monochrome else (mark_col or ICON_GOLD) + (255,)
+    line_color = white if monochrome else (line_col or ICON_GOLD) + (255,)
 
     # Q lifted and sized down; the underline sits at y 0.80 — a small, even
     # gap below the glyph, close but clear of the serif Q's tail (matches
@@ -158,17 +146,12 @@ def paint_artwork(img, *, monochrome=False, scale=1.0, with_question=True,
     return img
 
 
-def artwork(size, *, transparent_bg=False, solid_bg=False, monochrome=False,
+def artwork(size, *, transparent_bg=False, monochrome=False,
             scale=1.0, with_question=True, q_col=None, mark_col=None,
             line_col=None):
     """Renders the mark supersampled, then downscales to `size`."""
     if transparent_bg:
         big = Image.new("RGBA", (SS, SS), (0, 0, 0, 0))
-    elif solid_bg:
-        # A FLAT brand-cream fill (no gradient). Used for the splash so the icon
-        # tile is one solid color that matches the splash window background
-        # exactly — a gradient leaves a visible seam against the flat window.
-        big = Image.new("RGBA", (SS, SS), BG_TOP + (255,))
     else:
         big = vertical_gradient((SS, SS), ICON_TOP, ICON_BOTTOM).convert("RGBA")
         q_col, mark_col, line_col = ICON_INK, ICON_GOLD, ICON_GOLD

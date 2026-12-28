@@ -194,6 +194,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeDailySolved => 'Listo por hoy. Mañana hay otro.';
 
   @override
+  String get homeDailyMissed =>
+      '¿Te saltaste un día? Tócalo, resuélvelo ahora y conserva tu racha.';
+
+  @override
   String homeDailyAwaits(String author) {
     return 'Hoy: una frase de $author';
   }

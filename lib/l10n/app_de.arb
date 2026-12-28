@@ -58,6 +58,7 @@
   "startupErrorBody": "Bitte schließe die App vollständig und öffne sie erneut. Falls das Problem weiterhin auftritt, behebt eine Neuinstallation es.",
   "homeDailyLabel": "TÄGLICHES RÄTSEL",
   "homeDailySolved": "Für heute geschafft. Morgen gibt es ein neues.",
+  "homeDailyMissed": "Einen Tag verpasst? Tipp ihn an, löse ihn jetzt und behalte deine Serie.",
   "homeDailyAwaits": "Heute: ein Satz von {author}",
   "pressBackAgainToExit": "Zum Beenden erneut „Zurück“ drücken",
   "homeContinueLabel": "FORTSETZEN",

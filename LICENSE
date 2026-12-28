@@ -1,4 +1,4 @@
-Copyright (c) 2026 tahir94510. All rights reserved.
+Copyright (c) 2026 Luminosus Studios (tahir94510). All rights reserved.
 
 This source code is made publicly visible for transparency, preview, and
 build purposes only. NO LICENSE IS GRANTED to copy, modify, redistribute,
@@ -9,4 +9,6 @@ holder.
 Exceptions:
 - Font files in assets/fonts/ are licensed under the SIL Open Font License
   (see OFL-Inter.txt and OFL-Lora.txt) by their respective authors.
-- Quote texts in assets/data/quotes/ are public-domain material.
+- Sounds and music in assets/audio/ are made from recordings of the Salamander
+  Grand Piano V3 by Alexander Holm, CC BY 3.0 (see assets/audio/CREDITS.txt).
+- Quote texts in assets/data/quotes/ are proverbs and public-domain material.

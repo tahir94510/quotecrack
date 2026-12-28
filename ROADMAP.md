@@ -1,65 +1,23 @@
-# Quotecrack — Roadmap
+# Sırada ne var
 
-Guiding bar: **Google Play 2026 quality standards** (target API 36, edge-to-edge,
-large-screen/foldable support, WCAG 2.2 contrast, minimal permissions, AAB,
-no forced ads) — all already met. This file tracks only what is still open;
-everything shipped lives in the code, its tests, and `docs/KALITE_KONTROL.md`.
+2.16 yayına girdikten 28 gün sonra Play Console'a bakılır, sıradaki iş rakama göre seçilir:
 
-## ✅ Shipped highlights (verify & polish, don't rebuild)
+| 28 günde | Karar |
+|---|---|
+| En az 40 yükleme ve 7. günde dönen en az 4 kişi | Aşağıdaki içerik ve özellik işleri |
+| 40 yükleme, dönen 4'ten az | Yeni özellik yok, oyunun ilk günü yeniden ele alınır |
+| 20 ile 39 arası yükleme | Mağaza sayfasında tek değişiklikle bir ay daha |
+| 20'den az yükleme | Yalnız bakım |
 
-- **Gameplay**: offline play, per-language daily + streaks (DST-safe calendar
-  math), packs, levels in chapters, starter letters that thin out, hints (free pointer,
-  letter, word),
-  idle nudges, achievements, stats + heatmap, undo/redo, review-solution mode.
-- **Engine**: deterministic (golden-vector locked, bit-identity proven across
-  refactors), per-language alphabets/keyboards (TR i/İ correct), shared daily.
-- **Performance**: 90/120Hz unlock on OEM-capped phones, memoized board (a
-  keystroke rebuilds only changed cells — test-locked), isolated timer ticks.
-- **Accessibility**: dynamic text 0.85–1.4×, colorblind palette, high-contrast
-  mode (WCAG 2.2 AAA, 12-config CI contrast matrix), full screen-reader labels,
-  reduce-motion everywhere.
-- **Theming**: light/dark/sepia × colorblind × high-contrast, lerp'd switches.
-- **Audio/haptics**: SoLoud (click-free), crossfading music + ducking,
-  amplitude haptic ladder + strength slider.
-- **Localization**: 7 languages, native quotes (481 to 582 each, checked one by one),
-  CI parity guards (keys, keyboards, daily pools).
-- **Monetization**: opt-in rewarded video, banners and interstitials outside the
-  solving screen with cadence caps, UMP consent, secure IAP premium, restore, app-ads.txt
-  line ready.
-- **Platform**: API 36, boot-persistent inexact reminders, in-app updates,
-  notifications synced two-way with OS state.
+## İçerik
+- 14 Şubat için aşk mektupları kitabı, yedi dilde.
 
-## Next content
+## Özellik
+- Mağaza sayfası denemesi (Play Console > Mağaza girişi denemeleri): önce simge, sonra ilk
+  ekran görüntüsü.
+- Play Games ile bulutta kayıt. Bugün Android'in kendi yedeği ilerlemeyi taşıyor.
+- Yeni dil ancak kendi sözleriyle eklenir. Arapça ve İbranice ayrıca sağdan sola düzen ister.
 
-- **Love letters pack for Feb 14**: first seasonal pack, all seven languages.
-
-## Open — engineering
-
-1. ~~**Battery-saver mode**~~ — ✅ shipped: settings toggle caps the refresh
-   rate via DisplayService (persist-then-apply, test-locked). The actual
-   power saving still deserves a real-device sanity check.
-2. **Google Play Games cloud save / cross-device sync** — Snapshots API with
-   conflict resolution. Blocked on Play Console OAuth client + game ID
-   provisioning (cannot be wired or verified from a sandbox).
-3. **More languages + RTL** — Arabic/Hebrew need RTL layout work plus a large
-   curated-translation effort; each new language must ship its full native
-   content universe (the parity tests will enforce it).
-4. **Customizable keyboard layouts** — alternate key orderings + settings UI.
-5. **In-app privacy/data panel** — expand beyond the policy link into a data
-   overview + controls.
-
-## Open — store paperwork (owner tasks, not code)
-
-- **Data-safety form**: keep it in step with the ad networks in the build.
-- **app-ads.txt at the domain root** (see docs/MONETIZASYON.md).
-
-## Notes
-
-- Audio/haptic fidelity and the 120Hz feel must be confirmed on real hardware;
-  the residual haptic "tick" some users hear is physical motor→speaker
-  coupling, fully removable only by turning haptics off.
-- Dropped from earlier drafts as not worth their complexity: a separate
-  "logical-rule" hint (the word reveal covers the stuck-player case), an
-  AI-driven dynamic difficulty model, and "procedural generation" (the game is
-  real quotes; difficulty-targeted selection already exists via the packs).
-- Each item ships as its own focused, reviewable PR with tests.
+## Yapılmayacaklar
+- Bulmaca çözerken reklam, süre baskısı, can sistemi: rakiplerin en çok şikâyet aldığı üç şey.
+- Üretilmiş ya da kaynağı gösterilemeyen söz.

@@ -4,7 +4,7 @@
 # (GitHub Pages). KEYSTORE_BASE64 secret'i tanimliysa Play Store'a
 # yuklenecek IMZALI release AAB da uretilir (Actions > calisma > Artifacts).
 #
-# Kurulumunuz icin tek seferlik adimlar: docs/YAYINLAMA_REHBERI.md
+# Kurulumunuz icin tek seferlik adimlar: docs/SURUM_YAYINLAMA.md
 name: CI
 
 # Yalnizca push: bu repoda her PR'in head dali zaten main/claude/** ile
@@ -133,7 +133,7 @@ jobs:
           retention-days: 30
       # Ayni imzayla release APK: magazaya gidecek paketi telefonda birebir
       # dogrulamak icin. DIKKAT: gercek reklam kimlikleri aktiftir; kendi
-      # reklamlariniza TIKLAMAYIN (docs/YAYINLAMA_REHBERI.md).
+      # reklamlariniza TIKLAMAYIN (docs/SURUM_YAYINLAMA.md).
       - run: flutter build apk --release --build-number=$(git rev-list --count HEAD)
       - uses: actions/upload-artifact@v7
         with:
