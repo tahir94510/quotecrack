@@ -808,4 +808,61 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sectionSound => 'Som e toque';
+
+  @override
+  String get termsOfUse => 'Termos de uso';
+
+  @override
+  String get creditsTitle => 'Frases, música e créditos';
+
+  @override
+  String get creditsSubtitle => 'De onde vem tudo';
+
+  @override
+  String get creditsQuotesTitle => 'As frases';
+
+  @override
+  String get creditsQuotesBody =>
+      'Provérbios passados de geração em geração e linhas de autores cuja obra hoje é de todos. Foram conferidas uma a uma. O cartão mostra a obra de onde cada uma vem.';
+
+  @override
+  String get creditsMistakeBody =>
+      'Viu uma palavra ou um nome errado? Escreva para nós e será corrigido na próxima versão.';
+
+  @override
+  String get creditsMusicTitle => 'A música';
+
+  @override
+  String get creditsMusicBody =>
+      'Bach, Pachelbel, Schubert e a antiga melodia “Greensleeves”, tocados com as gravações do Salamander Grand Piano de Alexander Holm (Creative Commons Attribution 3.0), editadas e arranjadas para este jogo.';
+
+  @override
+  String get creditsFontsTitle => 'As letras';
+
+  @override
+  String get creditsFontsBody =>
+      'Lora e Inter, ambas sob a SIL Open Font License.';
+
+  @override
+  String get creditsCopyrightTitle => 'Direitos autorais';
+
+  @override
+  String get creditsCopyrightBody =>
+      'O jogo, seu design e seus textos: © 2026 Luminosus Studios. As frases são de todos.';
+
+  @override
+  String get writeToUs => 'Escreva para nós';
+
+  @override
+  String get writeToUsSubtitle => 'Um erro, um problema, uma ideia';
+
+  @override
+  String get rateGame => 'Avaliar no Google Play';
+
+  @override
+  String get noPurchaseFound =>
+      'Nenhuma compra anterior foi encontrada nesta conta do Google.';
 }

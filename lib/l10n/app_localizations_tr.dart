@@ -807,4 +807,61 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sectionSound => 'Ses ve dokunuş';
+
+  @override
+  String get termsOfUse => 'Kullanım koşulları';
+
+  @override
+  String get creditsTitle => 'Sözler, müzik ve emeği geçenler';
+
+  @override
+  String get creditsSubtitle => 'Her şey nereden geliyor';
+
+  @override
+  String get creditsQuotesTitle => 'Sözler';
+
+  @override
+  String get creditsQuotesBody =>
+      'Kuşaktan kuşağa aktarılan atasözleri ve eserleri artık herkesin olan yazarların cümleleri. Hepsi tek tek denetlendi. Kaynağı kesin olmayanların kartında “Atfedilen” yazar.';
+
+  @override
+  String get creditsMistakeBody =>
+      'Yanlış bir kelime ya da isim mi gördün? Bize yaz, sonraki sürümde düzelsin.';
+
+  @override
+  String get creditsMusicTitle => 'Müzik';
+
+  @override
+  String get creditsMusicBody =>
+      'Bach, Pachelbel, Schubert ve eski “Greensleeves” ezgisi. Alexander Holm’un Salamander Grand Piano kayıtlarıyla (Creative Commons Attribution 3.0) çalındı, bu oyun için düzenlendi.';
+
+  @override
+  String get creditsFontsTitle => 'Yazı tipleri';
+
+  @override
+  String get creditsFontsBody =>
+      'Lora ve Inter, ikisi de SIL Open Font License ile.';
+
+  @override
+  String get creditsCopyrightTitle => 'Telif hakkı';
+
+  @override
+  String get creditsCopyrightBody =>
+      'Oyun, tasarımı ve metinleri: © 2026 Luminosus Studios. Sözlerin kendisi herkesindir.';
+
+  @override
+  String get writeToUs => 'Bize yaz';
+
+  @override
+  String get writeToUsSubtitle => 'Bir hata, bir sorun, bir fikir';
+
+  @override
+  String get rateGame => 'Google Play’de puan ver';
+
+  @override
+  String get noPurchaseFound =>
+      'Bu Google hesabında önceki bir satın alma bulunamadı.';
 }

@@ -217,6 +217,20 @@ void main() {
       await t.tap(find.byIcon(icon).first);
       await settle(t, 1200);
       await snap(t, name);
+      if (name == '16-settings') {
+        await t.scrollUntilVisible(
+          find.byIcon(Icons.info_outline),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await settle(t);
+        await snap(t, '16b-settings-end');
+        await t.tap(find.byIcon(Icons.auto_stories_outlined));
+        await settle(t);
+        await snap(t, '16c-credits');
+        nav().pop();
+        await settle(t);
+      }
       if (name == '13-packs') {
         await t.tap(find.byType(BookCover).first);
         await settle(t);

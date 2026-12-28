@@ -1484,6 +1484,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{+1 hint} other{+{count} hints}}'**
   String hintEarned(int count);
+
+  /// No description provided for @sectionSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and touch'**
+  String get sectionSound;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
+
+  /// No description provided for @creditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes, music and credits'**
+  String get creditsTitle;
+
+  /// No description provided for @creditsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where everything comes from'**
+  String get creditsSubtitle;
+
+  /// No description provided for @creditsQuotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The quotes'**
+  String get creditsQuotesTitle;
+
+  /// No description provided for @creditsQuotesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Proverbs handed down over generations, and lines by writers whose work now belongs to everyone. They were checked one by one. Where the source is not certain, the card says “Attributed”.'**
+  String get creditsQuotesBody;
+
+  /// No description provided for @creditsMistakeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotted a wrong word or a wrong name? Write to us and it will be put right in the next version.'**
+  String get creditsMistakeBody;
+
+  /// No description provided for @creditsMusicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The music'**
+  String get creditsMusicTitle;
+
+  /// No description provided for @creditsMusicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bach, Pachelbel, Schubert and the old tune “Greensleeves”, played on recordings of the Salamander Grand Piano by Alexander Holm (Creative Commons Attribution 3.0), edited and arranged for this game.'**
+  String get creditsMusicBody;
+
+  /// No description provided for @creditsFontsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The typefaces'**
+  String get creditsFontsTitle;
+
+  /// No description provided for @creditsFontsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lora and Inter, both under the SIL Open Font License.'**
+  String get creditsFontsBody;
+
+  /// No description provided for @creditsCopyrightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright'**
+  String get creditsCopyrightTitle;
+
+  /// No description provided for @creditsCopyrightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The game, its design and its texts: © 2026 Luminosus Studios. The quotes themselves belong to everyone.'**
+  String get creditsCopyrightBody;
+
+  /// No description provided for @writeToUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us'**
+  String get writeToUs;
+
+  /// No description provided for @writeToUsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A mistake, a problem, an idea'**
+  String get writeToUsSubtitle;
+
+  /// No description provided for @rateGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate on Google Play'**
+  String get rateGame;
+
+  /// No description provided for @noPurchaseFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier purchase was found on this Google account.'**
+  String get noPurchaseFound;
 }
 
 class _AppLocalizationsDelegate

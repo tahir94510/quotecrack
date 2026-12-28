@@ -41,7 +41,7 @@ class Alphabet {
 
   /// Locale-correct uppercasing. Dart's [String.toUpperCase] is locale-blind,
   /// which mangles Turkish (i→I instead of i→İ); fix the i/ı pair first.
-  String _toUpper(String s) {
+  String upper(String s) {
     if (code == 'tr') {
       s = s.replaceAll('i', 'İ').replaceAll('ı', 'I');
     }
@@ -52,7 +52,7 @@ class Alphabet {
   /// language's diacritic folds so only this alphabet's letters remain among
   /// the run of "letters" (punctuation and spaces pass through untouched).
   String normalize(String raw) {
-    final s = _toUpper(_plainPunctuation(raw));
+    final s = upper(_plainPunctuation(raw));
     if (folds.isEmpty) return s;
     final b = StringBuffer();
     for (final ch in s.split('')) {
@@ -67,7 +67,7 @@ class Alphabet {
   /// into two letters (Œ) stays two plain letters.
   String accented(String raw) {
     final b = StringBuffer();
-    for (final ch in _toUpper(_plainPunctuation(raw)).split('')) {
+    for (final ch in upper(_plainPunctuation(raw)).split('')) {
       final folded = folds[ch];
       b.write(folded == null || folded.length == 1 ? ch : folded);
     }

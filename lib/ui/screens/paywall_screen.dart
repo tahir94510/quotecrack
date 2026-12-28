@@ -7,6 +7,7 @@ import '../../services/haptics_service.dart';
 import '../../services/purchases/purchase_service.dart';
 import '../../services/sound_service.dart';
 import '../../state/economy_controller.dart';
+import '../restore_purchases.dart';
 import '../theme/app_themes.dart';
 import '../theme/book_style.dart';
 import '../theme/palette.dart';
@@ -225,10 +226,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                           strokeWidth: 2.4,
                                         ),
                                       )
-                                    : Text(
-                                        price == null
-                                            ? l10n.paywallLoadingPrice
-                                            : l10n.paywallUnlock(price),
+                                    : FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          price == null
+                                              ? l10n.paywallLoadingPrice
+                                              : l10n.paywallUnlock(price),
+                                        ),
                                       ),
                               );
                             },
@@ -239,18 +243,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                             builder: (context, busy, _) => TextButton(
                               onPressed: busy
                                   ? null
-                                  : () {
-                                      ScaffoldMessenger.of(context)
-                                        ..hideCurrentSnackBar()
-                                        ..showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              l10n.purchaseRestoring,
-                                            ),
-                                          ),
-                                        );
-                                      purchases.restore();
-                                    },
+                                  : () => restorePurchases(context),
                               child: Text(l10n.paywallRestore),
                             ),
                           ),

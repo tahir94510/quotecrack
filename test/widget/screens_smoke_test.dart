@@ -266,6 +266,23 @@ void main() {
     await tester.tap(find.text('Restore purchases'));
     await tester.pump();
     expect(h.purchases.restoreCalls, 1);
+
+    // Nothing to restore: the player is told so, not left with "checking…".
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('No earlier purchase was found on this Google account.'),
+      findsOneWidget,
+    );
+
+    // Sources and copyright open inside the game, without a connection.
+    await tester.scrollUntilVisible(find.text('Rate on Google Play'), 150);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Quotes, music and credits'));
+    await tester.pumpAndSettle();
+    expect(find.text('The quotes'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5)); // let the message leave
+    await tester.pumpAndSettle();
   });
 
   testWidgets('denied notification permission keeps the reminder off', (

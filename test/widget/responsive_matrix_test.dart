@@ -5,6 +5,7 @@ import 'package:quotecrack/ui/screens/home_screen.dart';
 import 'package:quotecrack/ui/screens/packs_screen.dart';
 import 'package:quotecrack/ui/screens/paywall_screen.dart';
 import 'package:quotecrack/ui/screens/puzzle_screen.dart';
+import 'package:quotecrack/ui/screens/credits_screen.dart';
 import 'package:quotecrack/ui/screens/settings_screen.dart';
 import 'package:quotecrack/ui/screens/stats_screen.dart';
 
@@ -62,6 +63,7 @@ void main() {
       });
       testWidgets('settings lays out clean on $label (de)', (t) async {
         await pumpAt(t, size.value, scale, 'de', const SettingsScreen());
+        await pumpAt(t, size.value, scale, 'de', const CreditsScreen());
       });
       testWidgets('paywall lays out clean on $label (de)', (t) async {
         await pumpAt(t, size.value, scale, 'de', const PaywallScreen());

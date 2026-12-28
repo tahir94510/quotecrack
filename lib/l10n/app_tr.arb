@@ -229,5 +229,22 @@
   "hintSpotOne": "Buraya bak: tek harf eksik.",
   "hintSpotMany": "Bu kelimeyi dene: {count} harf eksik.",
   "hintBalanceLeft": "{count, plural, =1{1 ipucun var} other{{count} ipucun var}}",
-  "hintEarned": "{count, plural, =1{+1 ipucu} other{+{count} ipucu}}"
+  "hintEarned": "{count, plural, =1{+1 ipucu} other{+{count} ipucu}}",
+  "sectionSound": "Ses ve dokunuş",
+  "termsOfUse": "Kullanım koşulları",
+  "creditsTitle": "Sözler, müzik ve emeği geçenler",
+  "creditsSubtitle": "Her şey nereden geliyor",
+  "creditsQuotesTitle": "Sözler",
+  "creditsQuotesBody": "Kuşaktan kuşağa aktarılan atasözleri ve eserleri artık herkesin olan yazarların cümleleri. Hepsi tek tek denetlendi. Kaynağı kesin olmayanların kartında “Atfedilen” yazar.",
+  "creditsMistakeBody": "Yanlış bir kelime ya da isim mi gördün? Bize yaz, sonraki sürümde düzelsin.",
+  "creditsMusicTitle": "Müzik",
+  "creditsMusicBody": "Bach, Pachelbel, Schubert ve eski “Greensleeves” ezgisi. Alexander Holm’un Salamander Grand Piano kayıtlarıyla (Creative Commons Attribution 3.0) çalındı, bu oyun için düzenlendi.",
+  "creditsFontsTitle": "Yazı tipleri",
+  "creditsFontsBody": "Lora ve Inter, ikisi de SIL Open Font License ile.",
+  "creditsCopyrightTitle": "Telif hakkı",
+  "creditsCopyrightBody": "Oyun, tasarımı ve metinleri: © 2026 Luminosus Studios. Sözlerin kendisi herkesindir.",
+  "writeToUs": "Bize yaz",
+  "writeToUsSubtitle": "Bir hata, bir sorun, bir fikir",
+  "rateGame": "Google Play’de puan ver",
+  "noPurchaseFound": "Bu Google hesabında önceki bir satın alma bulunamadı."
 }

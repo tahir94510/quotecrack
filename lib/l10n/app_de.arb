@@ -229,5 +229,22 @@
   "hintSpotOne": "Schau hier: Ein Buchstabe fehlt.",
   "hintSpotMany": "Probier dieses Wort: {count} Buchstaben fehlen.",
   "hintBalanceLeft": "{count, plural, =1{Noch 1 Tipp} other{Noch {count} Tipps}}",
-  "hintEarned": "{count, plural, =1{+1 Tipp} other{+{count} Tipps}}"
+  "hintEarned": "{count, plural, =1{+1 Tipp} other{+{count} Tipps}}",
+  "sectionSound": "Ton und Berührung",
+  "termsOfUse": "Nutzungsbedingungen",
+  "creditsTitle": "Zitate, Musik, Quellen",
+  "creditsSubtitle": "Woher alles kommt",
+  "creditsQuotesTitle": "Die Zitate",
+  "creditsQuotesBody": "Sprichwörter, die von Generation zu Generation weitergegeben wurden, und Sätze von Autoren, deren Werk heute allen gehört. Jedes wurde einzeln geprüft. Ist die Quelle nicht sicher, steht „Zugeschrieben“ auf der Karte.",
+  "creditsMistakeBody": "Ein falsches Wort oder ein falscher Name? Schreib uns, dann wird es in der nächsten Version berichtigt.",
+  "creditsMusicTitle": "Die Musik",
+  "creditsMusicBody": "Bach, Pachelbel, Schubert und die alte Melodie „Greensleeves“, gespielt mit Aufnahmen des Salamander Grand Piano von Alexander Holm (Creative Commons Attribution 3.0), für dieses Spiel bearbeitet.",
+  "creditsFontsTitle": "Die Schriften",
+  "creditsFontsBody": "Lora und Inter, beide unter der SIL Open Font License.",
+  "creditsCopyrightTitle": "Urheberrecht",
+  "creditsCopyrightBody": "Das Spiel, seine Gestaltung und seine Texte: © 2026 Luminosus Studios. Die Zitate selbst gehören allen.",
+  "writeToUs": "Schreib uns",
+  "writeToUsSubtitle": "Ein Fehler, ein Problem, eine Idee",
+  "rateGame": "Bei Google Play bewerten",
+  "noPurchaseFound": "Auf diesem Google-Konto wurde kein früherer Kauf gefunden."
 }

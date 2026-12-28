@@ -229,5 +229,22 @@
   "hintSpotOne": "Guarda qui: manca una lettera.",
   "hintSpotMany": "Prova questa parola: mancano {count} lettere.",
   "hintBalanceLeft": "{count, plural, =1{1 aiuto rimasto} other{{count} aiuti rimasti}}",
-  "hintEarned": "{count, plural, =1{+1 aiuto} other{+{count} aiuti}}"
+  "hintEarned": "{count, plural, =1{+1 aiuto} other{+{count} aiuti}}",
+  "sectionSound": "Suono e tocco",
+  "termsOfUse": "Condizioni d’uso",
+  "creditsTitle": "Frasi, musica e crediti",
+  "creditsSubtitle": "Da dove viene tutto",
+  "creditsQuotesTitle": "Le frasi",
+  "creditsQuotesBody": "Proverbi tramandati di generazione in generazione e parole di autori la cui opera ormai è di tutti. Sono state controllate una per una. La cartolina indica l’opera da cui viene ciascuna.",
+  "creditsMistakeBody": "Una parola o un nome sbagliato? Scrivici e lo correggeremo nella prossima versione.",
+  "creditsMusicTitle": "La musica",
+  "creditsMusicBody": "Bach, Pachelbel, Schubert e l’antica melodia «Greensleeves», suonati con le registrazioni del Salamander Grand Piano di Alexander Holm (Creative Commons Attribution 3.0), montate e arrangiate per questo gioco.",
+  "creditsFontsTitle": "I caratteri",
+  "creditsFontsBody": "Lora e Inter, entrambi con licenza SIL Open Font License.",
+  "creditsCopyrightTitle": "Diritto d’autore",
+  "creditsCopyrightBody": "Il gioco, la sua grafica e i suoi testi: © 2026 Luminosus Studios. Le frasi, invece, sono di tutti.",
+  "writeToUs": "Scrivici",
+  "writeToUsSubtitle": "Un errore, un problema, un’idea",
+  "rateGame": "Valuta su Google Play",
+  "noPurchaseFound": "Nessun acquisto precedente trovato su questo account Google."
 }

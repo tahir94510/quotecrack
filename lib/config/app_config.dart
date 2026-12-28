@@ -95,15 +95,23 @@ abstract final class AppConfig {
   /// first chapter, when someone who stayed has something to say.
   static const int reviewPromptAfterSolves = 10;
 
-  // --- Links (replace listingUrl after the app is live on Google Play) ---
+  // --- Links ---
   static const String listingUrl =
       'https://play.google.com/store/apps/details?id=io.github.tahir94510.quotecrack';
-  // Kalici adres (Play Console'a da bu girilir). Bu reponun Pages sitesi
-  // uzerinde yasar; repo kalici olarak public tutulur (karar: tek repo). Bu
-  // derlemeye-gomulu link CI tarafindan degistirilmez, o yuzden repo adiyla
-  // (quotecrack) elle guncel tutulur.
-  static const String privacyPolicyUrl =
-      'https://tahir94510.github.io/quotecrack/privacy.html';
+
+  /// The site that ships from pages/. English sits at its root and every other
+  /// language in a folder of its own; the English privacy address is also the
+  /// one entered in Play Console, so these paths must never move.
+  static const String siteUrl = 'https://tahir94510.github.io/quotecrack/';
+
+  static String _page(String name, String language) =>
+      '$siteUrl${language == 'en' ? '' : '$language/'}$name.html';
+
+  static String privacyPolicyUrl(String language) => _page('privacy', language);
+  static String termsUrl(String language) => _page('terms', language);
+
+  /// Already public on the privacy page.
+  static const String contactEmail = 'tahir94510@gmail.com';
 
   static const String appName = 'Quotecrack';
 

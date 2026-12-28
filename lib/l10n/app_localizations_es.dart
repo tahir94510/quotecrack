@@ -156,7 +156,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goPremiumSubtitle =>
-      'Sin anuncios, pistas ilimitadas, packs extra';
+      'Sin anuncios, pistas ilimitadas, paquetes extra';
 
   @override
   String get restorePurchases => 'Restaurar compras';
@@ -240,7 +240,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goPremiumSubtitleHome =>
-      'Sin anuncios · pistas ilimitadas · packs extra';
+      'Sin anuncios · pistas ilimitadas · paquetes extra';
 
   @override
   String get musicToggleTooltip => 'Música sí/no';
@@ -810,4 +810,61 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sectionSound => 'Sonido y tacto';
+
+  @override
+  String get termsOfUse => 'Condiciones de uso';
+
+  @override
+  String get creditsTitle => 'Frases, música y créditos';
+
+  @override
+  String get creditsSubtitle => 'De dónde viene todo';
+
+  @override
+  String get creditsQuotesTitle => 'Las frases';
+
+  @override
+  String get creditsQuotesBody =>
+      'Refranes que pasan de generación en generación y líneas de autores cuya obra ya es de todos. Se revisaron una por una. La tarjeta indica la obra de la que sale cada una.';
+
+  @override
+  String get creditsMistakeBody =>
+      '¿Has visto una palabra o un nombre equivocado? Escríbenos y lo corregiremos en la próxima versión.';
+
+  @override
+  String get creditsMusicTitle => 'La música';
+
+  @override
+  String get creditsMusicBody =>
+      'Bach, Pachelbel, Schubert y la vieja melodía «Greensleeves», con las grabaciones del Salamander Grand Piano de Alexander Holm (Creative Commons Attribution 3.0), editadas y arregladas para este juego.';
+
+  @override
+  String get creditsFontsTitle => 'Las letras';
+
+  @override
+  String get creditsFontsBody =>
+      'Lora e Inter, ambas con la licencia SIL Open Font License.';
+
+  @override
+  String get creditsCopyrightTitle => 'Derechos de autor';
+
+  @override
+  String get creditsCopyrightBody =>
+      'El juego, su diseño y sus textos: © 2026 Luminosus Studios. Las frases son de todos.';
+
+  @override
+  String get writeToUs => 'Escríbenos';
+
+  @override
+  String get writeToUsSubtitle => 'Un error, un problema, una idea';
+
+  @override
+  String get rateGame => 'Valorar en Google Play';
+
+  @override
+  String get noPurchaseFound =>
+      'No hay ninguna compra anterior en esta cuenta de Google.';
 }

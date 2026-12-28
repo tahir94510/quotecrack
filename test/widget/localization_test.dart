@@ -39,6 +39,8 @@ void main() {
     expect(find.text('Uygulama dili'), findsOneWidget); // App language
     expect(find.text('Sistem varsayılanı'), findsOneWidget); // System default
     expect(find.text('Settings'), findsNothing);
+    // Dotted capitals: GİZLİLİK, never GIZLILIK.
+    await tester.scrollUntilVisible(find.text('GİZLİLİK VE HAKKINDA'), 300);
   });
 
   testWidgets('Settings renders in English by default', (tester) async {

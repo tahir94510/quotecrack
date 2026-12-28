@@ -804,4 +804,61 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sectionSound => 'Sound and touch';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
+  String get creditsTitle => 'Quotes, music and credits';
+
+  @override
+  String get creditsSubtitle => 'Where everything comes from';
+
+  @override
+  String get creditsQuotesTitle => 'The quotes';
+
+  @override
+  String get creditsQuotesBody =>
+      'Proverbs handed down over generations, and lines by writers whose work now belongs to everyone. They were checked one by one. Where the source is not certain, the card says “Attributed”.';
+
+  @override
+  String get creditsMistakeBody =>
+      'Spotted a wrong word or a wrong name? Write to us and it will be put right in the next version.';
+
+  @override
+  String get creditsMusicTitle => 'The music';
+
+  @override
+  String get creditsMusicBody =>
+      'Bach, Pachelbel, Schubert and the old tune “Greensleeves”, played on recordings of the Salamander Grand Piano by Alexander Holm (Creative Commons Attribution 3.0), edited and arranged for this game.';
+
+  @override
+  String get creditsFontsTitle => 'The typefaces';
+
+  @override
+  String get creditsFontsBody =>
+      'Lora and Inter, both under the SIL Open Font License.';
+
+  @override
+  String get creditsCopyrightTitle => 'Copyright';
+
+  @override
+  String get creditsCopyrightBody =>
+      'The game, its design and its texts: © 2026 Luminosus Studios. The quotes themselves belong to everyone.';
+
+  @override
+  String get writeToUs => 'Write to us';
+
+  @override
+  String get writeToUsSubtitle => 'A mistake, a problem, an idea';
+
+  @override
+  String get rateGame => 'Rate on Google Play';
+
+  @override
+  String get noPurchaseFound =>
+      'No earlier purchase was found on this Google account.';
 }

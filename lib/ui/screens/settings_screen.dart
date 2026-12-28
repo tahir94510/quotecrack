@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/app_config.dart';
+import '../../engine/alphabet.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/app_settings.dart';
 import '../../services/ads/ads_service.dart';
@@ -11,14 +12,15 @@ import '../../services/display_service.dart';
 import '../../services/haptics_service.dart';
 import '../../services/music_service.dart';
 import '../../services/notifications/notification_service.dart';
-import '../../services/purchases/purchase_service.dart';
 import '../../services/sound_service.dart';
 import '../../state/economy_controller.dart';
 import '../../state/settings_controller.dart';
 import '../puzzle_launcher.dart';
+import '../restore_purchases.dart';
 import '../theme/palette.dart';
 import '../widgets/page_body.dart';
 import '../widgets/scale_safe.dart';
+import 'credits_screen.dart';
 import 'paywall_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -44,7 +46,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final controller = context.watch<SettingsController>();
     final settings = controller.settings;
     final economy = context.watch<EconomyController>();
-    final purchases = context.read<PurchaseService>();
     final notificationsSupported = context
         .read<NotificationService>()
         .supported;
@@ -64,7 +65,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Widget section(String title) => Padding(
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 8),
       child: Text(
-        title.toUpperCase(),
+        // Turkish needs its own rule: Gizlilik is GİZLİLİK, not GIZLILIK.
+        Alphabets.forLocale(l10n.localeName).upper(title),
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w700,
@@ -202,6 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 value: settings.showTimer,
                 onChanged: withHaptic(controller.setShowTimer),
               ),
+              section(l10n.sectionSound),
               SwitchListTile(
                 title: Text(l10n.hapticsTitle),
                 value: settings.haptics,
@@ -347,14 +350,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListTile(
                   leading: const Icon(Icons.restore),
                   title: Text(l10n.restorePurchases),
-                  onTap: () async {
-                    await purchases.restore();
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.checkingPurchases)),
-                      );
-                    }
-                  },
+                  onTap: () => restorePurchases(context),
                 ),
               ],
               section(l10n.sectionPrivacyAbout),
@@ -370,16 +366,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 leading: const Icon(Icons.policy_outlined),
                 title: Text(l10n.privacyPolicy),
                 onTap: () => launchUrl(
-                  Uri.parse(AppConfig.privacyPolicyUrl),
+                  Uri.parse(AppConfig.privacyPolicyUrl(l10n.localeName)),
                   mode: LaunchMode.externalApplication,
                 ),
               ),
               ListTile(
-                leading: const Icon(Icons.description_outlined),
-                title: Text(l10n.openSourceLicenses),
-                onTap: () => showLicensePage(
-                  context: context,
-                  applicationName: AppConfig.appName,
+                leading: const Icon(Icons.gavel_outlined),
+                title: Text(l10n.termsOfUse),
+                onTap: () => launchUrl(
+                  Uri.parse(AppConfig.termsUrl(l10n.localeName)),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.auto_stories_outlined),
+                title: Text(l10n.creditsTitle),
+                subtitle: Text(l10n.creditsSubtitle),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const CreditsScreen()),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.mail_outline_rounded),
+                title: Text(l10n.writeToUs),
+                subtitle: Text(l10n.writeToUsSubtitle),
+                onTap: () => writeToUs(l10n.localeName),
+              ),
+              ListTile(
+                leading: const Icon(Icons.star_outline_rounded),
+                title: Text(l10n.rateGame),
+                onTap: () => launchUrl(
+                  Uri.parse(AppConfig.listingUrl),
+                  mode: LaunchMode.externalApplication,
                 ),
               ),
               ListTile(

@@ -440,5 +440,22 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sectionSound": "Sound and touch",
+  "termsOfUse": "Terms of use",
+  "creditsTitle": "Quotes, music and credits",
+  "creditsSubtitle": "Where everything comes from",
+  "creditsQuotesTitle": "The quotes",
+  "creditsQuotesBody": "Proverbs handed down over generations, and lines by writers whose work now belongs to everyone. They were checked one by one. Where the source is not certain, the card says “Attributed”.",
+  "creditsMistakeBody": "Spotted a wrong word or a wrong name? Write to us and it will be put right in the next version.",
+  "creditsMusicTitle": "The music",
+  "creditsMusicBody": "Bach, Pachelbel, Schubert and the old tune “Greensleeves”, played on recordings of the Salamander Grand Piano by Alexander Holm (Creative Commons Attribution 3.0), edited and arranged for this game.",
+  "creditsFontsTitle": "The typefaces",
+  "creditsFontsBody": "Lora and Inter, both under the SIL Open Font License.",
+  "creditsCopyrightTitle": "Copyright",
+  "creditsCopyrightBody": "The game, its design and its texts: © 2026 Luminosus Studios. The quotes themselves belong to everyone.",
+  "writeToUs": "Write to us",
+  "writeToUsSubtitle": "A mistake, a problem, an idea",
+  "rateGame": "Rate on Google Play",
+  "noPurchaseFound": "No earlier purchase was found on this Google account."
 }
