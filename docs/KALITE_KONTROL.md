@@ -34,7 +34,7 @@ geçmiş demektir:
   İngilizce ASCII, her sözün **kendi alfabesinde** 20-180 harf, atıf alanları
   dolu ve "Unknown" yasak (halk malı sözler "Anonymous"/"Atasözü" vb.).
   Yerel sözlerin yalnızca kendi alfabesinin harflerini kullanması (kaçak
-  â/î/û yakalanır) ve **her sözün çözülebilirliği** doğrulanır; 17 paketin
+  â/î/û yakalanır) ve **her sözün çözülebilirliği** doğrulanır; 11 paketin
   hepsi dolu, her İngilizce zorluk kovasında ≥40 söz, günlük havuz
   İngilizce-only; ses efektlerinin (WAV) RIFF imzalı, müzik parçalarının (OGG)
   mevcut ve toplam boyut bütçesi içinde olması.
@@ -74,8 +74,8 @@ kurup şu listeyi işaretleyin:
 > Reklamla etkileşmeniz gerekiyorsa önce AdMob → Ayarlar → Test cihazları
 > bölümünden cihazınızı ekleyin.
 
-1. [ ] Temiz kurulum → öğretici açılıyor, "Try one" mini bulmacası
-       çözülebiliyor, ana ekrana düşüyor.
+1. [ ] Temiz kurulum → doğrudan ilk bulmaca açılıyor, yalnız üç harf eksik,
+       parmak işareti ilk boş kutuyu gösteriyor; çözünce söz kartı geliyor.
 2. [ ] Günlük bulmaca: çöz → tamamlama ekranı → **Share result** gerçek bir
        paylaşım sayfası açıyor; ana ekranda seri 🔥 1 oldu.
 3. [ ] Paketlerden bir bulmaca çöz → "Next puzzle" sıradaki çözülmemişe
@@ -84,8 +84,8 @@ kurup şu listeyi işaretleyin:
        kapatıp açınca korunuyor.
 5. [ ] "+3 izle" ödüllü reklamı oynatıyor ve 3 jeton ekliyor.
 6. [ ] Banner yalnız ana ekran + tamamlama ekranında; **çözüm ekranında
-       asla reklam yok**; 3 çözümde bir geçiş reklamı geliyor (120 sn
-       arayla).
+       asla reklam yok**; 3 çözümde bir geçiş reklamı geliyor (ilk 6
+       çözümden sonra, 120 sn arayla).
 6b. [ ] (Mediation kurulduysa) Debug APK → Ayarlar → **Ad Inspector**:
         AppLovin/Unity/Pangle adaptörleri "initialized" görünüyor; hiçbir
         adaptör hatası yok. Kurulu DEĞİLSE bu maddeyi atlayın — adaptörler
@@ -109,7 +109,7 @@ kurup şu listeyi işaretleyin:
         dört kartın da etiketi tam okunuyor (320dp + büyük yazıda bile),
         dört seçenek de anında uygulanıyor.
 15. [ ] Açılış: soğuk başlatmada markalı splash görünüyor (AÇIK "paper"
-        zemin + koyu mürekkep logo; Android 12+'da daire içinde logo). Koyu
+        zemin + koyu mürekkep logo). Koyu
         modda da açık zemin (Q siyaha gömülmüyor), splash → ilk kare
         geçişinde flaş YOK.
 15b.[ ] Edge-to-edge (Android 15 / SDK 35+): içerik durum çubuğu VE alt
@@ -117,7 +117,7 @@ kurup şu listeyi işaretleyin:
         gizlenmiyor (SafeArea/PageBody); çubuklar saydam, ikonları aktif
         temaya göre okunaklı (açık/sepya'da koyu, koyu temada açık);
         3-tuş ve jest navigasyonunda, üç temada da doğrula.
-16. [ ] Launcher ikonu ana ekranda net ve dolgun (Q? + alt çizgi); Android
+16. [ ] Launcher ikonu ana ekranda net (yeşil zeminde krem Q, altın ? ve çizgi); Android
         13+ temalı ikon modunda tek renkli varyant düzgün.
 17. [ ] Hatırlatma bildirimi durum çubuğunda BEYAZ "Q" glifi olarak
         görünüyor (gri kare/leke değil).

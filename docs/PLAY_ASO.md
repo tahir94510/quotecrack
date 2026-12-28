@@ -11,23 +11,15 @@ anahtar kelimeler, yükleme/çökme oranı, puan ve yorumlar, ve KALICILIK
    olmayan dillerde otomatik (makine) çeviri GÖSTERİR, yani teknik olarak
    şart değil. Ama otomatik çeviri: (a) o dilin anahtar kelimeleri için
    sıralamada elle yazılmış liste kadar iyi değildir, (b) "Google tarafından
-   çevrildi" notuyla gelir ve dönüşümü düşürür. Bu yüzden tavsiyem: en az
-   **Türkçe** için elle bir liste yaz (senin pazarın, en yüksek getiri);
-   ES/PT-BR/DE/FR/IT'yi başta otomatik çeviriye bırakabilirsin, trafik
-   oturunca elle eklersin. NOT: Uygulamanın KENDİSİ artık 7 dilde tam
-   yerelleştirilmiş (EN, TR, ES, DE, FR, IT, PT) ve her dilin kendi
-   alfabesinde özgün içerik paketleri var; bu, lokalize mağaza listelerinin
-   dönüşümünü daha da güçlendirir. Play Console > Store listings > Add
-   language.
-2. **Ekran görüntüleri (dönüşümün belkemiği).** 5-8 telefon görseli; ilk 2'si
-   en kritik. Her görsele kısa bir başlık şeridi ekle (ör. "Her gün yeni bir
-   şifre", "Tamamen çevrim dışı"). Sıra için STORE_LISTING.md'deki öneriye bak.
-3. **Feature graphic + kısa tanıtım videosu.** Feature graphic hazır
-   (store_assets/). 20-30 sn'lik bir video dönüşümü belirgin artırır
-   (opsiyonel ama değerli).
+   çevrildi" notuyla gelir ve dönüşümü düşürür. Yedi dilin
+   elle yazılmış metni hazır: [STORE_LISTING.md](STORE_LISTING.md).
+2. **Ekran görüntüleri.** Hazır: her dil ve cihaz türü için 7 görsel
+   (`store_assets/screenshots/`). İlk ikisi en kritik.
+3. **Feature graphic + video.** Yedi dilde afiş hazır (`store_assets/`), 21 sn'lik
+   film `tool/make_promo_video.py` ile üretilir; Play'e YouTube bağlantısı girilir.
 4. **Başlık ve kısa açıklama keyword'leri.** Yapıldı: cryptogram, cipher puzzle,
    decrypt quotes başlıkta/açıklamada doğal geçiyor. Başlık 30 karakter dolu
-   kullanılmalı (şu an "Quotecrack: Cryptogram Puzzle").
+   kullanılmalı (şu an "Cryptogram: Quotecrack Puzzles").
 5. **Kategori ve etiketler.** Aşağıdaki "Mağaza ayarları" bölümünde kesin
    seçimler verildi (kategori = Word; doğru 5 etiket; kaçınılacaklar).
 6. **İçerik derecelendirme + Data safety formları.** Doldurulmalı (AdMob veri

@@ -4,8 +4,8 @@ Uygulamada iki gelir kanalı hazır ve kodludur:
 
 | Kanal | Ne zaman gelir üretir | Nerede görünür |
 |---|---|---|
-| AdMob banner | Ana ekran + bulmaca-sonu ekranı altı | Ücretsiz kullanıcılar |
-| AdMob geçiş (interstitial) | Her 3 çözümden sonra, en az 120 sn arayla | Ücretsiz kullanıcılar |
+| AdMob banner | 3. çözümden sonra ana ekran + bulmaca-sonu ekranı altı | Ücretsiz kullanıcılar |
+| AdMob geçiş (interstitial) | 6. çözümden sonra, 3 çözümde bir, en az 120 sn arayla | Ücretsiz kullanıcılar |
 | AdMob ödüllü (rewarded) | Kullanıcı "+3 ipucu" için kendi isteğiyle izler | Ücretsiz kullanıcılar |
 | Premium (tek seferlik IAP) | `premium_unlock` satın alımı (~$4.99) | Reklamları kaldırır, sınırsız ipucu, 2 bonus paket |
 

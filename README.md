@@ -6,7 +6,7 @@ Fransızca, İtalyanca, Portekizce) tam yerelleştirilmiş arayüzle küresel
 kitleye hitap eder; her cihaza (telefon/tablet/PC/TV) uyumludur ve Google
 Play'de yayımlanmaya hazırdır.
 
-**Play Store başlığı:** `Quotecrack: Cryptogram Puzzle`
+**Play Store başlığı:** `Cryptogram: Quotecrack Puzzles` (yedi dilin metni: [docs/STORE_LISTING.md](docs/STORE_LISTING.md))
 **Paket kimliği:** `io.github.tahir94510.quotecrack`
 
 ---
@@ -74,50 +74,45 @@ Bu repo her push'ta GitHub Actions ile derlenir. Üç önizleme yolunuz var:
 - **Günlük bulmaca:** Her dilin kendi günlük bulmacası var; aynı gün o dili
   oynayan herkese aynı söz düşer. Seri (streak), takvim ısı haritası ve sonuç
   paylaşımı var. **İstatistik, seri, paket ilerlemesi ve günlük geçmiş her dil
-  için ayrı bir profilde tutulur**; premium, jeton ve ayarlar tüm dillerde
+  için ayrı bir profilde tutulur**; premium, ipuçları ve ayarlar tüm dillerde
   ortaktır (premium bir kez alınır, her dilde açık olur).
 - **Her dil kendi içerik evreni:** Dili değiştirince tüm katalog o kültürün
-  özgün sözlerine döner. **Yedi dilin her biri 510 özgün, doğru atıflı yerel
-  söz** içerir (atasözleri, bilgelik, nükte, edebiyat ve klasikler) — diller
-  arası içerik paritesi sağlanmıştır. Her dil, dört zorluk basamağını, dört
-  tematik paketi ve premium Klasikler paketini doldurur (`repository_load_test`
-  ile güvence altında). Tamamı kamu malı ya da kültürel miras; telif riski sıfır.
+  özgün sözlerine döner. **Her dilde 481-582 yerel
+  söz** var (atasözleri, bilgelik, nükte, edebiyat, klasikler). Sözler kamu malı
+  ya da halk mirasıdır; kaynağı kesin olmayanlar oyunda "Atfedilen" diye
+  işaretlidir. Yeni söz eklerken [docs/ICERIK_EKLEME.md](docs/ICERIK_EKLEME.md).
 - **Her dil için 11 paket:** 4 zorluk (Başlangıç'tan Uzman'a) + ücretsiz
   "Kısa & Öz" hızlı paketi + 4 tema (Atasözleri, Bilgelik, Nükte, Edebiyat) +
   1 premium Klasikler; hepsi o dile özgü ve zorluk algoritmasıyla otomatik
   derecelendirilmiş.
-- **İpucu ekonomisi:** Başlangıçta 10 jeton, her çözümde +1, ödüllü
-  reklamla +3, premium'da sınırsız.
-- **24 başarım, istatistikler, 30 saniyelik etkileşimli öğretici.**
+- **Kolay başlangıç:** İlk bulmacada yalnız üç harf eksiktir; verilen harfler
+  seviye ilerledikçe azalır (`lib/engine/starter_letters.dart`).
+- **Yol:** onluk bölümlere ayrılmış seviyeler, sıradaki bulmaca hep hazır.
+- **İpuçları:** 5 ile başlar; ipuçsuz çözüm +1, günlük bulmaca +2, bölüm sonu +5,
+  video +3. "Nereye bakmalı?" ipucu ücretsizdir. Premium'da sınırsız.
+- **24 başarım ve istatistikler.** Çözülen her söz paylaşılabilen bir karta dönüşür.
 - **7 dilde tam yerelleştirme:** Arayüzün her ekranı + paylaşım metni +
   günlük hatırlatma bildirimi seçilen dilde. Ayarlardan dil seçimi (veya
   cihaz dilini izle). Her dil **kendi alfabesinde ve kendi popüler klavyesinde**
   oynanır (Türkçe-Q, Almanca QWERTZ, Fransızca AZERTY, diğerleri QWERTY):
   Türkçe 29 harf (İ/ı ayrımı doğru), İspanyolca Ñ. Şifre matematiği her alfabe
   için determinizm ve sabit-noktasızlık testiyle kanıtlı.
-- **"Ink & Gold" asil kimlik (açık tema marka):** Marka, **açık "paper" zemine**
-  taşındı — krem/şampanya tile + koyu mürekkep serif "Q" + derinleştirilmiş
-  bronz-altın aksan; launcher ve mağaza ızgarasında daha çok öne çıkar, altın
-  açık zeminde solmaz (eski mavi-merkezli palet ve amatör logo çoktan elden
-  geçti). Tek kimlik tüm yüzeylerde tutarlı: ikon, adaptive katman, splash, web
-  ve mağaza görselleri. Uygulama-içi logo tamamen **vektör** (CustomPainter) —
-  her DPI'da net, pikselleşme yok; native splash 1152px'e kadar süper-örneklemeli.
-  Play feature graphic'in **7 dile özel** varyantı vardır (her dilin sloganı gömülü).
-- **Atmosfer & ses:** prosedürel üretilmiş (telifsiz) sakin akor döngüsü
-  (C-Am-F-G…, sessizlikten başlayıp sessizliğe çözülerek dikişsiz döner;
-  cızırtısız), **müzik ve efekt için ayrı ses kaydırıcıları**, arka plana
-  geçişte ani kesme yerine yumuşak fade, çözümde müzik kısılır (duck).
-  Sesler MEDYA kanalında. Kelime tamamlama çanı, çözümde yeşil dalga +
-  konfeti, yumuşak ekran geçişleri.
+- **Görünüm:** paketler bez ciltli kitaplardır (`lib/ui/theme/book_style.dart`).
+  Uygulama simgesi şişe yeşili üzerine krem "Q" ve altın soru işaretidir.
+  Bütün raster simgeler `tool/generate_icons.py` ile üretilir; mağaza görselleri
+  ve tanıtım filmi oyunun kendisinden çekilir ([store_assets/README.md](store_assets/README.md)).
+- **Ses:** gerçek piyano kayıtlarından altı sakin parça ve kısa efektler (kaynak ve
+  lisans: `assets/audio/CREDITS.txt`). Müzik ve efektin ayrı ses ayarı vardır,
+  arka plana geçerken ses yumuşakça kısılır.
 - **Her cihazda oynanış:** dokunmatik + **fiziksel klavye** (harf yaz,
   Backspace/Delete sil, oklarla gez, Ctrl/Cmd+Z geri al), PC, tablet ve
   TV için tam destek.
 - **3 tema** (açık/koyu/sepya), ayarlanabilir yazı boyutu, renk körü dostu
   palet, titreşim, zen modu, günlük hatırlatma bildirimi.
-- **Gelir:** AdMob (banner yalnız menü + sonuç ekranında, çözüm ekranı
-  daima reklamsız; geçiş reklamı 3 çözümde bir + 120 sn arayla; ödüllü
-  reklam isteğe bağlı) ve tek seferlik **Premium** (reklamsız + sınırsız
-  ipucu + 2 bonus paket). GDPR/UMP onay akışı entegre.
+- **Gelir:** AdMob ve tek seferlik **Premium** (reklamsız, sınırsız ipucu, iki ek
+  paket). Çözüm ekranında reklam yoktur. İlk 6 çözümde geçiş reklamı, ilk 3
+  çözümde banner gösterilmez; sonra geçiş reklamı 3 çözümde bir ve en az 120 sn
+  arayla çıkar. Video isteğe bağlıdır. GDPR/UMP onay akışı entegredir.
 
 ## Teknik özet
 
@@ -147,9 +142,9 @@ flutter run -d chrome               # tarayıcıda çalıştır
 
 ### Sürüm çıkarma
 
-`pubspec.yaml` içindeki `version: 1.0.0+1` satırında `+1`'i her Play
-yüklemesinde artırın (`1.0.1+2`, `1.0.2+3`…), push'layın, Actions'tan yeni
-AAB'yi indirin.
+`pubspec.yaml` içindeki sürüm adını ve `AppConfig.appVersion`'ı birlikte artırın,
+push'layın, Actions'tan imzalı AAB'yi indirin. Sürüm kodu CI'da commit sayısından
+gelir, elle artırılmaz.
 
 ## Dürüst beklenti notu
 

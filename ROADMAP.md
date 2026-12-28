@@ -8,7 +8,8 @@ everything shipped lives in the code, its tests, and `docs/KALITE_KONTROL.md`.
 ## ✅ Shipped highlights (verify & polish, don't rebuild)
 
 - **Gameplay**: offline play, per-language daily + streaks (DST-safe calendar
-  math), difficulty packs, letter- AND word-reveal hints on one token economy,
+  math), packs, levels in chapters, starter letters that thin out, hints (free pointer,
+  letter, word),
   idle nudges, achievements, stats + heatmap, undo/redo, review-solution mode.
 - **Engine**: deterministic (golden-vector locked, bit-identity proven across
   refactors), per-language alphabets/keyboards (TR i/İ correct), shared daily.
@@ -20,13 +21,17 @@ everything shipped lives in the code, its tests, and `docs/KALITE_KONTROL.md`.
 - **Theming**: light/dark/sepia × colorblind × high-contrast, lerp'd switches.
 - **Audio/haptics**: SoLoud (click-free), crossfading music + ducking,
   amplitude haptic ladder + strength slider.
-- **Localization**: 7 languages, native content universes (510+ quotes each),
+- **Localization**: 7 languages, native quotes (481 to 582 each, checked one by one),
   CI parity guards (keys, keyboards, daily pools).
-- **Monetization**: rewarded-only ads + UMP consent, banners off the solving
-  screen, interstitial cadence caps, secure IAP premium, restore, app-ads.txt
+- **Monetization**: opt-in rewarded video, banners and interstitials outside the
+  solving screen with cadence caps, UMP consent, secure IAP premium, restore, app-ads.txt
   line ready.
 - **Platform**: API 36, boot-persistent inexact reminders, in-app updates,
   notifications synced two-way with OS state.
+
+## Next content
+
+- **Love letters pack for Feb 14**: first seasonal pack, all seven languages.
 
 ## Open — engineering
 
@@ -45,12 +50,8 @@ everything shipped lives in the code, its tests, and `docs/KALITE_KONTROL.md`.
 
 ## Open — store paperwork (owner tasks, not code)
 
-- **IARC age rating** submission (Play Console questionnaire).
-- **Data-safety form** review (declare AdMob AD_ID collection).
-- **app-ads.txt at the domain root** — create the `tahir94510.github.io`
-  user-site repo and copy `pages/app-ads.txt` there (see docs/MONETIZASYON.md).
-- Closed-test track: 12 testers × 14 days before production
-  (docs/YAYINLAMA_REHBERI.md).
+- **Data-safety form**: keep it in step with the ad networks in the build.
+- **app-ads.txt at the domain root** (see docs/MONETIZASYON.md).
 
 ## Notes
 

@@ -59,7 +59,7 @@ Bilgisayarınıza hiçbir şey kurmadan üretin:
 ## §3: Play Console'da uygulamayı oluşturma
 
 Play Console → **Create app**:
-- **App name:** `Quotecrack: Cryptogram Puzzle`
+- **App name:** `Cryptogram: Quotecrack Puzzles`
 - **Default language:** English (United States)
 - **App or game:** Game · **Free or paid:** Free
 - Beyanları işaretleyin, **Create app**.
@@ -67,17 +67,11 @@ Play Console → **Create app**:
 ## §4: Mağaza kaydı (Store listing)
 
 **Grow → Store presence → Main store listing** sayfasını
-[STORE_LISTING.md](STORE_LISTING.md) dosyasındaki hazır İngilizce
-metinlerle doldurun (kopyala-yapıştır):
+[STORE_LISTING.md](STORE_LISTING.md) dosyasındaki yedi dilin hazır
+metinleriyle doldurun (kopyala-yapıştır):
 - App name, Short description, Full description → hazır.
-- **App icon (512×512):** `assets/icon/icon.png` dosyasını yükleyin
-  (1024'ü kabul etmezse herhangi bir çevrimiçi araçla 512'ye küçültün;
-  PNG kalır).
-- **Feature graphic (1024×500):** `store_assets/feature_graphic.png`.
-- **Phone screenshots (en az 2):** Telefonunuza debug APK'yı kurup
-  şu ekranların görüntüsünü alın: ana ekran, bulmaca ekranı, bulmaca-sonu,
-  paketler, istatistikler. (Telefonda ekran görüntüsü: Güç+Ses kısma.)
-  Alternatif: web önizlemeyi telefon görünümünde açıp görüntü alın.
+- **App icon, feature graphic, ekran görüntüleri ve video:** hepsi hazır, dil dil
+  `store_assets/` altında (bkz. `store_assets/README.md`).
 
 ## §5: Uygulama içeriği formları (App content)
 
