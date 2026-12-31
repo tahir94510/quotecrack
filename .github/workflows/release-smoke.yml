@@ -49,14 +49,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [36, 35, 33]
+        include:
+          - {api: 36, pkg: quotecrack-debug-apk}
+          - {api: 27, pkg: quotecrack-release-apk}
     steps:
       - uses: actions/checkout@v5
       - name: Fetch both packages
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           gh run download ${{ github.run_id }} -n old-apk -D pk
-          gh run download $NEW_RUN -n quotecrack-release-apk -D pk
+          gh run download $NEW_RUN -n ${{ matrix.pkg }} -D new
+          find new -name '*.apk' -exec cp {} pk/app-release.apk \;
           ls -la pk
       - name: Give both the same throwaway signature
         run: |
@@ -90,6 +93,6 @@ jobs:
       - name: The game's own quotes, to solve the boards
         run: git clone -q --depth 1 -b claude/v2.16-first-minutes https://github.com/${{ github.repository }} src
       - name: Live with the game
-        run: python3 tool/emulator/life.py pk/app-release-t.apk src/assets/data/quotes
+        run: python3 tool/emulator/life.py pk/app-release-t.apk src/assets/data/quotes ${{ matrix.pkg == 'quotecrack-debug-apk' && 'ads-only' || '' }}
       - if: failure()
         run: tail -30 emu.log

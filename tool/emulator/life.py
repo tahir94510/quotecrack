@@ -13,6 +13,7 @@ from drive import (PKG, adb, alive, dump, launch, log, nodes, print_shots,
                    problems, sh, shot, tap)
 
 apk, quotes_dir = sys.argv[1:3]
+ADS_ONLY = "ads-only" in sys.argv
 R = {}
 QUOTES = ["WHERETHEREISAWILLTHEREISAWAY"]
 for f in glob.glob(quotes_dir + "/*.json"):
@@ -88,39 +89,40 @@ def sound(stage):
         log("   ", line.strip()[:220])
 
 
-sound("while playing")
-sh("settings put global always_finish_activities 1")
-log("root:", adb("root").strip())
-time.sleep(4)
-adb("wait-for-device")
-sh("setprop sys.boot_completed 0; stop; sleep 3; start")
-for _ in range(60):
-    time.sleep(3)
-    if sh("getprop sys.boot_completed").strip() == "1":
-        break
-time.sleep(25)
-sh("input keyevent 82")
-adb("logcat", "-c")
-launch(8)
-for i in range(3):
-    sh("input keyevent KEYCODE_HOME")
-    time.sleep(1 + i)
-    log("left", i, "pid", sh(f"pidof {PKG}").strip(),
-        "activities", sh(f"dumpsys activity activities | grep -c 'Hist.*{PKG}'").strip())
+if not ADS_ONLY:
+    sound("while playing")
+    sh("settings put global always_finish_activities 1")
+    log("root:", adb("root").strip())
+    time.sleep(4)
+    adb("wait-for-device")
+    sh("setprop sys.boot_completed 0; stop; sleep 3; start")
+    for _ in range(60):
+        time.sleep(3)
+        if sh("getprop sys.boot_completed").strip() == "1":
+            break
+    time.sleep(25)
+    sh("input keyevent 82")
+    adb("logcat", "-c")
     launch(8)
-    log("back", i, "pid", sh(f"pidof {PKG}").strip())
-bad("screen destroyed and reopened x3")
-sound("after reopening")
-sh("input keyevent KEYCODE_HOME")
-time.sleep(2)
-sound("just left")
-time.sleep(200)
-sound("200 s later")
-bad("destroyed and left alone", needed_alive=False)
-launch(9)
-shot("reopened-after-destroy")
-bad("reopen after that")
-sh("settings put global always_finish_activities 0")
+    for i in range(3):
+        sh("input keyevent KEYCODE_HOME")
+        time.sleep(1 + i)
+        log("left", i, "pid", sh(f"pidof {PKG}").strip(),
+            "activities", sh(f"dumpsys activity activities | grep -c 'Hist.*{PKG}'").strip())
+        launch(8)
+        log("back", i, "pid", sh(f"pidof {PKG}").strip())
+    bad("screen destroyed and reopened x3")
+    sound("after reopening")
+    sh("input keyevent KEYCODE_HOME")
+    time.sleep(2)
+    sound("just left")
+    time.sleep(200)
+    sound("200 s later")
+    bad("destroyed and left alone", needed_alive=False)
+    launch(9)
+    shot("reopened-after-destroy")
+    bad("reopen after that")
+    sh("settings put global always_finish_activities 0")
 
 # 5. Solve on until the ads begin.
 sh(f"am force-stop {PKG}")
