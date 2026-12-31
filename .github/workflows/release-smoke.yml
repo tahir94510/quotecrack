@@ -45,11 +45,11 @@ jobs:
   smoke:
     needs: old
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 29]
+        api: [36, 35, 33, 29, 24]
     steps:
       - uses: actions/checkout@v5
       - name: Fetch both packages
@@ -87,10 +87,9 @@ jobs:
           done
           sleep 15
           $ANDROID_HOME/platform-tools/adb devices
-      - name: Drive the game
-        run: python3 tool/emulator/smoke.py pk/old-t.apk pk/app-release-t.apk
-      - name: Play a puzzle and wait for the reminder
-        if: always()
-        run: python3 tool/emulator/play.py pk/app-release-t.apk
+      - name: The game's own quotes, to solve the boards
+        run: git clone -q --depth 1 -b claude/v2.16-first-minutes https://github.com/${{ github.repository }} src
+      - name: Live with the game
+        run: python3 tool/emulator/life.py pk/app-release-t.apk src/assets/data/quotes
       - if: failure()
         run: tail -30 emu.log
