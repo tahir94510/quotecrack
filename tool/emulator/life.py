@@ -14,7 +14,7 @@ from drive import (PKG, adb, alive, dump, launch, log, nodes, print_shots,
 
 apk, quotes_dir = sys.argv[1:3]
 R = {}
-QUOTES = []
+QUOTES = ["WHERETHEREISAWILLTHEREISAWAY"]
 for f in glob.glob(quotes_dir + "/*.json"):
     QUOTES += [re.sub("[^A-Z]", "", q["text"].upper()) for q in json.load(open(f))]
 
@@ -73,58 +73,40 @@ adb("logcat", "-c")
 launch(14)
 bad("first launch")
 
-# 1. Leaving with Back and coming back, the way people really do it.
-if solve():
-    log("level 1 solved")
-shot("solved-1")
-tap("Back to menu", 4)
-bad("menu")
-for i in range(4):
-    sh("input tap 10 10")
-    for _ in range(3):
-        if PKG not in top():
-            break
-        sh("input keyevent KEYCODE_BACK")
-        time.sleep(1.5)
-    log("after back:", "process", alive(), top())
-    if i % 2:
-        time.sleep(4)
-    launch(9)
-    if i == 0:
-        shot("reopened")
-bad("back and reopen x4")
+# The system may destroy the screen the moment the player leaves it (the
+# developer option "Don't keep activities" does it every time): the Dart side is
+# gone while the process, and the sound engine in it, live on. That is the only
+# known way to the one crash players ever reported.
+def sound(stage):
+    out = sh("dumpsys audio | grep -i 'state:' | tail -4")
+    pid = sh(f"pidof {PKG}").strip()
+    log(f"-- sound {stage}: pid {pid}")
+    for line in out.splitlines():
+        log("   ", line.strip()[:220])
 
-# 2. Left with Back while the music plays: the track ends about 3 minutes later.
-sh("input keyevent KEYCODE_BACK")
-time.sleep(2)
-if PKG in top():
-    sh("input keyevent KEYCODE_BACK")
-pid = sh(f"pidof {PKG}").strip()
-time.sleep(260)
-log("pid", pid, "->", sh(f"pidof {PKG}").strip())
-bad("left alone 4 minutes", needed_alive=False)
-launch(9)
-bad("reopen after that")
 
-# 3. Home button, killed in the background, reopened.
-sh("input keyevent KEYCODE_HOME")
-time.sleep(3)
-sh(f"am kill {PKG}")
-launch(10)
-bad("killed and reopened")
-
-# 4. Big text, small and large screens.
-for name, cmd, undo in (
-    ("font 1.5", "settings put system font_scale 1.5", "settings put system font_scale 1.0"),
-    ("small phone", "wm size 720x1280; wm density 320", "wm size reset; wm density reset"),
-    ("tablet", "wm size 1600x2560; wm density 320", "wm size reset; wm density reset"),
-):
-    sh(cmd)
+sound("while playing")
+sh("settings put global always_finish_activities 1")
+launch(8)
+for i in range(5):
+    sh("input keyevent KEYCODE_HOME")
+    time.sleep(1 + i)
+    log("left", i, "pid", sh(f"pidof {PKG}").strip(),
+        "activities", sh(f"dumpsys activity activities | grep -c 'Hist.*{PKG}'").strip())
     launch(8)
-    shot("screen-" + name.replace(" ", "-"))
-    bad(name)
-    sh(undo)
-time.sleep(3)
+    log("back", i, "pid", sh(f"pidof {PKG}").strip())
+bad("screen destroyed and reopened x5")
+sound("after reopening")
+sh("input keyevent KEYCODE_HOME")
+time.sleep(2)
+sound("just left")
+time.sleep(200)
+sound("200 s later")
+bad("destroyed and left alone", needed_alive=False)
+launch(9)
+shot("reopened-after-destroy")
+bad("reopen after that")
+sh("settings put global always_finish_activities 0")
 
 # 5. Solve on until the ads begin.
 sh(f"am force-stop {PKG}")
