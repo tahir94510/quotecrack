@@ -138,8 +138,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:18px}
   .tongues a{grid-template-columns:1fr;gap:2px}
 }
 @media (max-width:480px){
-  .wrap{padding:0 18px}
-  .bar{gap:12px}
+  /* Sides only: a shorthand here would also wipe the header's and the hero's
+     own top and bottom padding, which sit on the same elements. */
+  .wrap,.doc{padding-left:18px;padding-right:18px}
+  .bar{gap:12px;padding-top:14px;padding-bottom:14px}
   .brand{font-size:19px}.brand img{width:34px;height:34px}
   .sheet{padding:10px}.sheet-in{padding:26px 8px 20px}
   .board{gap:14px 16px}.word{gap:2px}
