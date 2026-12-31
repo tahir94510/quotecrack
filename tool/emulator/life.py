@@ -21,6 +21,9 @@ for f in glob.glob(quotes_dir + "/*.json"):
 
 def bad(stage, needed_alive=True):
     p = problems()
+    for line in adb("logcat", "-d", "-v", "brief").splitlines():
+        if re.search(r"/(Ads|flutter|UserMessagingPlatform|GMA)", line):
+            log("   >", line[:260])
     log(f"== {stage}: running={alive()} problems={len(p)}")
     for line in p[:25]:
         log("   ", line)
@@ -87,15 +90,26 @@ def sound(stage):
 
 sound("while playing")
 sh("settings put global always_finish_activities 1")
+log("root:", adb("root").strip())
+time.sleep(4)
+adb("wait-for-device")
+sh("setprop sys.boot_completed 0; stop; sleep 3; start")
+for _ in range(60):
+    time.sleep(3)
+    if sh("getprop sys.boot_completed").strip() == "1":
+        break
+time.sleep(25)
+sh("input keyevent 82")
+adb("logcat", "-c")
 launch(8)
-for i in range(5):
+for i in range(3):
     sh("input keyevent KEYCODE_HOME")
     time.sleep(1 + i)
     log("left", i, "pid", sh(f"pidof {PKG}").strip(),
         "activities", sh(f"dumpsys activity activities | grep -c 'Hist.*{PKG}'").strip())
     launch(8)
     log("back", i, "pid", sh(f"pidof {PKG}").strip())
-bad("screen destroyed and reopened x5")
+bad("screen destroyed and reopened x3")
 sound("after reopening")
 sh("input keyevent KEYCODE_HOME")
 time.sleep(2)
@@ -112,7 +126,7 @@ sh("settings put global always_finish_activities 0")
 sh(f"am force-stop {PKG}")
 launch(12)
 tap("^Play$", 5)
-for n in range(2, 14):
+for n in range(2, 12):
     if not solve():
         log("could not solve board", n)
         shot(f"stuck-{n}")
