@@ -147,7 +147,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:18px}
   .board{gap:14px 16px}.word{gap:2px}
   .cell{width:26px}.cell b{font-size:20px;height:34px;line-height:34px}.dot{font-size:20px;line-height:34px}
   .spines{padding:0 4px;gap:2px}
+  /* Six letters on one line, so none is left alone on a second. */
+  .tray{gap:6px}.tray button{min-width:42px;padding:0}
   .btn{width:100%;text-align:center}
 }
-@media (max-width:360px){.cell{width:22px}.cell b{font-size:18px}.board{gap:12px}}
+@media (max-width:360px){.tray button{min-width:36px}.cell{width:22px}.cell b{font-size:18px}.board{gap:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell.bad{animation:none}}
